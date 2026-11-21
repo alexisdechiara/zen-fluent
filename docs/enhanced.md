@@ -103,7 +103,12 @@ strict minimum: anything CSS can do lives in Zen Fluent.
   settings on Zen Fluent** (on by default): Zen's settings button, and
   anything that opens the settings without naming a pane, shows the
   Overview. The page stays on its section when Sine runs the scripts again
-  (a mod installed, turned on or off).
+  (a mod installed, turned on or off). **Zen 1.25** (Zen Twilight first)
+  opens its settings in a window of its own: the page is a **Zen Fluent**
+  pane at the end of its list, its sections unfolding under it, and the
+  window's **Mods** entry opens its **Mods** section (Sine's mods). Every
+  way in above then opens that window on the pane; `about:preferences`
+  (the window's **More settings**) keeps its Zen Fluent pane.
   - _Search_: Zen's own **Find in Settings** finds Zen Fluent settings
     (titles and descriptions, and every setting of a page whose name
     matches): they show among Firefox's results, under Zen Fluent's name,
@@ -477,6 +482,11 @@ strict minimum: anything CSS can do lives in Zen Fluent.
   its URL bar opens to type an address or a search. **Open in main
   window**, at the bottom of the page, moves its tab to the window it came
   from and closes it; closing the quick window simply drops the tab.
+  **Deprecated**: Zen 1.25 brings its own, **Little Zen** (Zen Twilight
+  first, `zen.little-window.enabled`). Where Zen has it, the shortcut,
+  the link's menu (**Open link in Little Zen**) and the Command Palette
+  open Little Zen instead (Zen's own shortcut: Ctrl+Alt+N). Quick window
+  will be removed once Little Zen reaches Zen's release builds.
 - **VPN card** (off by default): a card in the sidebar, below Zen's media
   card and above the bottom row, says **VPN connected** (a filled shield
   with a check) or **VPN not connected** (an outlined shield with a cross),

@@ -1,0 +1,272 @@
+// Zen Fluent Enhanced: Zen Fluent's settings in Zen's settings window.
+//
+// Zen 1.25 (Twilight first) has its own settings window
+// (zen-settings-window.xhtml, windowtype Zen:Settings): a list of panes on
+// the left, Zen's settings on the right; about:preferences is its "More
+// settings". This script, run in that window, adds a Zen Fluent pane at
+// the end of the list: the whole settings page (enhanced/settings/, in its
+// embedded layout) in a frame filling the pane, and the page's sections
+// under the Zen Fluent entry while the pane is shown. The window's Mods
+// entry opens the page's Mods section (Sine's mods) instead of Zen's own
+// marketplace. It follows the settings-page feature
+// (zen-fluent.enhanced.settings-page). openSettings()
+// (lib/zf-settings.sys.mjs) opens this window on the pane, on a section
+// with window.zfShowSettings(section) or the window's argument
+// "zen-fluent:<section>".
+//
+// Zen's window shows a pane by its category's data-pane and titles it from
+// the category's data-l10n-id: the title of this pane is set here, once
+// Zen is done with it.
+{
+  const { ZFFeature } = ChromeUtils.importESModule(
+    "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-feature.sys.mjs",
+  );
+  const { t } = ChromeUtils.importESModule(
+    "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-l10n.sys.mjs",
+  );
+
+  const PANE = "zen-fluent";
+  const BASE = "chrome://sine/content/Zen-Fluent-Enhanced/settings/";
+  const PAGE = `${BASE}settings.html?embed`;
+  const ICONS = `${BASE}icons/`;
+  const SHEET = `${BASE}settings-window.css`;
+
+  const feature = ZFFeature.attach(window, {
+    name: "settings-page",
+    default: true,
+    start(ctx) {
+      const win = ctx.window;
+      const doc = ctx.document;
+      if (doc.documentElement.getAttribute("windowtype") !== "Zen:Settings") {
+        return;
+      }
+
+      const setUp = () => {
+        const zen = win.gZenSettingsWindow;
+        const list = doc.getElementById("zen-settings-categories");
+        const panes = doc.getElementById("zen-settings-panes");
+        const title = doc.getElementById("zen-settings-title");
+        if (!zen || !list || !panes || !title) {
+          return;
+        }
+
+        ctx.element(
+          "html:link",
+          { rel: "stylesheet", href: SHEET },
+          doc.querySelector("linkset") ?? doc.documentElement,
+        );
+
+        // -------- The entry, its sections and the pane --------
+        const button = ctx.element("html:button", {
+          id: "zf-sw-category",
+          class: "zen-settings-category",
+          role: "tab",
+          "data-pane": PANE,
+          "aria-controls": `zen-settings-pane-${PANE}`,
+        });
+        const image = doc.createElementNS(
+          "http://www.w3.org/1999/xhtml",
+          "img",
+        );
+        image.src = `${ICONS}paint-brush.svg`;
+        image.alt = "";
+        // Zen titles the pane from this id; the title is set below
+        const label = doc.createElementNS(
+          "http://www.w3.org/1999/xhtml",
+          "span",
+        );
+        label.dataset.l10nId = "zen-settings-window-pane-zen-fluent";
+        label.textContent = "Zen Fluent";
+        button.append(image, label);
+        list.append(button);
+
+        const subnav = ctx.element(
+          "html:div",
+          { id: "zf-sw-subnav", role: "group", "aria-label": "Zen Fluent" },
+          list,
+        );
+        const sections = doc.createElementNS(
+          "http://www.w3.org/1999/xhtml",
+          "div",
+        );
+        sections.className = "zf-sw-list";
+        subnav.append(sections);
+
+        const pane = ctx.element(
+          "html:section",
+          {
+            id: `zen-settings-pane-${PANE}`,
+            class: "zen-settings-pane",
+            "data-pane": PANE,
+            hidden: "true",
+          },
+          panes,
+        );
+        const frame = ctx.element(
+          "html:iframe",
+          { id: "zf-sw-frame", src: PAGE },
+          pane,
+        );
+        frame.title = t("Zen Fluent settings");
+
+        const page = () =>
+          frame.contentDocument?.documentElement?.hasAttribute("ready")
+            ? frame.contentWindow
+            : null;
+        let pending = "";
+        const showSection = (id) => {
+          const content = page();
+          if (!content) {
+            pending = id;
+          } else if (id && content.location.hash.slice(1) !== id) {
+            content.location.hash = id;
+          }
+        };
+        const markSelected = () => {
+          const id = page()?.document.documentElement.dataset.page;
+          for (const item of sections.children) {
+            item.toggleAttribute("selected", item.dataset.page === id);
+          }
+        };
+        const buildSubnav = () => {
+          const content = page();
+          if (!content) {
+            return;
+          }
+          sections.replaceChildren(
+            ...(content.zfPages ?? []).map(({ id, title: text, icon }) => {
+              const item = doc.createElementNS(
+                "http://www.w3.org/1999/xhtml",
+                "button",
+              );
+              item.type = "button";
+              item.className = "zf-sw-section";
+              item.dataset.page = id;
+              item.title = t(text);
+              const glyph = doc.createElementNS(
+                "http://www.w3.org/1999/xhtml",
+                "img",
+              );
+              glyph.src = `${ICONS}${icon}.svg`;
+              glyph.alt = "";
+              const name = doc.createElementNS(
+                "http://www.w3.org/1999/xhtml",
+                "span",
+              );
+              name.textContent = t(text);
+              item.append(glyph, name);
+              item.addEventListener("click", () => show(id));
+              return item;
+            }),
+          );
+          content.addEventListener("zf-route", markSelected);
+          syncLook();
+          if (pending) {
+            showSection(pending);
+            pending = "";
+          }
+          markSelected();
+        };
+        // The page on the window's background (settings.css, [zen-window]),
+        // again when the window turns light or dark
+        const syncLook = () => {
+          const root = page()?.document.documentElement;
+          const main = doc.getElementById("zen-settings-main");
+          if (!root || !main) {
+            return;
+          }
+          root.setAttribute("zen-window", "");
+          root.style.setProperty(
+            "--mica",
+            win.getComputedStyle(main).backgroundColor,
+          );
+        };
+        ctx.listen(
+          win.matchMedia("(prefers-color-scheme: dark)"),
+          "change",
+          () => win.setTimeout(syncLook, 0),
+        );
+
+        // A frame in this chrome window fires no load event: the page is
+        // watched until it is ready, and again after a reload (Sine
+        // rebuilding the mod)
+        let built = null;
+        ctx.interval(() => {
+          const content = page();
+          if (content && content !== built) {
+            built = content;
+            buildSubnav();
+          }
+        }, 400);
+
+        /** Shows the pane, on a section of the page if given. */
+        const show = (section = "") => {
+          if (zen.currentPane !== PANE) {
+            zen.showPane(PANE);
+          }
+          showSection(section);
+        };
+        win.zfShowSettings = show;
+        ctx.onCleanup(() => {
+          delete win.zfShowSettings;
+          if (zen.currentPane === PANE) {
+            zen.showPane();
+          }
+        });
+
+        // The title, the sections shown, once Zen has shown a pane
+        const paneShown = () => {
+          const shown = zen.currentPane === PANE;
+          subnav.toggleAttribute("expanded", shown);
+          if (shown) {
+            title.removeAttribute("data-l10n-id");
+            title.removeAttribute("data-l10n-args");
+            title.textContent = "Zen Fluent";
+          }
+        };
+        ctx.mutations(
+          doc.documentElement,
+          { attributes: true, attributeFilter: ["data-pane"] },
+          paneShown,
+        );
+
+        // Zen's Mods entry: the page's Mods section (Sine), when it has one
+        ctx.listen(
+          doc,
+          "click",
+          (event) => {
+            const target = event.target.closest?.('[data-action="open-mods"]');
+            const content = page();
+            if (
+              target &&
+              content?.zfPages?.some((section) => section.id === "mods")
+            ) {
+              event.stopPropagation();
+              event.preventDefault();
+              show("mods");
+            }
+          },
+          true,
+        );
+
+        // Opened on this pane: "zen-fluent" or "zen-fluent:<section>"
+        const arg = win.arguments?.[0];
+        const asked = typeof arg === "string" ? arg : String(arg?.data ?? "");
+        if (asked === PANE || asked.startsWith(`${PANE}:`)) {
+          show(asked.slice(PANE.length + 1));
+        }
+        paneShown();
+      };
+
+      if (win.gZenSettingsWindow) {
+        setUp();
+      } else {
+        ctx.listen(win, "load", () => win.setTimeout(setUp, 0), {
+          once: true,
+        });
+      }
+    },
+  });
+
+  window.addUnloadListener?.(() => feature.destroy());
+}

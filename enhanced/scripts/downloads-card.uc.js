@@ -57,6 +57,8 @@
 
   const feature = ZFFeature.attach(window, {
     name: "downloads-card",
+    // A card in the sidebar: none in a Little Zen window (Zen shows its own)
+    little: false,
     start(ctx) {
       const win = ctx.window;
       const doc = ctx.document;

@@ -480,6 +480,35 @@ zenSyncedWindow: false })` opens an unsynced window. A split's layout tree
   clean-up runs, then its new start. `settings-page.uc.js` remembers the
   shown section across that (`rememberSection` in `zf-settings.sys.mjs`).
 
+- Zen 1.25t (Twilight, 2026-11-21, Gecko 160.0.1; checked against
+  1.24.3b's omni.ja): of the mod's ~1330 selector tokens only
+  `#zenLayoutList` is gone; main window pixel-identical headless.
+  `zen-no-acrylic` is no longer set since 1.24.x (a revert, e02fb0b72,
+  dropped `#markAcrylicSupport`): the mod's fallback rules stay, dormant.
+  **Little Zen** (`zen.little-window.enabled`, Twilight only): a browser
+  window with `zen-little-window` on the root (set by
+  `ZenPreloadedScripts.js`, before Sine's scripts), plus
+  `zen-little-window-urlbar-only` while it is only a URL bar; no
+  sidebar, `#navigator-toolbox` hidden. `ZenLittleWindow.open({
+openerWindow, url })` (`resource:///modules/zen/littlewindow/`),
+  global shortcut Ctrl+Alt+N, links from other apps open there.
+  Enhanced features skip it with `little: false`. **Settings window**
+  (Twilight): `openPreferences()` without a pane opens Zen's own
+  `zen-settings-window.xhtml` (`Zen:Settings`, Mica sidebar, follows the
+  OS scheme); `about:preferences` (Sine's pane, Firefox's panes) is its
+  **More Settings** entry. Zen's Look and Feel and Tab management panes
+  left `about:preferences` for it. Sine's chrome sheet reaches it (the
+  tokens apply), core does not style it yet. Enhanced
+  (`enhanced/scripts/settings-window.uc.js`) adds a Zen Fluent pane: a category
+  with `data-pane` (Zen's `showPane()` handles it; it titles the pane from
+  the category's `data-l10n-id`, so the script sets the title after) and
+  an iframe of `settings.html?embed` (root marked `zen-window`), by its
+  chrome:// URL (the
+  window's CSP is `default-src chrome: resource:`, no `about:`). An iframe
+  in that window fires no `load` event: watch the page's `ready`. Reinstalling Zen
+  Twilight deletes Sine's `config.js` / `config-prefs.js` (installer or
+  admin copy); for tests, copy the install to a folder of your own.
+
 ## Tests
 
 Final campaign on 2026-10-28 on Windows 11 (26 checks out of 26, README

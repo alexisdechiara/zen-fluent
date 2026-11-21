@@ -64,14 +64,42 @@ export function useAboutPage() {
   };
 }
 
+/** Zen's settings window service (Zen 1.25), or null where Zen has none. */
+function zenSettings() {
+  try {
+    return ChromeUtils.importESModule(
+      "resource:///modules/zen/settings/ZenSettings.sys.mjs",
+    ).ZenSettings;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Opens the Zen Fluent pane of Zen's settings, in the settings tab if there
- * is one: the settings' one home (the page above is its content).
+ * Opens the Zen Fluent pane of Zen's settings: in Zen's settings window
+ * where Zen has one, otherwise in the settings tab (about:preferences), a
+ * new one if there is none: the settings' one home (the page above is its
+ * content).
  *
  * @param {Window} win - A browser window.
  * @param {string} [section] - A page of the settings, e.g. "tabs".
  */
 export function openSettings(win, section = "") {
+  // Zen 1.25: Zen's own settings window, on its Zen Fluent pane
+  // (scripts/settings-window.uc.js)
+  const zen = zenSettings();
+  if (zen) {
+    const open = zen.window;
+    if (open?.zfShowSettings) {
+      open.zfShowSettings(section);
+      open.focus();
+      return;
+    }
+    if (!open) {
+      zen.open(`zen-fluent${section ? `:${section}` : ""}`);
+      return;
+    }
+  }
   const url = `about:preferences#zenFluent${section ? `-${section}` : ""}`;
   win.switchToTabHavingURI(url, true, {
     ignoreFragment: "whenComparingAndReplace",

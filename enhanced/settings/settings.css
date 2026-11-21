@@ -163,6 +163,19 @@ button {
   gap: 8px;
 }
 
+/* In Zen's settings window (Zen 1.25, scripts/settings-window.uc.js): a
+   pane of 550px or so, with the window's margins; its script gives --mica
+   the window's background, and the header's actions wrap */
+:root[zen-window] {
+  .main {
+    padding: 0 20px 24px;
+  }
+
+  .page-actions {
+    flex-wrap: wrap;
+  }
+}
+
 /* -------- Sections and cards -------- */
 
 .section {

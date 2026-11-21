@@ -133,9 +133,14 @@ const l10n = ChromeUtils.importESModule(
   `${BASE}Zen-Fluent-Enhanced/scripts/lib/zf-l10n.sys.mjs`,
 );
 const $ = (selector, root = document) => root.querySelector(selector);
-const chromeWindow = () =>
-  window.browsingContext.topChromeWindow ??
-  Services.wm.getMostRecentWindow("navigator:browser");
+// A browser window: in Zen's settings window (Zen 1.25) the page's top
+// window has no tabs, so it acts on the last browser window used
+const chromeWindow = () => {
+  const top = window.browsingContext.topChromeWindow;
+  return top?.gBrowser
+    ? top
+    : (Services.wm.getMostRecentWindow("navigator:browser") ?? top);
+};
 
 /** An element: el("div.card.big", { title: "…" }, child, "text"…). */
 function el(spec, attributes = {}, ...children) {

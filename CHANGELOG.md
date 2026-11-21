@@ -111,6 +111,14 @@ one `vX.Y.Z` tag.
   results, as real settings with the words highlighted, under Zen
   Fluent's name, instead of a card per setting that opened its page.
 
+- Zen Fluent Enhanced, **Settings page** with Zen 1.25 (Zen Twilight
+  first), whose settings open in a window of their own: the whole Zen
+  Fluent settings page is a **Zen Fluent** pane of that window, with its
+  sections under it in the window's list, and the window's **Mods** entry
+  opens its Mods section (Sine's mods) rather than Zen's marketplace. Zen's
+  settings button, Ctrl+Alt+Shift+F, the app menu and Quick Settings open
+  the window on that pane.
+
 ### Fixed
 
 - Zen Fluent Enhanced, **Welcome tour**: a click on a button no longer
@@ -151,6 +159,21 @@ one `vX.Y.Z` tag.
 - URL bar: in the selected suggestion, the part you typed (bold in the
   title and the address) is no longer white on the light fill. Zen paints
   everything in that row white for its accent fill.
+- Zen 1.25 Twilight, **Little Zen** windows (Zen's small window with only
+  a page and its URL bar): with WinUI corners the page no longer has a
+  rounded corner and a side stroke against the window's edge (there is no
+  sidebar), only the toolbar's line above it. Zen Fluent Enhanced's welcome
+  tour no longer opens over a Little Zen window, and the sidebar cards
+  (downloads, efficiency, VPN, private session, update) and Extensions
+  below the Essentials no longer run there.
+
+### Deprecated
+
+- Zen Fluent Enhanced, **Quick window**: Zen 1.25 brings its own, Little
+  Zen (Zen Twilight first). Where Zen has it, Ctrl+Alt+Shift+O, the link's
+  menu (now **Open link in Little Zen**) and the Command Palette open
+  Little Zen instead of Zen Fluent's window. Quick window will be removed
+  once Little Zen reaches Zen's release builds.
 
 ## [0.5.0] - 2026-11-08
 

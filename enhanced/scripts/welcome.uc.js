@@ -32,7 +32,7 @@
 // sees the click (a first click moved the window, a second one reached the
 // button): the tour's card and start screen are no-drag (welcome.css).
 {
-  const { ZFFeature } = ChromeUtils.importESModule(
+  const { ZFFeature, isLittleWindow } = ChromeUtils.importESModule(
     "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-feature.sys.mjs",
   );
   const { openSettings } = ChromeUtils.importESModule(
@@ -237,6 +237,8 @@
 
   const feature = ZFFeature.attach(window, {
     name: "welcome",
+    // Nor a Little Zen window (no sidebar, and a tour there would hide the page)
+    little: false,
     default: true,
     // A private window is not the place for a tour
     private: false,
@@ -246,8 +248,18 @@
       let root = null;
       let waiting = false;
 
-      const firstWindow = () =>
-        Services.wm.getMostRecentWindow("navigator:browser") === win;
+      // The most recent window, passing over Little Zen ones
+      const firstWindow = () => {
+        const recent = Services.wm.getMostRecentWindow("navigator:browser");
+        if (!isLittleWindow(recent)) {
+          return recent === win;
+        }
+        return (
+          [...Services.wm.getEnumerator("navigator:browser")]
+            .reverse()
+            .find((other) => !isLittleWindow(other)) === win
+        );
+      };
       const wait = (ms) =>
         new Promise((resolve) => win.setTimeout(resolve, ms));
       const html = (tag, attributes = {}, ...children) => {

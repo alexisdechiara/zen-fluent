@@ -154,6 +154,17 @@ export function choice(name, fallback) {
   return Services.prefs.getStringPref(`${name}-custom`, "").trim() || fallback;
 }
 
+/**
+ * Whether a window is a Little Zen window (Zen 1.25 Twilight: a small
+ * window with only a page and its URL bar).
+ *
+ * @param {Window} win
+ * @returns {boolean}
+ */
+export function isLittleWindow(win) {
+  return !!win?.document?.documentElement?.hasAttribute("zen-little-window");
+}
+
 export class ZFFeature {
   #window;
   #spec;
@@ -167,8 +178,11 @@ export class ZFFeature {
    * @param {Window} win - The window the feature runs in.
    * @param {object} spec - name (the pref is zen-fluent.enhanced.<name>),
    *   start(context), and optionally default (true for a feature on by
-   *   default, as in enhanced/preferences.json), stop(context) and
-   *   private (false for a feature that never runs in a private window).
+   *   default, as in enhanced/preferences.json), stop(context),
+   *   private (false for a feature that never runs in a private window)
+   *   and little (false for a feature that never runs in a Little Zen
+   *   window: a page and its URL bar, no sidebar; Zen sets
+   *   zen-little-window on the root before Sine runs the scripts).
    * @returns {ZFFeature}
    */
   static attach(win, spec) {
@@ -210,6 +224,9 @@ export class ZFFeature {
       this.#spec.private === false &&
       PrivateBrowsingUtils.isWindowPrivate(this.#window)
     ) {
+      return false;
+    }
+    if (this.#spec.little === false && isLittleWindow(this.#window)) {
       return false;
     }
     return Services.prefs.getBoolPref(this.pref, this.#spec.default ?? false);

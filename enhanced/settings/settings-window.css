@@ -1,0 +1,127 @@
+/* Zen Fluent Enhanced: the Zen Fluent pane of Zen's settings window (Zen 1.25).
+   An author sheet that scripts/settings-window.uc.js adds to the window: it
+   styles the elements the script adds, in the window's own look. */
+
+/* The page's sections, under the Zen Fluent entry while its pane is shown */
+#zf-sw-subnav {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s cubic-bezier(0, 0, 0, 1);
+
+  &[expanded] {
+    grid-template-rows: 1fr;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* The grid's one row: folded to 0, the sections keep their size inside */
+.zf-sw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#zf-sw-subnav[expanded] .zf-sw-list {
+  padding-block: 2px 4px;
+}
+
+.zf-sw-section {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 10px 0 36px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  -moz-window-dragging: no-drag;
+
+  & img {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    -moz-context-properties: fill, fill-opacity;
+    fill: currentcolor;
+    fill-opacity: 0.8;
+  }
+
+  & span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background: var(--zen-settings-hover-background, rgb(128 128 128 / 10%));
+  }
+
+  &:focus-visible {
+    outline: var(--focus-outline, 2px solid AccentColor);
+    outline-offset: -2px;
+  }
+
+  &[selected] {
+    background: var(--zen-settings-hover-background, rgb(128 128 128 / 12%));
+    font-weight: 600;
+
+    &::before {
+      position: absolute;
+      inset: 50% auto auto 22px;
+      width: 3px;
+      height: 14px;
+      margin-top: -7px;
+      border-radius: 2px;
+      background: var(--zf-accent, AccentColor);
+      content: "";
+    }
+  }
+}
+
+/* A section selected: it carries the fill, the entry above gives up its own */
+#zf-sw-category[aria-selected="true"]:has(
+    + #zf-sw-subnav[expanded] .zf-sw-section[selected]
+  ) {
+  background: none;
+}
+
+/* The entry's own icon, as Zen's (16px, the text's color) */
+#zf-sw-category > img {
+  -moz-context-properties: fill, fill-opacity;
+  fill: currentcolor;
+}
+
+/* The page fills the pane, which scrolls inside its frame */
+:root[data-pane="zen-fluent"] #zen-settings-panes {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+
+#zen-settings-pane-zen-fluent {
+  flex: 1;
+  min-height: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+#zf-sw-frame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}

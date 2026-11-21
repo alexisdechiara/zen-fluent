@@ -122,6 +122,11 @@
     "scripts/settings-page.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
     },
+    "scripts/settings-window.uc.js": {
+      "include": [
+        "chrome://browser/content/zen-components/windows/zen-settings-window.xhtml"
+      ]
+    },
     "scripts/settings-search.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
     },
