@@ -593,16 +593,27 @@ hides any of them. With
 reordered and removed like its own sections; one removed there stays
 removed. While the Library is off (`zen.library.enabled`), each board
 opens in a panel from a button in the bottom row, as before 0.4.2. The
-tabs' labels are in English and French
-(`enhanced/l10n/<locale>/zen-fluent-enhanced.ftl`).
+tabs' labels follow Zen's language
+(`enhanced/l10n/<language>/zen-fluent-enhanced.ftl`).
 
 ## Languages
 
-Zen Fluent Enhanced speaks French when Zen is in French: the settings page,
-the Zen Fluent entries of Zen's settings, menus, toasts, Library boards and
-Command Palette actions. Sine's own settings dialog keeps the English labels
-(it reads a single `preferences.json`). Translations live in
+Zen Fluent Enhanced follows Zen's language in French, German, Italian and
+Brazilian Portuguese (Portugal's Portuguese gets the Brazilian text): the
+settings page, the Zen Fluent entries of Zen's settings, menus, toasts,
+Library boards and Command Palette actions. Any other language stays in
+English. Sine's own settings dialog keeps the English labels (it reads a
+single `preferences.json`). Translations live in
 `enhanced/l10n/<language>/strings.json`, keyed by the English text.
+
+To add a language: copy `enhanced/l10n/fr/` to `enhanced/l10n/<language>/`
+and translate the values of `strings.json` (keep the keys and their `{0}`,
+`{1}`… as they are) and `zen-fluent-enhanced.ftl`, then add the folder's
+name to `LANGUAGES` in `enhanced/scripts/lib/zf-l10n.sys.mjs`. Name the
+folder after the language (`de`, which also serves `de-AT`); add the region
+(`pt-BR`) only when it matters. `fr/browser/` only fills in messages Zen
+ships empty in French: leave it out. Test with `intl.locale.requested` set
+to the language (restart Zen).
 
 ## Install
 

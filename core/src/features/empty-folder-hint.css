@@ -28,9 +28,21 @@
     /* keeps the slot's margins inside, away from Zen's collapse margin */
     display: flow-root !important;
 
-    /* Zen in French (the window's lang, set from Zen's language) */
+    /* Zen's language (the window's lang, set from Zen's locale) */
     &:lang(fr)::before {
       content: "Déposez des onglets ici" !important;
+    }
+
+    &:lang(de)::before {
+      content: "Tabs hierher ziehen" !important;
+    }
+
+    &:lang(it)::before {
+      content: "Trascina qui le schede" !important;
+    }
+
+    &:lang(pt)::before {
+      content: "Arraste abas para cá" !important;
     }
 
     &::before {

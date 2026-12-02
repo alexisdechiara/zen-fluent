@@ -1,4 +1,4 @@
-// Zen Fluent Enhanced: the French interface, when Zen is in French.
+// Zen Fluent Enhanced: the interface in Zen's language, when Enhanced has it.
 //
 // The code and both preferences.json files keep the English text; this
 // module swaps it for its translation where it is shown: the settings page,
@@ -11,9 +11,11 @@
 
 const BASE = "chrome://sine/content/Zen-Fluent-Enhanced/l10n/";
 // Every language Enhanced speaks besides English: the one list to add a
-// language to, with its folder enhanced/l10n/<language>/ (strings.json and
-// zen-fluent-enhanced.ftl)
-const LANGUAGES = new Set(["fr"]);
+// language to, by the name of its folder enhanced/l10n/<language>/
+// (strings.json and zen-fluent-enhanced.ftl). A language alone ("de") serves
+// all its regions (de-AT); add the region ("pt-BR") only when it matters,
+// and then it also serves the language's other regions (pt-PT).
+const LANGUAGES = new Set(["fr", "de", "it", "pt-BR"]);
 // The Fluent file, for the labels Zen sets by id (the Library's tabs, its
 // sidebar notification)
 const FLUENT_SOURCE = "zen-fluent-enhanced";
@@ -30,22 +32,35 @@ const ATTRIBUTES = [
 const SKIP = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "KBD"]);
 
 /**
- * Makes enhanced/l10n/<locale>/zen-fluent-enhanced.ftl available to the
+ * Makes enhanced/l10n/<language>/zen-fluent-enhanced.ftl available to the
  * document's localization, once per process and per document.
  *
  * @param {Document} doc
  */
 export function useFluent(doc) {
   const registry = L10nRegistry.getInstance();
+  const sources = [];
   if (!registry.hasSource(FLUENT_SOURCE)) {
-    registry.registerSources([
+    sources.push(
+      new L10nFileSource(FLUENT_SOURCE, "app", ["en-US"], `${BASE}en-US/`),
+    );
+  }
+  // Fluent asks for Zen's exact locale (es-ES), which may not be the
+  // folder's name (es): this source answers for that locale from the folder
+  const folder = language();
+  const name = `${FLUENT_SOURCE}-${folder}`;
+  if (folder && !registry.hasSource(name)) {
+    sources.push(
       new L10nFileSource(
-        FLUENT_SOURCE,
+        name,
         "app",
-        ["en-US", ...LANGUAGES],
-        `${BASE}{locale}/`,
+        [Services.locale.appLocaleAsBCP47],
+        `${BASE}${folder}/`,
       ),
-    ]);
+    );
+  }
+  if (sources.length) {
+    registry.registerSources(sources);
   }
   if (!doc[FLUENT_ADDED]) {
     doc[FLUENT_ADDED] = true;
@@ -53,10 +68,22 @@ export function useFluent(doc) {
   }
 }
 
-/** The language of the interface, or null for English. */
+let folderOf;
+/**
+ * The folder of the interface's language in enhanced/l10n/, or null for
+ * English. Zen's language only changes with a restart.
+ */
 export function language() {
-  const lang = Services.locale.appLocaleAsBCP47.split("-")[0];
-  return LANGUAGES.has(lang) ? lang : null;
+  if (folderOf === undefined) {
+    const locale = Services.locale.appLocaleAsBCP47;
+    const lang = locale.split("-")[0];
+    folderOf = LANGUAGES.has(locale)
+      ? locale
+      : LANGUAGES.has(lang)
+        ? lang
+        : ([...LANGUAGES].find((name) => name.split("-")[0] === lang) ?? null);
+  }
+  return folderOf;
 }
 
 let table = null;

@@ -9,6 +9,18 @@ one `vX.Y.Z` tag.
 
 ## [Unreleased]
 
+### Added
+
+- Zen Fluent Enhanced in **German**, **Italian** and **Brazilian
+  Portuguese** (Portugal's Portuguese gets the Brazilian text), and Zen
+  Fluent's empty folder hint in those languages.
+
+### Fixed
+
+- Enhanced's Fluent labels (the Library tabs, the update card, the pane in
+  Zen's settings window) now load for a language whose locale carries a
+  region (`es-ES`, `pt-BR`), not only for an exact folder name.
+
 ## [0.5.1] - 2026-12-02
 
 ### Added
