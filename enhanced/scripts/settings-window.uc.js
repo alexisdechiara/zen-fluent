@@ -159,6 +159,99 @@
             child && subnav.hasAttribute("expanded"),
           );
         };
+        // -------- The page's combo boxes --------
+        // An HTML <select> opens its list through the browser window's
+        // select popup: this window has none, so a click on one of the
+        // page's combo boxes opened nothing. The list opens here instead,
+        // as a menu of this window (a WinUI flyout in Zen Fluent), right
+        // under the box; picking an item sets the box and sends "change",
+        // as the page expects. The keyboard still changes the value with
+        // the arrows; Space, Enter, F4 or Alt+Down open the menu.
+        const menu = ctx.element(
+          "menupopup",
+          { id: "zf-sw-select-popup" },
+          doc.querySelector("popupset") ?? doc.documentElement,
+        );
+        let menuFor = null;
+        ctx.listen(menu, "command", (event) => {
+          const select = menuFor;
+          const value = event.target.getAttribute("value");
+          if (!select || value === null || select.value === value) {
+            return;
+          }
+          select.value = value;
+          const view = select.ownerDocument.defaultView;
+          select.dispatchEvent(new view.Event("input", { bubbles: true }));
+          select.dispatchEvent(new view.Event("change", { bubbles: true }));
+        });
+        ctx.listen(menu, "popuphidden", (event) => {
+          if (event.target === menu) {
+            menuFor?.focus();
+            menuFor = null;
+          }
+        });
+        const openMenu = (select) => {
+          const items = [];
+          for (const option of select.options) {
+            const item = doc.createXULElement("menuitem");
+            item.setAttribute("label", option.textContent);
+            item.setAttribute("value", option.value);
+            item.setAttribute("type", "radio");
+            if (option.selected) {
+              item.setAttribute("checked", "true");
+            }
+            if (option.disabled) {
+              item.setAttribute("disabled", "true");
+            }
+            items.push(item);
+          }
+          menu.replaceChildren(...items);
+          menuFor = select;
+          const box = select.getBoundingClientRect();
+          const area = frame.getBoundingClientRect();
+          menu.style.minWidth = `${Math.round(box.width)}px`;
+          menu.openPopupAtScreen(
+            Math.round(win.mozInnerScreenX + area.left + box.left),
+            Math.round(win.mozInnerScreenY + area.top + box.bottom + 2),
+            false,
+          );
+        };
+        const useMenus = (content) => {
+          const target = (event) => {
+            const select = event.target?.closest?.("select");
+            return select && !select.disabled && !select.multiple
+              ? select
+              : null;
+          };
+          const onDown = (event) => {
+            const select = target(event);
+            if (select && event.button === 0) {
+              event.preventDefault();
+              select.focus();
+              openMenu(select);
+            }
+          };
+          const onKey = (event) => {
+            const select = target(event);
+            const opens =
+              event.key === " " ||
+              event.key === "Enter" ||
+              event.key === "F4" ||
+              (event.altKey &&
+                (event.key === "ArrowDown" || event.key === "ArrowUp"));
+            if (select && opens) {
+              event.preventDefault();
+              openMenu(select);
+            }
+          };
+          content.addEventListener("mousedown", onDown, true);
+          content.addEventListener("keydown", onKey, true);
+          ctx.onCleanup(() => {
+            content.removeEventListener("mousedown", onDown, true);
+            content.removeEventListener("keydown", onKey, true);
+          });
+        };
+
         const buildSubnav = () => {
           const content = page();
           if (!content) {
@@ -193,6 +286,7 @@
           content.addEventListener("zf-route", markSelected);
           // The search view's height changes: the frame follows
           content.addEventListener("zf-search-resize", () => fit());
+          useMenus(content);
           syncLook();
           if (pending) {
             showSection(pending);

@@ -47,7 +47,10 @@ one `vX.Y.Z` tag.
   window can be resized and maximized (Zen opens it at a fixed size) and
   keeps its size; a button above the list folds it to its icons or
   unfolds it, whatever the width, and the folded list keeps every icon
-  centered.
+  centered. The page's combo boxes open again in the settings window
+  (an HTML list needs the browser window's select popup, which this
+  window lacks): their choices show in a menu of the window, under the
+  box.
 - Zen Fluent Enhanced, French: the text Zen 1.25b ships untranslated (its
   settings window, Little Zen's "Open in", the New Little Window menu
   item, a few toasts) is translated from Enhanced, after Zen's own

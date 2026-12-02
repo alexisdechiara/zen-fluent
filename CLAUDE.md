@@ -548,6 +548,12 @@ openerWindow, url })` works with `zen.little-window.enabled` false; no
   `zen.view.window.scheme`: core sets it. `ZenLittleWindow` keeps a
   preloaded Little Zen window: pick the main window by
   `:not([zen-little-window])` in tests, never `getMostRecentWindow`.
+  An HTML `<select>` in a chrome document opens through the browser
+  window's select popup: in the settings window (no such popup) it
+  opens nothing, so settings-window.uc.js opens a menupopup instead.
+  Zen opens that window `resizable=no`; Enhanced swaps
+  `ZenSettings.open()` while settings-page runs. HTML elements of a
+  chrome page have no `ownerGlobal`: use `ownerDocument.defaultView`.
 
 ## Tests
 
