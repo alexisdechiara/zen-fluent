@@ -8,6 +8,12 @@
 // search. Its "Open in main window" button moves the tab to the window it
 // came from (or the last one used) and closes the quick window; closing it
 // simply drops the tab.
+//
+// Deprecated: Zen 1.25 (Twilight first) has its own, Little Zen
+// (zen.little-window.enabled). Where Zen has it, the shortcut, the link's
+// menu (then Open link in Little Zen) and the Command Palette open Little
+// Zen instead, and nothing runs in a Little Zen window. The feature goes
+// once Little Zen reaches Zen's release builds.
 {
   const { ZFFeature } = ChromeUtils.importESModule(
     "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-feature.sys.mjs",
@@ -18,10 +24,29 @@
 
   const WIDTH = 520;
   const HEIGHT = 720;
-  const HTML = "http://www.w3.org/1999/xhtml";
+  const LITTLE_ZEN = "zen.little-window.enabled";
+
+  /** Zen's Little Zen service, or null where Zen has none (or it is off). */
+  function littleZen() {
+    if (!Services.prefs.getBoolPref(LITTLE_ZEN, false)) {
+      return null;
+    }
+    try {
+      return ChromeUtils.importESModule(
+        "resource:///modules/zen/littlewindow/ZenLittleWindow.sys.mjs",
+      ).ZenLittleWindow;
+    } catch {
+      return null;
+    }
+  }
 
   /** Opens a quick window beside win, with url or an empty URL bar. */
   function openQuickWindow(win, url) {
+    const little = littleZen();
+    if (little) {
+      little.open({ openerWindow: win, url: url || undefined });
+      return;
+    }
     const quick = win.OpenBrowserWindow({ zenSyncedWindow: false });
     if (!quick) {
       return;
@@ -45,6 +70,8 @@
 
   const feature = ZFFeature.attach(window, {
     name: "quick-window",
+    // Little Zen is Zen's own quick window
+    little: false,
     start(ctx) {
       const win = ctx.window;
       const doc = ctx.document;
@@ -140,6 +167,12 @@
         if (event.target === menu) {
           item.hidden =
             !win.gContextMenu?.onLink || win.gContextMenu.onMailtoLink;
+          item.setAttribute(
+            "label",
+            littleZen()
+              ? "Open link in Little Zen"
+              : "Open link in a quick window",
+          );
         }
       });
       ctx.listen(item, "command", () => {

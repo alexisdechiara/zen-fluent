@@ -56,7 +56,17 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
   le bouton des paramètres de Zen, et tout ce qui ouvre les paramètres sans
   nommer un volet, affiche la vue d'ensemble. La page reste sur sa section
   quand Sine relance les scripts (un mod installé, activé ou désactivé).
-  - _Recherche_ : le champ **Rechercher dans les paramètres** de Zen trouve
+  **Zen 1.25** ouvre ses paramètres dans une fenêtre à part (disposée comme
+  les paramètres de PowerToys par Zen Fluent) : la page y est un volet
+  **Zen Fluent** en bas de sa liste, ses sections dépliées dessous avec un
+  chevron, et l'entrée **Mods** de la fenêtre ouvre sa section **Mods**, qui
+  contient aussi les paramètres de Sine. Tous les accès ci-dessus ouvrent
+  alors cette fenêtre sur ce volet. Zen Fluent et Sine quittent
+  `about:preferences` (**More settings** dans la fenêtre) : plus de volet
+  Zen Fluent ni d'entrée Sine Mods (la page de Sine reste accessible depuis
+  la section Mods), et la recherche de Firefox d'origine ;
+  `about:preferences#zenFluent` ouvre la fenêtre.
+  - _Recherche_ (avant Zen 1.25) : le champ **Rechercher dans les paramètres** de Zen trouve
     les réglages de Zen Fluent (titres et descriptions, et tous les réglages
     d'une page dont le nom correspond) : ils s'affichent parmi les résultats
     de Firefox, sous le nom de Zen Fluent, comme de vrais réglages avec les
@@ -488,7 +498,12 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
   d'adresse s'ouvre pour taper une adresse ou une recherche. **Open in main
   window**, en bas de la page, déplace son onglet vers la fenêtre d'où il
   vient et la ferme ; fermer la fenêtre rapide abandonne simplement
-  l'onglet.
+  l'onglet. **Obsolète** : Zen 1.25 apporte la sienne, **Little Zen**
+  (d'abord dans Zen Twilight, `zen.little-window.enabled`). Là où Zen l'a,
+  le raccourci, le menu d'un lien (**Open link in Little Zen**) et la
+  palette de commandes ouvrent Little Zen à la place (raccourci de Zen :
+  Ctrl+Alt+N). Quick window sera retirée quand Little Zen arrivera dans les
+  versions stables de Zen.
 - **VPN card** (désactivé par défaut) : une carte dans la barre latérale,
   sous la carte média de Zen et au-dessus de la rangée du bas, affiche
   **VPN connecté** (un bouclier plein avec une coche) ou **VPN non

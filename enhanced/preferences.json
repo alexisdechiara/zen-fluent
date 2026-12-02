@@ -7,7 +7,7 @@
   },
   {
     "property": "zen-fluent.enhanced.settings-page",
-    "label": "Settings page ~a Zen Fluent page in Zen's settings, below Sine Mods; Ctrl+Alt+Shift+F~",
+    "label": "Settings page ~a Zen Fluent pane in Zen's settings window (in about:preferences before Zen 1.25), with Sine's mods; Ctrl+Alt+Shift+F~",
     "type": "checkbox",
     "defaultValue": true
   },
@@ -19,7 +19,7 @@
   },
   {
     "property": "zen-fluent.enhanced.settings-search",
-    "label": "Settings search as Ctrl+F ~only the categories with matches, Zen Fluent's settings among the results, from one match to the next~",
+    "label": "Settings search as Ctrl+F ~about:preferences before Zen 1.25: only the categories with matches, Zen Fluent's settings among the results, from one match to the next~",
     "type": "checkbox",
     "defaultValue": true
   },
@@ -562,7 +562,7 @@
   },
   {
     "property": "zen-fluent.enhanced.quick-window",
-    "label": "Quick window ~Ctrl+Alt+Shift+O or a link's menu: a small window outside your spaces~",
+    "label": "Quick window ~deprecated: Ctrl+Alt+Shift+O or a link's menu opens a small window outside your spaces, or Zen's Little Zen where Zen has it~",
     "type": "checkbox",
     "defaultValue": false
   },

@@ -31,7 +31,8 @@ forced-colors file (`a11y/forced-colors-<zone>.css`).
 - **Window**: `base/window-background.css`, `base/page-card.css`,
   `base/compact-mode.css`, `features/corners-winui/page-card.css`,
   `features/style-edge/page-card.css`, `features/loading-bar.css`,
-  `features/animations/tab-switch-animation.css`, `components/window/`.
+  `features/animations/tab-switch-animation.css`, `components/window/`,
+  Little Zen (`components/little-zen/`, `features/little-zen/`).
 - **Sidebar**: `components/sidebar/` and the options of tabs, folders,
   Essentials, spaces, toolbar buttons and compact mode (`features/tab-*`,
   `features/style-edge/tabs.css`, `style-edge/essentials.css`,
@@ -64,7 +65,9 @@ forced-colors file (`a11y/forced-colors-<zone>.css`).
   `components/panels/gradient-picker.css`, `components/menus/ctrl-tab.css`,
   `components/bookmarks-toolbar.css`, `features/bookmarks-autohide.css`.
 - **Fluent icons**: `features/fluent-icons/`, `features/animations/animated-icons.css`.
-- **Settings and internal pages**, in `core/userContent.css`:
+- **Settings and internal pages**: Zen 1.25's settings window
+  (`components/settings-window/`, in `core/chrome.css`), and in
+  `core/userContent.css`:
   `content/newtab.css`, `content/preferences/` (the Windows 11 Settings
   layout of Zen's settings: `layout.css`, `controls.css`),
   `content/sine/dialog.css`, `content/sine/pane.css` (Sine's Mods pane),

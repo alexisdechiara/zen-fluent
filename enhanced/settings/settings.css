@@ -163,6 +163,40 @@ button {
   gap: 8px;
 }
 
+/* In Zen's settings window (Zen 1.25, scripts/settings-window.uc.js): a
+   pane of 550px or so, with the window's margins; its script gives --mica
+   the window's background, and the header's actions wrap */
+:root[zen-window] {
+  /* On the window's layer, which Zen Fluent draws (PowerToys' layout): the
+     page's title takes the window's place and scrolls with the page */
+  background: transparent;
+
+  .main {
+    padding: 32px 40px 40px;
+  }
+
+  /* The pane is too narrow for the title and its actions side by side:
+     the actions go on a row of their own under the description, from the
+     start, as PowerToys puts a page's commands under its title */
+  .page-header {
+    position: static;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    background: none;
+  }
+
+  .page-actions {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: start;
+  }
+
+  .page-actions > .zone-switch:first-child {
+    padding-inline-start: 0;
+  }
+}
+
 /* -------- Sections and cards -------- */
 
 .section {
@@ -175,6 +209,12 @@ button {
 .section-title {
   margin: 24px 0 6px;
   font: 600 14px / 20px var(--zf-font, inherit);
+}
+
+/* A page's first section right under its header: as close as an infobar
+   or a card would be (Themes, Mods) */
+.view > .section:first-child > .section-title:first-child {
+  margin-top: 8px;
 }
 
 .card {
@@ -460,11 +500,12 @@ button {
   }
 }
 
-/* ComboBox */
+/* ComboBox: as wide as its longest choice up to 380px, so that a long
+   choice ("Zen's gradient, the material without one") is not cut */
 .combo {
   appearance: none;
   min-width: 200px;
-  max-width: 280px;
+  max-width: min(380px, 50vw);
   height: 32px;
   padding: 0 32px 1px 11px;
   border: 1px solid var(--zf-stroke-control, ButtonBorder);
@@ -1591,6 +1632,16 @@ button {
   height: auto;
   overflow: visible;
   padding-bottom: 8px;
+}
+
+/* In Zen's settings window, the pane already has the window's margins,
+   and the frame is as tall as the page */
+:root[zen-window][searching] {
+  overflow: hidden;
+
+  .main {
+    padding: 0 0 8px;
+  }
 }
 
 .search-view > .section:first-child > .section-title {
@@ -2770,6 +2821,36 @@ button {
 
 .mod-card {
   overflow: hidden;
+}
+
+/* A mod without a picture (settings.mjs, modArt): the accent wash of the
+   page's own art and a puzzle piece, so that every card has the same shape */
+.mod-placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      color-mix(in oklab, var(--accent) 30%, white),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      var(--accent),
+      color-mix(in oklab, var(--accent) 50%, #e3008c)
+    );
+
+  &::before {
+    width: 48px;
+    height: 48px;
+    background: rgb(255 255 255 / 90%);
+    content: "";
+    mask: url("icons/puzzle-piece.svg") no-repeat center / contain;
+  }
+
+  &.mod-details-image {
+    height: 160px;
+  }
 }
 
 .mod-tools .setting-actions {

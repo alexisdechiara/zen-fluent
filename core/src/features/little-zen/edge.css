@@ -1,0 +1,100 @@
+/* Zen Fluent: Little Zen as an Edge popup window (zen-fluent.little-zen = edge).
+   User sheet: declarations take !important to win over Zen's own CSS.
+   Microsoft Edge's popup and app windows: a slim bar, the address read-only
+   at a glance (a light field, the lock, the URL small and secondary, at the
+   start), and "Open in <space>" as a subtle button at the end, as Edge's
+   "Open in Microsoft Edge". */
+
+@media (-moz-pref("zen-fluent.little-zen", "edge")) {
+  :root[zen-little-window]:not([zen-little-window-urlbar-only]) {
+    --zen-toolbar-height: 40px !important;
+
+    & #nav-bar {
+      gap: 4px !important;
+      padding-inline: 6px 0 !important;
+    }
+
+    & #zen-little-window-open-in-space {
+      order: 1 !important;
+      height: 28px !important;
+      margin-inline: 2px 6px !important;
+      border-color: transparent !important;
+      background: none !important;
+      box-shadow: none !important;
+
+      & > #zen-little-window-spaces-button {
+        border-inline-start-color: transparent !important;
+      }
+    }
+
+    &
+      :is(
+        #zen-little-window-open-button,
+        #zen-little-window-spaces-button
+      ):hover {
+      background: var(--zf-fill-subtle-hover) !important;
+    }
+
+    & #zen-little-window-open-shortcut {
+      display: none !important;
+    }
+
+    & .titlebar-buttonbox-container {
+      order: 2 !important;
+      align-self: flex-start;
+    }
+
+    & #back-button > .toolbarbutton-icon {
+      border-radius: var(--zf-radius-control) !important;
+    }
+
+    /* -------- The address: read-only at a glance -------- */
+    & #urlbar-container {
+      margin-inline: 2px !important;
+    }
+
+    & #urlbar:not([breakout-extend]) {
+      & .urlbar-background {
+        margin: 4px 0 !important;
+        border: 1px solid transparent !important;
+        border-radius: var(--zf-radius-control) !important;
+        background: var(--zf-fill-subtle-hover) !important;
+      }
+
+      &:hover .urlbar-background {
+        background: var(--zf-fill-subtle-press) !important;
+      }
+
+      &[focused] .urlbar-background {
+        border-color: var(--zf-accent) !important;
+        background: var(--zf-layer-alt) !important;
+      }
+
+      & .urlbar-input-box {
+        position: relative !important;
+      }
+
+      & .urlbar-input {
+        position: static !important;
+        inset: auto !important;
+        padding-inline: 0 !important;
+        translate: none !important;
+        text-align: start !important;
+        color: var(--zf-text-secondary) !important;
+        font-size: 12px !important;
+      }
+
+      &[focused] .urlbar-input {
+        color: var(--zf-text-primary) !important;
+      }
+
+      & #identity-box {
+        order: -1 !important;
+      }
+
+      & #zen-little-window-container {
+        order: 999 !important;
+      }
+    }
+  }
+}

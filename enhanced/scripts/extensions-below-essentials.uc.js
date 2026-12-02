@@ -24,6 +24,8 @@
 
   const feature = ZFFeature.attach(window, {
     name: "extensions-below-essentials",
+    // No sidebar in a Little Zen window
+    little: false,
     start(ctx) {
       const { document } = ctx;
       const list = document.getElementById("zen-overflow-extensions-list");

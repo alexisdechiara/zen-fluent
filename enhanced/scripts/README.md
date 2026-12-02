@@ -26,6 +26,7 @@ editor: `chrome://browser/content/zen-components/windows/zen-boost-editor.xhtml`
     name: "<name>",
     // default: true,  // when the checkbox is on by default
     // private: false, // never in a private window (the features that color the window)
+    // little: false, // never in a Little Zen window (no sidebar: its cards, the tour)
     start(ctx) {
       // Everything added through ctx is undone when the feature stops:
       // ctx.listen(target, type, fn), ctx.observePref(name, fn),

@@ -1,0 +1,229 @@
+/* Zen Fluent Enhanced: the Zen Fluent pane of Zen's settings window (Zen 1.25).
+   An author sheet that scripts/settings-window.uc.js adds to the window: it
+   styles the elements the script adds, in the window's own look. */
+
+/* The page's sections, under the Zen Fluent entry while its pane is shown */
+#zf-sw-subnav {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s cubic-bezier(0, 0, 0, 1);
+
+  &[expanded] {
+    grid-template-rows: 1fr;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* The grid's one row: folded to 0, the sections keep their size inside */
+.zf-sw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#zf-sw-subnav[expanded] .zf-sw-list {
+  padding-block: 2px 4px;
+}
+
+.zf-sw-section {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 36px;
+  margin: 0;
+  /* NavigationView's child items: one level in (the parent's icon, 16px,
+     then its gap) */
+  padding: 0 12px 0 48px;
+  border: none;
+  border-radius: var(--zf-radius-control, 4px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  -moz-window-dragging: no-drag;
+
+  & img {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    -moz-context-properties: fill, fill-opacity;
+    fill: currentcolor;
+  }
+
+  & span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background: var(--zf-fill-subtle-hover, rgb(128 128 128 / 10%));
+  }
+
+  &:hover:active {
+    background: var(--zf-fill-subtle-press, rgb(128 128 128 / 8%));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--zf-text-primary, CanvasText);
+    outline-offset: -2px;
+  }
+
+  /* The selected section: the parent's fill and accent pill move to it */
+  &[selected] {
+    background: var(--zf-fill-subtle-hover, rgb(128 128 128 / 12%));
+
+    &::before {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 3px;
+      height: 16px;
+      margin-block: auto;
+      border-radius: 2px;
+      background: var(--zf-accent, AccentColor);
+      content: "";
+    }
+  }
+}
+
+/* A section selected: Zen Fluent (core, settings-window/layout.css) moves the
+   entry's fill and pill to it, on the entry's zf-child-selected */
+
+/* The entry's own icon, as Zen's (16px, the text's color), and the chevron
+   of a NavigationView item with children, turned while they show */
+#zf-sw-category {
+  & > img {
+    -moz-context-properties: fill, fill-opacity;
+    fill: currentcolor;
+  }
+
+  &::after {
+    width: 12px;
+    height: 12px;
+    margin-inline-start: auto;
+    background: currentcolor;
+    content: "";
+    mask: url("icons/chevron-down.svg") no-repeat center / contain;
+    opacity: 0.8;
+    transition: rotate 0.2s cubic-bezier(0, 0, 0, 1);
+  }
+
+  &:has(+ #zf-sw-subnav[expanded])::after {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+/* The page fills the pane, which scrolls inside its frame (not during a
+   search: the pane is then one of the results, as tall as its matches) */
+:root[data-pane="zen-fluent"]:not([data-filtering]) #zen-settings-panes {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+
+#zen-settings-pane-zen-fluent {
+  flex: 1;
+  min-height: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+#zf-sw-frame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* During Zen's search the panes are results: the page's sections are not
+   shown under the entry */
+:root[data-filtering] #zf-sw-subnav {
+  display: none;
+}
+
+/* NavigationView's compact mode (core settings-window/layout.css,
+   --zf-sw-nav): the sections show their icon only, their name in a
+   tooltip */
+@container style(--zf-sw-nav: compact) {
+  .zf-sw-section {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+
+    & span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  #zf-sw-category::after {
+    display: none;
+  }
+}
+
+/* The button that folds or unfolds the list (NavigationView's
+   PaneToggleButton), above the entries */
+#zf-sw-nav-toggle {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 36px;
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
+  border-radius: var(--zf-radius-control, 4px);
+  background: none;
+  color: inherit;
+  -moz-window-dragging: no-drag;
+
+  & > img {
+    width: 16px;
+    height: 16px;
+    -moz-context-properties: fill, fill-opacity;
+    fill: currentcolor;
+  }
+
+  &:hover {
+    background: var(--zf-fill-subtle-hover, rgb(128 128 128 / 10%));
+  }
+
+  &:hover:active {
+    background: var(--zf-fill-subtle-press, rgb(128 128 128 / 6%));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--zf-text-primary, CanvasText);
+    outline-offset: -2px;
+  }
+}
+
+/* Zen's Mods entry: Sine's mods are in Zen Fluent's Mods section */
+#zen-settings-links > [data-action="open-mods"] {
+  display: none;
+}

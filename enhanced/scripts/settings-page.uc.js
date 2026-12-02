@@ -5,10 +5,13 @@
 // (enhanced/settings/). This script registers the page
 // (lib/zf-settings.sys.mjs) and adds its entry points: a Zen Fluent item in
 // the app menu, under Settings, and in the Tools menu, and
-// Ctrl+Alt+Shift+F. Quick Settings' "All settings" opens it too. Zen's
-// settings get a Zen Fluent entry below Sine Mods, whose pane shows the page
-// (about:preferences#zenFluent). A settings tab restored before the page was
-// registered shows an error: it is reloaded once the page exists.
+// Ctrl+Alt+Shift+F. Quick Settings' "All settings" opens it too. Before Zen
+// 1.25, Zen's settings get a Zen Fluent entry below Sine Mods, whose pane
+// shows the page (about:preferences#zenFluent); from Zen 1.25 the page lives
+// in Zen's settings window (settings-window.uc.js) and about:preferences
+// only loses Sine's entry, now the window's Mods. A settings tab restored
+// before the page was registered shows an error: it is reloaded once the
+// page exists.
 {
   const { ZFFeature } = ChromeUtils.importESModule(
     "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-feature.sys.mjs",
@@ -16,6 +19,8 @@
   const {
     SETTINGS_URL,
     openSettings,
+    hasSettingsWindow,
+    resizableSettingsWindow,
     useAboutPage,
     rememberSection,
     takeSection,
@@ -41,6 +46,8 @@
       const { document } = ctx;
       const win = ctx.window;
       ctx.onCleanup(useAboutPage());
+      // Zen 1.25's settings window: resizable, maximizable
+      ctx.onCleanup(resizableSettingsWindow());
 
       for (const tab of gBrowser.tabs) {
         const browser = tab.linkedBrowser;
@@ -128,7 +135,47 @@
         doc.defaultView?.top === doc.defaultView &&
         doc.defaultView.browsingContext?.topChromeWindow === win;
 
+      // Zen 1.25: Zen Fluent's settings and Sine's mods live in Zen's
+      // settings window (settings-window.uc.js, its Mods section holds
+      // Sine's marketplace, mods and settings). about:preferences keeps
+      // Firefox's own panes and search: Sine's entry leaves its navigation
+      // (its pane stays reachable for a mod's settings the page cannot draw:
+      // "Open in Sine"), and a link to Zen Fluent's pane opens the window.
+      function moveToWindow(doc, hash = doc.location.hash) {
+        const prefsWin = doc.defaultView;
+        if (doc.getElementById("zf-prefs-moved")) {
+          return;
+        }
+        const style = doc.createElementNS(HTML, "style");
+        style.id = "zf-prefs-moved";
+        style.textContent = `#category-sine-mods { display: none !important; }`;
+        doc.head?.append(style);
+        const send = (target) => {
+          const zf = target.match(/^#zenFluent(?:-(\w+))?$/);
+          if (zf) {
+            openSettings(win, zf[1] ?? "");
+            try {
+              prefsWin.gotoPref("paneGeneral");
+            } catch {}
+          }
+        };
+        const onHash = () => send(doc.location.hash);
+        prefsWin.addEventListener("hashchange", onHash);
+        send(hash);
+        const remove = () => {
+          removers.delete(remove);
+          prefsWin.removeEventListener("hashchange", onHash);
+          style.remove();
+        };
+        removers.add(remove);
+        prefsWin.addEventListener("unload", remove, { once: true });
+      }
+
       function addPane(doc, hash = doc.location.hash) {
+        if (hasSettingsWindow()) {
+          moveToWindow(doc, hash);
+          return;
+        }
         const prefsWin = doc.defaultView;
         const categories = doc.getElementById("categories");
         const main = doc.getElementById("mainPrefPane");

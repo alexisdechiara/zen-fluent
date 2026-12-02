@@ -133,9 +133,14 @@ const l10n = ChromeUtils.importESModule(
   `${BASE}Zen-Fluent-Enhanced/scripts/lib/zf-l10n.sys.mjs`,
 );
 const $ = (selector, root = document) => root.querySelector(selector);
-const chromeWindow = () =>
-  window.browsingContext.topChromeWindow ??
-  Services.wm.getMostRecentWindow("navigator:browser");
+// A browser window: in Zen's settings window (Zen 1.25) the page's top
+// window has no tabs, so it acts on the last browser window used
+const chromeWindow = () => {
+  const top = window.browsingContext.topChromeWindow;
+  return top?.gBrowser
+    ? top
+    : (Services.wm.getMostRecentWindow("navigator:browser") ?? top);
+};
 
 /** An element: el("div.card.big", { title: "…" }, child, "text"…). */
 function el(spec, attributes = {}, ...children) {
@@ -1227,7 +1232,7 @@ function recommendations() {
 function renderThemes() {
   return [
     section(
-      "Themes",
+      "Ready-made themes",
       el(
         "p.section-desc",
         {},
@@ -1627,15 +1632,7 @@ function modItem(entry, layout, actions) {
     return el(
       `article.card.mod-card.${entry.verdict.key}`,
       { "data-pref": entry.pref ?? "" },
-      entry.image
-        ? el("img.mod-image", {
-            src: entry.image,
-            alt: "",
-            loading: "lazy",
-            referrerpolicy: "no-referrer",
-            onerror: (event) => event.currentTarget.remove(),
-          })
-        : null,
+      modArt(entry, "mod-image", true),
       el("div.mod-card-head", {}, title, verdictBadge(entry.verdict.key)),
       meta,
       el("p.mod-summary", {}, entry.summary || entry.verdict.reason),
@@ -1678,6 +1675,121 @@ const modPrefs = new Map();
 
 function openInSine() {
   chromeWindow().openPreferences("paneSineMods");
+}
+
+// Sine's own settings (its core/settings.json), drawn here since its entry
+// left about:preferences for Zen's settings window (Zen 1.25)
+const SINE_PREFS = [
+  {
+    property: "sine.engine.auto-update",
+    type: "checkbox",
+    defaultValue: true,
+    title: "Update Sine automatically",
+    description: "Sine installs its new versions by itself",
+    icon: "arrow-download",
+  },
+  {
+    property: "sine.allow-unsafe-js",
+    type: "checkbox",
+    defaultValue: false,
+    title: "Scripts from unofficial sources",
+    description:
+      "Runs the scripts of mods installed outside the marketplace (Zen Fluent Enhanced from GitHub needs it)",
+    icon: "warning",
+  },
+  {
+    property: "sine.allow-external-marketplace",
+    type: "checkbox",
+    defaultValue: false,
+    title: "Another marketplace",
+    description: "Reads the mods from a marketplace of your choice",
+    icon: "globe-search",
+  },
+  {
+    property: "sine.marketplace-url",
+    type: "url",
+    defaultValue: "",
+    title: "Marketplace address",
+    description: "The address of its marketplace.json",
+    icon: "link",
+    conditions: [
+      { if: { property: "sine.allow-external-marketplace", value: true } },
+    ],
+  },
+  {
+    property: "sine.enable-dev",
+    type: "checkbox",
+    defaultValue: false,
+    title: "Developer commands",
+    description: "Sine's developer commands in the command palette",
+    icon: "flash",
+  },
+];
+
+/** Sine's version, read from its engine.json ("" where it cannot be read). */
+async function sineVersion() {
+  try {
+    const response = await fetch("chrome://userscripts/content/engine.json");
+    return String((await response.json()).version ?? "");
+  } catch {
+    return "";
+  }
+}
+
+function sineSection() {
+  observePrefs(SINE_PREFS.map((pref) => pref.property));
+  const desc = el(
+    "p.section-desc",
+    {},
+    "Sine installs and runs the mods. Its settings, with those it only shows on its own page.",
+  );
+  sineVersion().then((version) => {
+    if (version) {
+      desc.textContent = `Sine ${version} installs and runs the mods. Its settings, with those it only shows on its own page.`;
+    }
+  });
+  return section(
+    "Sine",
+    desc,
+    ...SINE_PREFS.map((pref) => settingRow(pref, { iconName: pref.icon })),
+    el(
+      "div.card.setting",
+      {},
+      el("span.card-icon", {}, icon("open")),
+      el(
+        "div.setting-text",
+        {},
+        el("span.setting-title", {}, "Sine's page"),
+        el(
+          "span.setting-desc",
+          {},
+          "Its update branch, restart and the settings of mods this page cannot draw",
+        ),
+      ),
+      el(
+        "div.setting-actions",
+        {},
+        el("button.button", { onclick: openInSine }, "Open"),
+      ),
+    ),
+  );
+}
+
+/** A mod's picture, or a placeholder in the same place when it has none
+ * or it does not load: every card keeps the same shape. */
+function modArt(entry, kind, lazy = false) {
+  const placeholder = () =>
+    el(`div.${kind}.mod-placeholder`, { "aria-hidden": "true" });
+  if (!entry.image) {
+    return placeholder();
+  }
+  return el(`img.${kind}`, {
+    src: entry.image,
+    alt: "",
+    loading: lazy ? "lazy" : null,
+    referrerpolicy: "no-referrer",
+    onerror: (event) => event.currentTarget.replaceWith(placeholder()),
+  });
 }
 
 /** Its preferences.json, or null when this page cannot draw all of it. */
@@ -1808,14 +1920,7 @@ function modDetails(entry, primaryAction) {
   const dialog = el(
     "dialog.mod-dialog.mod-details",
     { "aria-label": entry.name },
-    entry.image
-      ? el("img.mod-details-image", {
-          src: entry.image,
-          alt: "",
-          referrerpolicy: "no-referrer",
-          onerror: (event) => event.currentTarget.remove(),
-        })
-      : null,
+    modArt(entry, "mod-details-image"),
     el(
       "div.mod-dialog-header",
       {},
@@ -2466,6 +2571,7 @@ function renderMods() {
       ),
       installed.node,
     ),
+    sineSection(),
   ];
 }
 
@@ -3644,7 +3750,11 @@ function spaceIcon(space) {
   if (space.icon?.endsWith(".svg")) {
     return el("img.icon.space-icon", { src: space.icon, alt: "" });
   }
-  return el("span.space-icon", { "aria-hidden": "true" }, space.icon || "•");
+  if (!space.icon) {
+    // A space without an icon: the Spaces section's own icon, not a dot
+    return el("img.icon.space-icon", { src: "icons/layer.svg", alt: "" });
+  }
+  return el("span.space-icon", { "aria-hidden": "true" }, space.icon);
 }
 
 /** One space: its overrides, each with its value, and "Add a setting". */

@@ -39,6 +39,8 @@
 
   const feature = ZFFeature.attach(window, {
     name: "efficiency-card",
+    // A card in the sidebar: none in a Little Zen window
+    little: false,
     start(ctx) {
       const win = ctx.window;
       const doc = ctx.document;

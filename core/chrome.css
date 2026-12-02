@@ -214,6 +214,17 @@
 @import url("src/a11y/forced-colors-urlbar.css") not
   (-moz-pref("zen-fluent.fluent-urlbar", false));
 
+/* Little Zen (Zen 1.25): the Window zone, after the URL bar so its own
+   address field wins over the URL bar options */
+@import url("src/components/little-zen/base.css") not
+  (-moz-pref("zen-fluent.fluent-window", false));
+@import url("src/features/little-zen/explorer.css") not
+  (-moz-pref("zen-fluent.fluent-window", false));
+@import url("src/features/little-zen/edge.css") not
+  (-moz-pref("zen-fluent.fluent-window", false));
+@import url("src/features/little-zen/peek.css") not
+  (-moz-pref("zen-fluent.fluent-window", false));
+
 /* Bookmarks toolbar */
 @import url("src/components/bookmarks-toolbar.css") not
   (-moz-pref("zen-fluent.fluent-screens", false));
@@ -400,6 +411,12 @@
   (-moz-pref("zen-fluent.fluent-screens", false));
 @import url("src/a11y/forced-colors-screens.css") not
   (-moz-pref("zen-fluent.fluent-screens", false));
+
+/* Zen's settings window (Zen 1.25): the Settings zone */
+@import url("src/components/settings-window/layout.css") not
+  (-moz-pref("zen-fluent.fluent-content", false));
+@import url("src/components/settings-window/controls.css") not
+  (-moz-pref("zen-fluent.fluent-content", false));
 
 /* Notifications */
 @import url("src/components/notifications/infobar-severity.css") not

@@ -48,6 +48,8 @@
 
   const feature = ZFFeature.attach(window, {
     name: "update-card",
+    // A card in the sidebar: none in a Little Zen window
+    little: false,
     default: true,
     private: false,
     start(ctx) {

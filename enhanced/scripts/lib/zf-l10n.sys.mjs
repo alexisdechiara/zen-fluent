@@ -255,6 +255,20 @@ export function watchWindow(win) {
     return;
   }
   watched.add(win);
+  // Zen's own text it ships untranslated (enhanced/l10n/<language>/browser/):
+  // a window's first translation does not reach Enhanced's Fluent source,
+  // so the window is translated again once the source is there
+  const doc = win.document;
+  if (doc.l10n) {
+    useFluent(doc);
+    const again = () =>
+      doc.l10n.translateFragment(doc.documentElement).catch(() => {});
+    if (doc.readyState === "complete") {
+      again();
+    } else {
+      win.addEventListener("load", again, { once: true });
+    }
+  }
   const stop = watch(win.document, {
     accept: (element) => !!element.closest?.(MARK),
   });

@@ -31,8 +31,9 @@
       border-inline-end: 1px solid var(--zf-stroke-control);
     }
 
-    /* Compact mode: the sidebar is gone, only the toolbar edge remains */
-    :root[zen-compact-mode="true"] & {
+    /* Compact mode and Little Zen (zen-little-window, no sidebar): only the
+       toolbar edge remains */
+    :root:is([zen-compact-mode="true"], [zen-little-window]) & {
       border-inline: 0;
       border-radius: 0 !important;
     }

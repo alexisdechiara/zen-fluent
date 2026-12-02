@@ -1,0 +1,111 @@
+/* Zen Fluent: Little Zen as PowerToys Peek (zen-fluent.little-zen = peek).
+   User sheet: declarations take !important to win over Zen's own CSS.
+   PowerToys Peek's title bar: the site's name as a window title (no field
+   until the pointer is over it or it has the focus), and "Open in <space>"
+   as Peek's "Open with" button, an accent button by the caption buttons.
+   The page takes all the room. */
+
+@media (-moz-pref("zen-fluent.little-zen", "peek")) {
+  :root[zen-little-window]:not([zen-little-window-urlbar-only]) {
+    --zen-toolbar-height: 40px !important;
+
+    & #nav-bar {
+      gap: 4px !important;
+      padding-inline: 8px 0 !important;
+    }
+
+    & #zen-little-window-open-in-space {
+      order: 1 !important;
+      height: 28px !important;
+      margin-inline: 4px 8px !important;
+      border-color: transparent !important;
+      background: var(--zf-accent) !important;
+      color: var(--zf-on-accent) !important;
+
+      & > #zen-little-window-spaces-button {
+        border-inline-start-color: color-mix(
+          in srgb,
+          var(--zf-on-accent) 25%,
+          transparent
+        ) !important;
+      }
+    }
+
+    & :is(#zen-little-window-open-button, #zen-little-window-spaces-button) {
+      &:hover,
+      &[open] {
+        background: var(--zf-accent-hover) !important;
+      }
+
+      &:hover:active {
+        background: var(--zf-accent-pressed) !important;
+      }
+    }
+
+    & #zen-little-window-open-label,
+    & #zen-little-window-open-label > b,
+    & #zen-little-window-open-shortcut {
+      color: var(--zf-on-accent) !important;
+    }
+
+    & #zen-little-window-open-shortcut {
+      opacity: 0.75;
+    }
+
+    & #zen-little-window-spaces-button {
+      fill: var(--zf-on-accent) !important;
+    }
+
+    & .titlebar-buttonbox-container {
+      order: 2 !important;
+      align-self: flex-start;
+    }
+
+    /* -------- The address as a title: a field on hover and focus -------- */
+    & #urlbar:not([breakout-extend]) {
+      & .urlbar-background {
+        margin: 4px 0 !important;
+        border: 1px solid transparent !important;
+        border-radius: var(--zf-radius-control) !important;
+        background: none !important;
+      }
+
+      &:hover .urlbar-background {
+        background: var(--zf-fill-subtle-hover) !important;
+      }
+
+      &[focused] .urlbar-background {
+        border-color: var(--zf-stroke-control) !important;
+        border-block-end: 2px solid var(--zf-accent) !important;
+        background: var(--zf-layer-alt) !important;
+      }
+
+      & .urlbar-input-box {
+        position: relative !important;
+      }
+
+      & .urlbar-input {
+        position: static !important;
+        inset: auto !important;
+        padding-inline: 0 !important;
+        translate: none !important;
+        text-align: start !important;
+        font-size: 12px !important;
+      }
+
+      /* At rest, only the site's icon and its name: the window's title */
+      &:not([focused], :hover)
+        :is(#zen-copy-url-button, #zen-little-window-container) {
+        opacity: 0 !important;
+      }
+
+      & #identity-box {
+        order: -1 !important;
+      }
+
+      & #zen-little-window-container {
+        order: 999 !important;
+      }
+    }
+  }
+}

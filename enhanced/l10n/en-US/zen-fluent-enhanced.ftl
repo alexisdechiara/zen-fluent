@@ -17,3 +17,6 @@ zf-update-card-notes-tooltip =
 zf-update-card-settings-label = Settings
 zf-update-card-settings-tooltip =
     .title = Open Zen Fluent's settings
+
+# The Zen Fluent entry of Zen's settings window (scripts/settings-window.uc.js)
+zen-settings-window-pane-zen-fluent = Zen Fluent

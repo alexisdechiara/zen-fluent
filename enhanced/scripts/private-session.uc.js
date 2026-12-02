@@ -65,6 +65,8 @@
 
   const feature = ZFFeature.attach(window, {
     name: "private-session",
+    // A card in the sidebar: none in a Little Zen window
+    little: false,
     default: true,
     start(ctx) {
       const win = ctx.window;

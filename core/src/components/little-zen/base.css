@@ -1,0 +1,170 @@
+/* Zen Fluent: Little Zen (Zen 1.25), what every Little Zen look shares.
+   User sheet: declarations take !important to win over Zen's own CSS.
+   Little Zen (zen-little-window on the root) is a small window for a quick
+   link: one toolbar with Back, the URL and "Open in <space>". Its address
+   field is drawn apart from the main window's URL bar: none of the URL bar
+   options (shape, accent line, floating color) reach it, each look
+   (features/little-zen-*.css) draws its own. Here: the split button, the
+   container chip, the intro (a TeachingTip) and the download cards. */
+
+:root[zen-little-window] {
+  /* The main URL bar's accent line and smoke stay in the main window */
+  & #urlbar .urlbar-background::after,
+  & #urlbar .urlbar-background::before {
+    display: none !important;
+  }
+
+  & #urlbar:not([breakout-extend]) .urlbar-background {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  /* -------- "Open in <space>": a WinUI SplitButton -------- */
+  & #zen-little-window-open-in-space {
+    height: 32px !important;
+    border: 1px solid var(--zf-stroke-control) !important;
+    border-radius: var(--zf-radius-control) !important;
+    background: var(--zf-fill-control) !important;
+    box-shadow: var(--zf-elevation-control);
+    color: var(--zf-text-primary) !important;
+    font-size: 12px;
+
+    /* The chevron at the end, as a SplitButton has it (Zen puts it first
+       on Windows) */
+    & > #zen-little-window-open-button {
+      order: 0;
+      border-inline-start: 0 !important;
+    }
+
+    & > #zen-little-window-spaces-button {
+      order: 1;
+      border-inline-start: 1px solid var(--zf-stroke-divider) !important;
+    }
+  }
+
+  & :is(#zen-little-window-open-button, #zen-little-window-spaces-button) {
+    &:hover,
+    &[open] {
+      background: var(--zf-fill-control-hover) !important;
+    }
+
+    &:hover:active {
+      background: var(--zf-fill-control-press) !important;
+    }
+  }
+
+  & #zen-little-window-open-button {
+    gap: 8px !important;
+    padding-inline: 12px 10px !important;
+  }
+
+  & #zen-little-window-spaces-button {
+    padding-inline: 8px !important;
+
+    & > .toolbarbutton-icon {
+      width: 12px !important;
+      height: 12px !important;
+      opacity: 0.8 !important;
+    }
+  }
+
+  & #zen-little-window-open-label {
+    color: var(--zf-text-secondary) !important;
+
+    & > b {
+      color: var(--zf-text-primary) !important;
+      font-weight: 600;
+    }
+  }
+
+  /* The shortcut, as WinUI writes a keyboard accelerator: secondary text */
+  & #zen-little-window-open-shortcut {
+    padding: 0 !important;
+    background: none !important;
+    color: var(--zf-text-tertiary) !important;
+    font-size: 11px !important;
+  }
+
+  /* -------- The container chip -------- */
+  & #zen-little-window-container {
+    height: 22px !important;
+    padding-inline: 8px !important;
+    border-radius: var(--zf-radius-control) !important;
+    background: var(--zf-fill-subtle-hover) !important;
+    color: var(--zf-text-secondary) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+
+    &:hover {
+      background: var(--zf-fill-subtle-press) !important;
+      color: var(--zf-text-primary) !important;
+    }
+
+    /* No container (Zen hides the container's icon): still the button
+       that picks one, but quiet until the pointer comes */
+    &:has(> #zen-little-window-container-icon[hidden]):not(:hover, [open]) {
+      background: transparent !important;
+      color: var(--zf-text-tertiary) !important;
+      font-weight: normal !important;
+    }
+  }
+
+  /* -------- The intro: a TeachingTip -------- */
+  & #zen-little-window-intro {
+    gap: 4px !important;
+    padding: 12px 12px 16px 16px !important;
+    border: 1px solid var(--zf-stroke-control) !important;
+    border-radius: var(--zf-radius-overlay) !important;
+    background: var(--zf-acrylic-over-page) !important;
+    box-shadow: var(--zf-shadow-flyout) !important;
+    color: var(--zf-text-primary) !important;
+  }
+
+  & #zen-little-window-intro-title {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  & #zen-little-window-intro-description {
+    color: var(--zf-text-secondary) !important;
+    font-size: 12px !important;
+    opacity: 1 !important;
+  }
+
+  & :is(#zen-little-window-intro-close, .zen-little-window-download-close) {
+    padding: 6px !important;
+    border-radius: var(--zf-radius-control) !important;
+    opacity: 1 !important;
+    fill: var(--zf-text-secondary) !important;
+
+    &:hover {
+      background: var(--zf-fill-subtle-hover) !important;
+      fill: var(--zf-text-primary) !important;
+    }
+  }
+
+  /* -------- Downloads: flyout cards, an accent ProgressRing -------- */
+  & .zen-little-window-download {
+    border: 1px solid var(--zf-stroke-control) !important;
+    border-radius: var(--zf-radius-overlay) !important;
+    background: var(--zf-acrylic-over-page) !important;
+    box-shadow: var(--zf-shadow-flyout) !important;
+    color: var(--zf-text-primary) !important;
+  }
+
+  &
+    .zen-little-window-download[downloading]
+    > .zen-little-window-download-progress {
+    color: var(--zf-accent) !important;
+  }
+
+  &
+    :is(
+      .zen-little-window-download-status,
+      .zen-little-window-download-source
+    ) {
+    color: var(--zf-text-secondary) !important;
+    font-size: 12px !important;
+    opacity: 1 !important;
+  }
+}

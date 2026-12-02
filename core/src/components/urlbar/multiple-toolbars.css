@@ -2,9 +2,10 @@
    User sheet: declarations take !important to win over Zen's own CSS. */
 
 /* -------- Multiple toolbars: centered, 560px at most (design) -------- */
-/* Edge's field spans the toolbar */
+/* Edge's field spans the toolbar. Not in Little Zen: its looks draw their
+   own address field (components/little-zen/, features/little-zen/) */
 
-:root:not([zen-single-toolbar="true"]) {
+:root:not([zen-single-toolbar="true"], [zen-little-window]) {
   #urlbar-container {
     flex: 1 1 auto !important;
     justify-content: center !important;
@@ -25,7 +26,7 @@
    the field plus 3px all round, as tall as the toolbar, at its top (the
    pill shape sizes its own: features/url-style/pill.css). */
 @media not ((-moz-pref("zen-fluent.url-style", "pill")) or ((-moz-pref("zen-fluent.style", "edge")) and (not (-moz-pref("zen-fluent.url-style", "textbox"))) and (not (-moz-pref("zen-fluent.url-style", "transparent"))) and (not (-moz-pref("zen-fluent.url-style", "flat"))))) {
-  :root:not([zen-single-toolbar="true"])
+  :root:not([zen-single-toolbar="true"], [zen-little-window])
     #urlbar[breakout-extend]:not([zen-floating-urlbar="true"]) {
     --urlbar-container-height: calc(var(--urlbar-height) + 6px) !important;
 
