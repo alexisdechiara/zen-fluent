@@ -9,6 +9,8 @@ one `vX.Y.Z` tag.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-02
+
 ### Added
 
 - **Little Zen** (`zen-fluent.little-zen`, Window and menus): Zen 1.25's
