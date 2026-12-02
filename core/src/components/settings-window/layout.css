@@ -272,8 +272,9 @@
   }
 
   /* Enhanced's Zen Fluent pane (settings-window.uc.js): its page fills the
-     layer and shows its own title, at the same place */
-  &[data-pane="zen-fluent"] {
+     layer and shows its own title, at the same place. Not during a search:
+     the pane is then one of the results, under Zen's title */
+  &[data-pane="zen-fluent"]:not([data-filtering]) {
     & #zen-settings-panes {
       padding: 0 !important;
     }

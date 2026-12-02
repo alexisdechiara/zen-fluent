@@ -128,8 +128,9 @@
   }
 }
 
-/* The page fills the pane, which scrolls inside its frame */
-:root[data-pane="zen-fluent"] #zen-settings-panes {
+/* The page fills the pane, which scrolls inside its frame (not during a
+   search: the pane is then one of the results, as tall as its matches) */
+:root[data-pane="zen-fluent"]:not([data-filtering]) #zen-settings-panes {
   display: flex;
   padding: 0;
   overflow: hidden;
@@ -151,4 +152,10 @@
   min-height: 0;
   border: 0;
   background: transparent;
+}
+
+/* During Zen's search the panes are results: the page's sections are not
+   shown under the entry */
+:root[data-filtering] #zf-sw-subnav {
+  display: none;
 }

@@ -29,7 +29,9 @@ one `vX.Y.Z` tag.
   each setting its own card, and WinUI buttons, combo boxes, text boxes,
   switches and dialogs. The three caption buttons are back. Zen Fluent
   Enhanced writes the window's title in the title bar and folds the Zen
-  Fluent sections under their entry with a chevron.
+  Fluent sections under their entry with a chevron; the window's search
+  finds Zen Fluent's settings too, under a Zen Fluent heading, and a
+  page's commands sit on their own row under its title.
 - Zen Fluent Enhanced, **Mods** section: Sine's own settings (automatic
   updates, scripts from unofficial sources, another marketplace and its
   address, developer commands), Sine's version, and a link to Sine's page

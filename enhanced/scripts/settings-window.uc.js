@@ -118,6 +118,12 @@
           },
           panes,
         );
+        // Before Zen's "nothing found" note and "Search in More Settings",
+        // which close the search results
+        const note = doc.getElementById("zen-settings-filter-empty");
+        if (note?.parentNode === panes) {
+          panes.insertBefore(pane, note);
+        }
         const frame = ctx.element(
           "html:iframe",
           { id: "zf-sw-frame", src: PAGE },
@@ -184,6 +190,8 @@
             }),
           );
           content.addEventListener("zf-route", markSelected);
+          // The search view's height changes: the frame follows
+          content.addEventListener("zf-search-resize", () => fit());
           syncLook();
           if (pending) {
             showSection(pending);
@@ -253,6 +261,55 @@
           doc.documentElement,
           { attributes: true, attributeFilter: ["data-pane"] },
           paneShown,
+        );
+
+        // -------- Zen's search (ZenSettingsFilter) --------
+        // Zen's filter only reads its own groups and rows: it hides this
+        // pane on every query. After it, the page shows its matching
+        // settings (real rows, the words highlighted) and the pane joins
+        // the results under its name, as tall as its matches.
+        const input = doc.getElementById("zen-settings-filter");
+        const empty = doc.getElementById("zen-settings-filter-empty");
+        const fit = () => {
+          if (pane.hasAttribute("zf-searching")) {
+            frame.style.height = `${page()?.zfSearchHeight?.() ?? 480}px`;
+          }
+        };
+        const search = () => {
+          const content = page();
+          const query = root.hasAttribute("data-filtering")
+            ? (input?.value.trim() ?? "")
+            : "";
+          const count = content?.zfSearch?.(query) ?? 0;
+          const found = Boolean(query && count);
+          pane.toggleAttribute("zf-searching", found);
+          if (!found) {
+            frame.style.removeProperty("height");
+            return;
+          }
+          pane.hidden = false;
+          pane.dataset.filterTitle = "Zen Fluent";
+          for (const element of [pane, frame, button]) {
+            element.removeAttribute("data-filter-miss");
+          }
+          if (empty) {
+            empty.hidden = true;
+          }
+          fit();
+        };
+        if (input) {
+          // Registered after Zen's own listener: runs once Zen is done
+          ctx.listen(input, "input", search);
+        }
+        // Zen ends a search without an input event (a pane chosen)
+        ctx.mutations(
+          root,
+          { attributes: true, attributeFilter: ["data-filtering"] },
+          () => {
+            if (!root.hasAttribute("data-filtering")) {
+              search();
+            }
+          },
         );
 
         // Zen's Mods entry: the page's Mods section (Sine), when it has one
