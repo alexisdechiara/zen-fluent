@@ -1685,6 +1685,104 @@ function openInSine() {
   chromeWindow().openPreferences("paneSineMods");
 }
 
+// Sine's own settings (its core/settings.json), drawn here since its entry
+// left about:preferences for Zen's settings window (Zen 1.25)
+const SINE_PREFS = [
+  {
+    property: "sine.engine.auto-update",
+    type: "checkbox",
+    defaultValue: true,
+    title: "Update Sine automatically",
+    description: "Sine installs its new versions by itself",
+    icon: "arrow-download",
+  },
+  {
+    property: "sine.allow-unsafe-js",
+    type: "checkbox",
+    defaultValue: false,
+    title: "Scripts from unofficial sources",
+    description:
+      "Runs the scripts of mods installed outside the marketplace (Zen Fluent Enhanced from GitHub needs it)",
+    icon: "warning",
+  },
+  {
+    property: "sine.allow-external-marketplace",
+    type: "checkbox",
+    defaultValue: false,
+    title: "Another marketplace",
+    description: "Reads the mods from a marketplace of your choice",
+    icon: "globe-search",
+  },
+  {
+    property: "sine.marketplace-url",
+    type: "url",
+    defaultValue: "",
+    title: "Marketplace address",
+    description: "The address of its marketplace.json",
+    icon: "link",
+    conditions: [
+      { if: { property: "sine.allow-external-marketplace", value: true } },
+    ],
+  },
+  {
+    property: "sine.enable-dev",
+    type: "checkbox",
+    defaultValue: false,
+    title: "Developer commands",
+    description: "Sine's developer commands in the command palette",
+    icon: "flash",
+  },
+];
+
+/** Sine's version, read from its engine.json ("" where it cannot be read). */
+async function sineVersion() {
+  try {
+    const response = await fetch("chrome://userscripts/content/engine.json");
+    return String((await response.json()).version ?? "");
+  } catch {
+    return "";
+  }
+}
+
+function sineSection() {
+  observePrefs(SINE_PREFS.map((pref) => pref.property));
+  const desc = el(
+    "p.section-desc",
+    {},
+    "Sine installs and runs the mods. Its settings, with those it only shows on its own page.",
+  );
+  sineVersion().then((version) => {
+    if (version) {
+      desc.textContent = `Sine ${version} installs and runs the mods. Its settings, with those it only shows on its own page.`;
+    }
+  });
+  return section(
+    "Sine",
+    desc,
+    ...SINE_PREFS.map((pref) => settingRow(pref, { iconName: pref.icon })),
+    el(
+      "div.card.setting",
+      {},
+      el("span.card-icon", {}, icon("open")),
+      el(
+        "div.setting-text",
+        {},
+        el("span.setting-title", {}, "Sine's page"),
+        el(
+          "span.setting-desc",
+          {},
+          "Its update branch, restart and the settings of mods this page cannot draw",
+        ),
+      ),
+      el(
+        "div.setting-actions",
+        {},
+        el("button.button", { onclick: openInSine }, "Open"),
+      ),
+    ),
+  );
+}
+
 /** Its preferences.json, or null when this page cannot draw all of it. */
 async function drawableModPrefs(installed) {
   if (!installed.preferences) {
@@ -2471,6 +2569,7 @@ function renderMods() {
       ),
       installed.node,
     ),
+    sineSection(),
   ];
 }
 

@@ -2949,6 +2949,31 @@
     ]
   },
   {
+    "property": "zen-fluent.little-zen",
+    "label": "Little Zen ~the small window for quick links, apart from the URL bar (Zen 1.25)~",
+    "type": "dropdown",
+    "defaultValue": "explorer",
+    "placeholder": false,
+    "options": [
+      {
+        "label": "File Explorer",
+        "value": "explorer"
+      },
+      {
+        "label": "Microsoft Edge popup",
+        "value": "edge"
+      },
+      {
+        "label": "PowerToys Peek",
+        "value": "peek"
+      },
+      {
+        "label": "Zen (its own layout)",
+        "value": "zen"
+      }
+    ]
+  },
+  {
     "property": "zen-fluent.mac-back-forward",
     "label": "macOS-style arrows",
     "type": "checkbox",

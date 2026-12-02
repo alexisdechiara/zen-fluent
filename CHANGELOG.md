@@ -11,6 +11,30 @@ one `vX.Y.Z` tag.
 
 ### Added
 
+- **Little Zen** (`zen-fluent.little-zen`, Window and menus): Zen 1.25's
+  small window gets a look of its own, apart from the main window's URL
+  bar (none of the URL bar options reach it). **File Explorer** (default):
+  Back, Forward and Refresh, the address in a text box at the start with a
+  breadcrumb chevron after the site's icon, and Open in at the end as a
+  WinUI split button. **Microsoft Edge popup**: a slim bar, the address
+  light and read-only at a glance, Open in as a subtle button.
+  **PowerToys Peek**: the site's name as a title, a field only on hover or
+  focus, Open in as an accent button. **Zen**: Zen's layout with WinUI
+  controls. In every look the intro is a TeachingTip and the downloads are
+  flyout cards.
+- Zen 1.25's **settings window** in the Fluent style, laid out as
+  PowerToys' settings (Settings zone): a title bar with the app's name and
+  the search box in the middle, the list of panes on Mica with an accent
+  pill on the selected one, the page on a layer with its title at 28 px,
+  each setting its own card, and WinUI buttons, combo boxes, text boxes,
+  switches and dialogs. The three caption buttons are back. Zen Fluent
+  Enhanced writes the window's title in the title bar and folds the Zen
+  Fluent sections under their entry with a chevron.
+- Zen Fluent Enhanced, **Mods** section: Sine's own settings (automatic
+  updates, scripts from unofficial sources, another marketplace and its
+  address, developer commands), Sine's version, and a link to Sine's page
+  for what the section does not draw.
+
 - A **Code signing policy** section in the README, as SignPath Foundation
   asks before signing the installer
   ([#15](https://github.com/alexisdechiara/zen-fluent/issues/15)).
@@ -111,13 +135,17 @@ one `vX.Y.Z` tag.
   results, as real settings with the words highlighted, under Zen
   Fluent's name, instead of a card per setting that opened its page.
 
-- Zen Fluent Enhanced, **Settings page** with Zen 1.25 (Zen Twilight
-  first), whose settings open in a window of their own: the whole Zen
+- Zen Fluent Enhanced, **Settings page** with Zen 1.25, whose settings
+  open in a window of their own: the whole Zen
   Fluent settings page is a **Zen Fluent** pane of that window, with its
   sections under it in the window's list, and the window's **Mods** entry
   opens its Mods section (Sine's mods) rather than Zen's marketplace. Zen's
   settings button, Ctrl+Alt+Shift+F, the app menu and Quick Settings open
-  the window on that pane.
+  the window on that pane. Zen Fluent and Sine leave about:preferences
+  there: no Zen Fluent pane, no Sine Mods entry (its page stays reachable
+  from the Mods section), and Firefox's own settings search again (Zen
+  Fluent's Previous / Next bar and its results only remain before Zen
+  1.25). Links to `about:preferences#zenFluent` open the window.
 
 ### Fixed
 

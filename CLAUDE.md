@@ -509,6 +509,38 @@ openerWindow, url })` (`resource:///modules/zen/littlewindow/`),
   Twilight deletes Sine's `config.js` / `config-prefs.js` (installer or
   admin copy); for tests, copy the install to a folder of your own.
 
+- Zen 1.25b (stable, 2026-11-29, Firefox 161; checked headless on
+  2026-12-02, the owner's install updated to it): Little Zen and Zen's
+  settings window are in the release build. `ZenLittleWindow.open({
+openerWindow, url })` works with `zen.little-window.enabled` false; no
+  `url` opens the URL-bar-only window. Little Zen's toolbar: on Windows
+  `#zen-little-window-open-in-space` (spaces chevron first, then the
+  Open button) sits before `#nav-bar-customization-target`
+  (`display: contents`: back, forward, stop-reload, urlbar-container…,
+  all but the URL bar and an enabled Back hidden by Zen's
+  `zen-little-window.css`, an author sheet: user `!important` beats its
+  `!important`). The URL is centered by an absolute `.urlbar-input`
+  (padding 20%), the container chip is `#zen-little-window-container`
+  inside the URL bar. Zen Fluent draws Little Zen apart from the URL bar
+  (`components/little-zen/`, `features/little-zen/`, imported after the
+  URL bar zone, rules prefixed `:root[zen-little-window]` to win on
+  specificity). Settings window: `#zen-settings-root` (flex) >
+  `nav#zen-settings-sidebar` (filter box, `#zen-settings-categories`,
+  `#zen-settings-firefox-links`, `#zen-settings-links`) +
+  `main#zen-settings-main` > `#zen-settings-header` (h1 + caption
+  buttons, Close only) + `#zen-settings-panes` > `.zen-settings-pane` >
+  `.zen-settings-group` > h2 + `.zen-settings-card` > `.zen-settings-row`;
+  controls `moz-toggle`, XUL `menulist`, `.zen-settings-button(-primary)`.
+  Zen Fluent lays it out as PowerToys' settings
+  (`components/settings-window/`): the search box and caption buttons are
+  `position: fixed` in a 48px title bar (nothing in the window makes a
+  containing block), the window's title comes from Enhanced
+  (`--zf-sw-title`, CSS cannot read the root's `title`). With the window,
+  Enhanced moves Zen Fluent and Sine out of about:preferences
+  (`hasSettingsWindow()` in `zf-settings.sys.mjs`): Sine's nav entry is
+  hidden there, its pane stays (Open in Sine), settings-search does not
+  run.
+
 ## Tests
 
 Final campaign on 2026-10-28 on Windows 11 (26 checks out of 26, README

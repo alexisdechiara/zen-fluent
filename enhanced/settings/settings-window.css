@@ -35,25 +35,27 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 28px;
+  gap: 16px;
+  min-height: 36px;
   margin: 0;
-  padding: 0 10px 0 36px;
+  /* NavigationView's child items: one level in (the parent's icon, 16px,
+     then its gap) */
+  padding: 0 12px 0 48px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--zf-radius-control, 4px);
   background: none;
   color: inherit;
   font: inherit;
+  font-size: 14px;
   text-align: start;
   -moz-window-dragging: no-drag;
 
   & img {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     flex: none;
     -moz-context-properties: fill, fill-opacity;
     fill: currentcolor;
-    fill-opacity: 0.8;
   }
 
   & span {
@@ -63,24 +65,29 @@
   }
 
   &:hover {
-    background: var(--zen-settings-hover-background, rgb(128 128 128 / 10%));
+    background: var(--zf-fill-subtle-hover, rgb(128 128 128 / 10%));
+  }
+
+  &:hover:active {
+    background: var(--zf-fill-subtle-press, rgb(128 128 128 / 8%));
   }
 
   &:focus-visible {
-    outline: var(--focus-outline, 2px solid AccentColor);
+    outline: 2px solid var(--zf-text-primary, CanvasText);
     outline-offset: -2px;
   }
 
+  /* The selected section: the parent's fill and accent pill move to it */
   &[selected] {
-    background: var(--zen-settings-hover-background, rgb(128 128 128 / 12%));
-    font-weight: 600;
+    background: var(--zf-fill-subtle-hover, rgb(128 128 128 / 12%));
 
     &::before {
       position: absolute;
-      inset: 50% auto auto 22px;
+      inset-block: 0;
+      inset-inline-start: 0;
       width: 3px;
-      height: 14px;
-      margin-top: -7px;
+      height: 16px;
+      margin-block: auto;
       border-radius: 2px;
       background: var(--zf-accent, AccentColor);
       content: "";
@@ -88,17 +95,37 @@
   }
 }
 
-/* A section selected: it carries the fill, the entry above gives up its own */
-#zf-sw-category[aria-selected="true"]:has(
-    + #zf-sw-subnav[expanded] .zf-sw-section[selected]
-  ) {
-  background: none;
-}
+/* A section selected: Zen Fluent (core, settings-window/layout.css) moves the
+   entry's fill and pill to it, on the entry's zf-child-selected */
 
-/* The entry's own icon, as Zen's (16px, the text's color) */
-#zf-sw-category > img {
-  -moz-context-properties: fill, fill-opacity;
-  fill: currentcolor;
+/* The entry's own icon, as Zen's (16px, the text's color), and the chevron
+   of a NavigationView item with children, turned while they show */
+#zf-sw-category {
+  & > img {
+    -moz-context-properties: fill, fill-opacity;
+    fill: currentcolor;
+  }
+
+  &::after {
+    width: 12px;
+    height: 12px;
+    margin-inline-start: auto;
+    background: currentcolor;
+    content: "";
+    mask: url("icons/chevron-down.svg") no-repeat center / contain;
+    opacity: 0.8;
+    transition: rotate 0.2s cubic-bezier(0, 0, 0, 1);
+  }
+
+  &:has(+ #zf-sw-subnav[expanded])::after {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
 }
 
 /* The page fills the pane, which scrolls inside its frame */

@@ -129,6 +129,7 @@ Values and notes: one page per group, linked from the first column.
 | [Window and menus](window-and-menus.md) | Caption buttons                                  | `zen-fluent.titlebar-style`                                                 | `windows11`        |
 |                                         | Auto-hide the bookmarks toolbar                  | `zen-fluent.bookmarks-autohide`                                             | `false`            |
 |                                         | Page loading bar                                 | `zen-fluent.loading-bar`                                                    | `winui`            |
+|                                         | Little Zen window look                           | `zen-fluent.little-zen`                                                     | `explorer`         |
 |                                         | macOS-style arrows                               | `zen-fluent.mac-back-forward`                                               | `false`            |
 |                                         | Menu tint                                        | `zen-fluent.menu-tint`                                                      | `none`             |
 |                                         | Back / Forward in the context menu               | `zen-fluent.context-navigation`                                             | `icons`            |

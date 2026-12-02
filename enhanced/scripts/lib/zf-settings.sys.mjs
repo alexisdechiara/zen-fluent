@@ -76,6 +76,16 @@ function zenSettings() {
 }
 
 /**
+ * Whether Zen has its own settings window (Zen 1.25): Zen Fluent's settings
+ * and Sine's mods then live there, not in about:preferences.
+ *
+ * @returns {boolean}
+ */
+export function hasSettingsWindow() {
+  return zenSettings() !== null;
+}
+
+/**
  * Opens the Zen Fluent pane of Zen's settings: in Zen's settings window
  * where Zen has one, otherwise in the settings tab (about:preferences), a
  * new one if there is none: the settings' one home (the page above is its

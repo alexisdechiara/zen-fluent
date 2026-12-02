@@ -103,13 +103,16 @@ strict minimum: anything CSS can do lives in Zen Fluent.
   settings on Zen Fluent** (on by default): Zen's settings button, and
   anything that opens the settings without naming a pane, shows the
   Overview. The page stays on its section when Sine runs the scripts again
-  (a mod installed, turned on or off). **Zen 1.25** (Zen Twilight first)
-  opens its settings in a window of its own: the page is a **Zen Fluent**
-  pane at the end of its list, its sections unfolding under it, and the
-  window's **Mods** entry opens its **Mods** section (Sine's mods). Every
-  way in above then opens that window on the pane; `about:preferences`
-  (the window's **More settings**) keeps its Zen Fluent pane.
-  - _Search_: Zen's own **Find in Settings** finds Zen Fluent settings
+  (a mod installed, turned on or off). **Zen 1.25** opens its settings in
+  a window of its own (laid out as PowerToys' settings by Zen Fluent): the
+  page is a **Zen Fluent** pane at the end of its list, its sections
+  unfolding under it with a chevron, and the window's **Mods** entry opens
+  its **Mods** section, which also holds Sine's own settings. Every way in
+  above then opens that window on the pane. Zen Fluent and Sine leave
+  `about:preferences` (the window's **More settings**): no Zen Fluent pane,
+  no Sine Mods entry (Sine's page stays reachable from the Mods section),
+  and Firefox's own search; `about:preferences#zenFluent` opens the window.
+  - _Search_ (before Zen 1.25): Zen's own **Find in Settings** finds Zen Fluent settings
     (titles and descriptions, and every setting of a page whose name
     matches): they show among Firefox's results, under Zen Fluent's name,
     as real settings with the words highlighted. With **Settings search as

@@ -167,8 +167,17 @@ button {
    pane of 550px or so, with the window's margins; its script gives --mica
    the window's background, and the header's actions wrap */
 :root[zen-window] {
+  /* On the window's layer, which Zen Fluent draws (PowerToys' layout): the
+     page's title takes the window's place and scrolls with the page */
+  background: transparent;
+
   .main {
-    padding: 0 20px 24px;
+    padding: 32px 40px 40px;
+  }
+
+  .page-header {
+    position: static;
+    background: none;
   }
 
   .page-actions {

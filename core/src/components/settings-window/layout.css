@@ -1,0 +1,296 @@
+/* Zen Fluent: Zen's settings window (Zen 1.25), laid out as PowerToys' settings.
+   User sheet: declarations take !important to win over Zen's own CSS.
+   A WinUI 3 window: a 48px title bar across the window holding the app's
+   name on the left and the search box in the middle, a NavigationView on
+   Mica (36px items, an accent pill on the selected one), the page on a layer
+   whose top corner is rounded, its title at 28px. */
+
+:root[windowtype="Zen:Settings"] {
+  --zf-sw-titlebar: 48px;
+  --zf-sw-nav-width: 272px;
+  --zf-sw-gutter: 40px;
+
+  background: var(--zf-mica) !important;
+
+  @media (-moz-windows-mica) {
+    background: transparent !important;
+  }
+
+  /* -------- Title bar: the app's name, then the search box -------- */
+  & #zen-settings-root {
+    -moz-window-dragging: drag;
+    font-family: var(--zf-font) !important;
+    color: var(--zf-text-primary) !important;
+  }
+
+  /* The app's icon, and the window's title (Zen's "Settings", in its
+     language) as PowerToys shows its own name: CSS cannot read the title,
+     Enhanced (settings-window.uc.js) puts it in --zf-sw-title */
+  & #zen-settings-root::before {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--zf-sw-titlebar);
+    padding-inline: 16px;
+    background: url("chrome://branding/content/icon32.png") no-repeat 16px
+      center / 16px;
+    padding-inline-start: 44px;
+    color: var(--zf-text-primary);
+    font-size: 12px;
+    pointer-events: none;
+    content: var(--zf-sw-title, "");
+  }
+
+  & #zen-settings-root:dir(rtl)::before {
+    background-position: calc(100% - 16px) center;
+  }
+
+  /* The search box: an AutoSuggestBox centered in the title bar, its glass
+     at the end */
+  & #zen-settings-filter-box {
+    position: fixed !important;
+    inset-block-start: 8px !important;
+    inset-inline: 0 !important;
+    z-index: 3;
+    box-sizing: border-box;
+    width: min(440px, calc(100vw - 2 * 180px)) !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    margin-inline: auto !important;
+    padding: 0 10px 0 12px !important;
+    gap: 8px !important;
+    border: 1px solid var(--zf-stroke-control) !important;
+    border-block-end-color: var(--zf-stroke-field) !important;
+    border-radius: var(--zf-radius-control) !important;
+    background: var(--zf-fill-control) !important;
+    color: var(--zf-text-primary) !important;
+    outline: none !important;
+
+    &:hover {
+      background: var(--zf-fill-control-hover) !important;
+    }
+
+    /* Focused: the layer's own fill and an accent line at the bottom */
+    &:focus-within {
+      border-block-end: 2px solid var(--zf-accent) !important;
+      background: var(--zf-layer-alt) !important;
+      padding-block-start: 1px !important;
+    }
+
+    & > img {
+      order: 1;
+      width: 14px !important;
+      height: 14px !important;
+      opacity: 0.8;
+      -moz-context-properties: fill;
+      fill: var(--zf-text-secondary);
+    }
+
+    & > input {
+      flex: 1;
+      min-width: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: none !important;
+      color: inherit !important;
+      font: inherit !important;
+      font-size: 14px !important;
+      outline: none !important;
+      -moz-window-dragging: no-drag;
+
+      &::placeholder {
+        color: var(--zf-text-secondary) !important;
+        opacity: 1;
+      }
+    }
+  }
+
+  /* -------- NavigationView: on Mica, below the title bar -------- */
+  & #zen-settings-sidebar {
+    width: var(--zf-sw-nav-width) !important;
+    gap: 4px !important;
+    padding: calc(var(--zf-sw-titlebar) + 4px) 4px 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    scrollbar-width: thin;
+  }
+
+  & #zen-settings-categories,
+  & #zen-settings-firefox-links,
+  & #zen-settings-links {
+    gap: 4px !important;
+  }
+
+  /* Groups apart: a divider as NavigationView draws it */
+  & #zen-settings-firefox-links {
+    margin: 4px 0 0 !important;
+    padding: 8px 0 0 !important;
+    border-block-start: 1px solid var(--zf-stroke-divider) !important;
+  }
+
+  & #zen-settings-links {
+    padding-block-start: 8px !important;
+  }
+
+  & .zen-settings-category {
+    position: relative;
+    gap: 16px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 12px 0 16px !important;
+    border-radius: var(--zf-radius-control) !important;
+    color: var(--zf-text-primary) !important;
+    font-size: 14px !important;
+    font-weight: normal !important;
+    transition: background-color var(--zf-duration-fast) linear;
+
+    & > img {
+      width: 16px !important;
+      height: 16px !important;
+      fill: var(--zf-text-primary) !important;
+    }
+
+    &:hover {
+      background: var(--zf-fill-subtle-hover) !important;
+    }
+
+    &:hover:active {
+      background: var(--zf-fill-subtle-press) !important;
+      color: var(--zf-text-secondary) !important;
+    }
+
+    /* The selected item: a subtle fill and the accent pill on its edge */
+    &[aria-selected="true"] {
+      background: var(--zf-fill-subtle-hover) !important;
+      color: var(--zf-text-primary) !important;
+
+      &::before {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: 3px;
+        height: 16px;
+        margin-block: auto;
+        border-radius: 2px;
+        background: var(--zf-accent);
+        content: "";
+      }
+
+      &:hover {
+        background: var(--zf-fill-subtle-press) !important;
+      }
+    }
+
+    /* An entry whose child item is the selected one (Enhanced's Zen Fluent
+       sections): the fill and pill are the child's */
+    &[aria-selected="true"][zf-child-selected] {
+      background: none !important;
+
+      &::before {
+        display: none;
+      }
+
+      &:hover {
+        background: var(--zf-fill-subtle-hover) !important;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--zf-text-primary) !important;
+      outline-offset: -2px !important;
+    }
+  }
+
+  /* -------- The page: on a layer, its corner rounded under the title bar -------- */
+  & #zen-settings-main {
+    margin-block-start: var(--zf-sw-titlebar) !important;
+    border: 1px solid var(--zf-stroke-divider) !important;
+    border-inline-end: 0 !important;
+    border-block-end: 0 !important;
+    border-start-start-radius: var(--zf-radius-overlay) !important;
+    background: var(--zf-layer) !important;
+    -moz-window-dragging: no-drag;
+  }
+
+  /* The caption buttons stay in the title bar, at the window's corner */
+  & #zen-settings-header {
+    height: auto !important;
+    padding: 32px var(--zf-sw-gutter) 24px !important;
+    -moz-window-dragging: no-drag !important;
+
+    & > .titlebar-buttonbox-container {
+      position: fixed !important;
+      inset-block-start: 0 !important;
+      inset-inline-end: 0 !important;
+      z-index: 4;
+      height: 32px;
+      -moz-window-dragging: no-drag;
+    }
+  }
+
+  /* All three caption buttons, as every WinUI window has them (Zen keeps
+     only Close): Maximize, or Restore once maximized */
+  & .titlebar-min,
+  &:not([sizemode="maximized"]) .titlebar-max,
+  &[sizemode="maximized"] .titlebar-restore {
+    display: flex !important;
+  }
+
+  & #zen-settings-title {
+    font-family: var(--zf-font-display) !important;
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    line-height: 36px;
+  }
+
+  & #zen-settings-panes {
+    padding: 0 var(--zf-sw-gutter) var(--zf-sw-gutter) !important;
+    scrollbar-width: thin;
+  }
+
+  & .zen-settings-pane {
+    gap: 28px !important;
+    max-width: 1000px;
+  }
+
+  /* Section headers: BodyStrong, 14px semibold, on the text's color */
+  & .zen-settings-pane h2,
+  & #zen-settings-shortcuts-title {
+    padding: 0 1px !important;
+    color: var(--zf-text-primary) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  & .zen-settings-group {
+    gap: 8px !important;
+  }
+
+  /* Enhanced's Zen Fluent pane (settings-window.uc.js): its page fills the
+     layer and shows its own title, at the same place */
+  &[data-pane="zen-fluent"] {
+    & #zen-settings-panes {
+      padding: 0 !important;
+    }
+
+    & #zen-settings-header {
+      padding: 0 !important;
+    }
+
+    & #zen-settings-title {
+      display: none !important;
+    }
+  }
+
+  /* Zen's search across panes: each pane's name as a section header */
+  &[data-filtering] .zen-settings-pane::before {
+    color: var(--zf-text-primary);
+    font-size: 20px !important;
+    font-weight: 600 !important;
+  }
+}

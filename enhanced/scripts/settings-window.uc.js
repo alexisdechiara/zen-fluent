@@ -56,6 +56,22 @@
           doc.querySelector("linkset") ?? doc.documentElement,
         );
 
+        // The window's title ("Settings", in Zen's language) for Zen
+        // Fluent's title bar (core settings-window/layout.css), as PowerToys
+        // shows its own name: CSS cannot read it
+        const root = doc.documentElement;
+        const showTitle = () => {
+          const text = root.getAttribute("title") || doc.title || "";
+          root.style.setProperty("--zf-sw-title", JSON.stringify(text));
+        };
+        showTitle();
+        ctx.mutations(
+          root,
+          { attributes: true, attributeFilter: ["title"] },
+          showTitle,
+        );
+        ctx.onCleanup(() => root.style.removeProperty("--zf-sw-title"));
+
         // -------- The entry, its sections and the pane --------
         const button = ctx.element("html:button", {
           id: "zf-sw-category",
@@ -124,9 +140,17 @@
         };
         const markSelected = () => {
           const id = page()?.document.documentElement.dataset.page;
+          let child = false;
           for (const item of sections.children) {
-            item.toggleAttribute("selected", item.dataset.page === id);
+            const on = item.dataset.page === id;
+            item.toggleAttribute("selected", on);
+            child ||= on;
           }
+          // Zen Fluent's look moves the entry's fill to the section shown
+          button.toggleAttribute(
+            "zf-child-selected",
+            child && subnav.hasAttribute("expanded"),
+          );
         };
         const buildSubnav = () => {
           const content = page();
@@ -218,6 +242,7 @@
         const paneShown = () => {
           const shown = zen.currentPane === PANE;
           subnav.toggleAttribute("expanded", shown);
+          markSelected();
           if (shown) {
             title.removeAttribute("data-l10n-id");
             title.removeAttribute("data-l10n-args");

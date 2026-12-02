@@ -1064,6 +1064,27 @@
     "Show in the Library": "Afficher dans la Bibliothèque",
     "{0} more downloads": "{0} autres téléchargements",
     "Downloads card": "Carte de téléchargements",
-    "a card in the sidebar follows each download (progress, pause, open) and flies into the Library when it is done": "une carte dans la barre latérale suit chaque téléchargement (progression, pause, ouverture) et file dans la Bibliothèque quand il est terminé"
+    "a card in the sidebar follows each download (progress, pause, open) and flies into the Library when it is done": "une carte dans la barre latérale suit chaque téléchargement (progression, pause, ouverture) et file dans la Bibliothèque quand il est terminé",
+    "Little Zen": "Little Zen",
+    "the small window for quick links, apart from the URL bar (Zen 1.25)": "la petite fenêtre des liens rapides, à part de la barre d'adresse (Zen 1.25)",
+    "File Explorer": "Explorateur de fichiers",
+    "Microsoft Edge popup": "Fenêtre contextuelle de Microsoft Edge",
+    "PowerToys Peek": "PowerToys Peek",
+    "Zen (its own layout)": "Zen (sa propre disposition)",
+    "Sine": "Sine",
+    "Sine installs and runs the mods. Its settings, with those it only shows on its own page.": "Sine installe et lance les mods. Ses paramètres, avec ceux qu'il ne montre que sur sa propre page.",
+    "Sine {0} installs and runs the mods. Its settings, with those it only shows on its own page.": "Sine {0} installe et lance les mods. Ses paramètres, avec ceux qu'il ne montre que sur sa propre page.",
+    "Update Sine automatically": "Mettre à jour Sine automatiquement",
+    "Sine installs its new versions by itself": "Sine installe lui-même ses nouvelles versions",
+    "Scripts from unofficial sources": "Scripts de sources non officielles",
+    "Runs the scripts of mods installed outside the marketplace (Zen Fluent Enhanced from GitHub needs it)": "Lance les scripts des mods installés hors de la boutique (Zen Fluent Enhanced depuis GitHub en a besoin)",
+    "Another marketplace": "Une autre boutique",
+    "Reads the mods from a marketplace of your choice": "Lit les mods depuis la boutique de votre choix",
+    "Marketplace address": "Adresse de la boutique",
+    "The address of its marketplace.json": "L'adresse de son marketplace.json",
+    "Developer commands": "Commandes de développement",
+    "Sine's developer commands in the command palette": "Les commandes de développement de Sine dans la palette de commandes",
+    "Sine's page": "La page de Sine",
+    "Its update branch, restart and the settings of mods this page cannot draw": "Son canal de mise à jour, le redémarrage et les paramètres des mods que cette page ne sait pas afficher"
   }
 }

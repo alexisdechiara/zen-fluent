@@ -56,13 +56,17 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
   le bouton des paramètres de Zen, et tout ce qui ouvre les paramètres sans
   nommer un volet, affiche la vue d'ensemble. La page reste sur sa section
   quand Sine relance les scripts (un mod installé, activé ou désactivé).
-  **Zen 1.25** (d'abord Zen Twilight) ouvre ses paramètres dans une fenêtre
-  à part : la page y est un volet **Zen Fluent** en bas de sa liste, ses
-  sections dépliées dessous, et l'entrée **Mods** de la fenêtre ouvre sa
-  section **Mods** (les mods de Sine). Tous les accès ci-dessus ouvrent
-  alors cette fenêtre sur ce volet ; `about:preferences` (**More
-  settings** dans la fenêtre) garde son volet Zen Fluent.
-  - _Recherche_ : le champ **Rechercher dans les paramètres** de Zen trouve
+  **Zen 1.25** ouvre ses paramètres dans une fenêtre à part (disposée comme
+  les paramètres de PowerToys par Zen Fluent) : la page y est un volet
+  **Zen Fluent** en bas de sa liste, ses sections dépliées dessous avec un
+  chevron, et l'entrée **Mods** de la fenêtre ouvre sa section **Mods**, qui
+  contient aussi les paramètres de Sine. Tous les accès ci-dessus ouvrent
+  alors cette fenêtre sur ce volet. Zen Fluent et Sine quittent
+  `about:preferences` (**More settings** dans la fenêtre) : plus de volet
+  Zen Fluent ni d'entrée Sine Mods (la page de Sine reste accessible depuis
+  la section Mods), et la recherche de Firefox d'origine ;
+  `about:preferences#zenFluent` ouvre la fenêtre.
+  - _Recherche_ (avant Zen 1.25) : le champ **Rechercher dans les paramètres** de Zen trouve
     les réglages de Zen Fluent (titres et descriptions, et tous les réglages
     d'une page dont le nom correspond) : ils s'affichent parmi les résultats
     de Firefox, sous le nom de Zen Fluent, comme de vrais réglages avec les

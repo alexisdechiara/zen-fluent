@@ -1,0 +1,124 @@
+/* Zen Fluent: Little Zen as File Explorer (zen-fluent.little-zen = explorer, the default).
+   User sheet: declarations take !important to win over Zen's own CSS.
+   Windows 11 File Explorer's address row: Back, Forward and Refresh as
+   subtle buttons (greyed while they cannot go), the address in a TextBox
+   aligned to the start, the site's icon then a breadcrumb chevron, and
+   "Open in <space>" at the end, before the caption buttons. */
+
+@media not ((-moz-pref("zen-fluent.little-zen", "edge")) or (-moz-pref("zen-fluent.little-zen", "peek")) or (-moz-pref("zen-fluent.little-zen", "zen"))) {
+  :root[zen-little-window]:not([zen-little-window-urlbar-only]) {
+    --zen-toolbar-height: 48px !important;
+
+    & #nav-bar {
+      gap: 4px !important;
+      padding-inline: 8px 0 !important;
+    }
+
+    /* Order: navigation, address, Open in, caption buttons */
+    & #zen-little-window-open-in-space {
+      order: 1 !important;
+      margin-inline: 4px 8px !important;
+    }
+
+    & .titlebar-buttonbox-container {
+      order: 2 !important;
+      align-self: flex-start;
+    }
+
+    /* -------- Back, Forward, Refresh -------- */
+    & :is(#back-button, #forward-button, #stop-reload-button) {
+      display: flex !important;
+      order: 0 !important;
+    }
+
+    & :is(#back-button, #forward-button, #reload-button, #stop-button) {
+      padding: 0 !important;
+
+      & > .toolbarbutton-icon {
+        box-sizing: border-box;
+        width: 36px !important;
+        height: 32px !important;
+        padding: 8px 10px !important;
+        border-radius: var(--zf-radius-control) !important;
+        background: none !important;
+      }
+
+      &:not([disabled]):hover > .toolbarbutton-icon {
+        background: var(--zf-fill-subtle-hover) !important;
+      }
+
+      &:not([disabled]):hover:active > .toolbarbutton-icon {
+        background: var(--zf-fill-subtle-press) !important;
+      }
+
+      &[disabled] > .toolbarbutton-icon {
+        opacity: 0.5 !important;
+      }
+    }
+
+    /* -------- The address: a TextBox, the text at the start -------- */
+    & #urlbar-container {
+      margin-inline: 4px !important;
+    }
+
+    & #urlbar:not([breakout-extend]) {
+      & .urlbar-background {
+        margin: 2px 0 !important;
+        border: 1px solid var(--zf-stroke-control) !important;
+        border-radius: var(--zf-radius-control) !important;
+        background: var(--zf-fill-control) !important;
+      }
+
+      &:hover .urlbar-background {
+        background: var(--zf-fill-control-hover) !important;
+      }
+
+      &[focused] .urlbar-background {
+        border-block-end: 2px solid var(--zf-accent) !important;
+        background: var(--zf-layer-alt) !important;
+      }
+
+      /* Zen centers the URL in an absolute box: back in the flow */
+      & .urlbar-input-box {
+        position: relative !important;
+      }
+
+      & .urlbar-input {
+        position: static !important;
+        inset: auto !important;
+        padding-inline: 0 !important;
+        translate: none !important;
+        text-align: start !important;
+        cursor: text !important;
+        font-size: 12px !important;
+      }
+
+      /* The site's icon first, then a breadcrumb chevron */
+      & #identity-box {
+        order: -1 !important;
+      }
+
+      &:not([focused]) #identity-box::after {
+        align-self: center;
+        width: 12px;
+        height: 12px;
+        margin-inline: 2px 4px;
+        background: url("chrome://global/skin/icons/arrow-right.svg") no-repeat
+          center / 10px;
+        content: "";
+        -moz-context-properties: fill;
+        fill: var(--zf-text-secondary);
+      }
+
+      &:not([focused]) #identity-box:dir(rtl)::after {
+        scale: -1 1;
+      }
+
+      /* The container: a tag at the end, before Copy */
+      & #zen-little-window-container {
+        order: 999 !important;
+        margin-inline: 4px !important;
+      }
+    }
+  }
+}

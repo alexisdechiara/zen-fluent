@@ -1,5 +1,8 @@
 // Zen Fluent Enhanced: Zen's settings search, as Ctrl+F.
 //
+// Before Zen 1.25 only: where Zen has its own settings window, Zen Fluent is
+// there and about:preferences keeps Firefox's search untouched.
+//
 // Firefox's "Find in Settings" shows the matching settings and highlights
 // the words, but gives no way to go from one match to the next, nor says in
 // which category each one lives. This adds, beside the search box, a count
@@ -22,6 +25,9 @@
   const { t } = ChromeUtils.importESModule(
     "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-l10n.sys.mjs",
   );
+  const { hasSettingsWindow } = ChromeUtils.importESModule(
+    "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-settings.sys.mjs",
+  );
 
   const HTML = "http://www.w3.org/1999/xhtml";
   const ICON =
@@ -33,6 +39,11 @@
     name: "settings-search",
     default: true,
     start(ctx) {
+      // Zen 1.25: Zen Fluent left about:preferences for Zen's settings
+      // window, which has its own search: Firefox's search stays as it is
+      if (hasSettingsWindow()) {
+        return;
+      }
       const win = ctx.window;
       const removers = new Set();
       const isPrefs = (doc) =>
