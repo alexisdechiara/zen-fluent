@@ -1,6 +1,7 @@
 {
   "$comment": "Zen Fluent Enhanced: the French interface (lib/zf-l10n.sys.mjs). Keys are the English text exactly as the page or the window shows it; {0}, {1}… stand for the parts that change, translated on their own when they are in this list too. Names you give (spaces, mods) are never translated: the page marks them translate=\"no\".",
   "strings": {
+    "Ready-made themes": "Thèmes prêts à l'emploi",
     "Opaque, tinted by the desktop wallpaper": "Opaque, teinté par le fond d'écran",
     "A stronger wallpaper tint, for tabbed windows": "Une teinte du fond d'écran plus forte, pour les fenêtres à onglets",
     "Translucent: you see what is behind the window": "Translucide : on voit ce qu'il y a derrière la fenêtre",
@@ -780,7 +781,7 @@
     "Quick Settings": "Paramètres rapides",
     "a tab of the Library: main settings and presets": "un onglet de la Bibliothèque : paramètres principaux et préréglages",
     "Settings page": "Page de paramètres",
-    "a Zen Fluent page in Zen's settings, below Sine Mods; Ctrl+Alt+Shift+F": "une page Zen Fluent dans les paramètres de Zen, sous Sine Mods ; Ctrl+Alt+Maj+F",
+    "a Zen Fluent pane in Zen's settings window (in about:preferences before Zen 1.25), with Sine's mods; Ctrl+Alt+Shift+F": "un volet Zen Fluent dans la fenêtre de paramètres de Zen (dans about:preferences avant Zen 1.25), avec les mods de Sine ; Ctrl+Alt+Maj+F",
     "Open Zen's settings on Zen Fluent": "Ouvrir les paramètres de Zen sur Zen Fluent",
     "Tile border": "Bordure des vignettes",
     "Selected tile border": "Bordure de la vignette sélectionnée",
@@ -800,7 +801,7 @@
     "Ring with a gap": "Anneau avec un espace",
     "Colored ring with a gap": "Anneau coloré avec un espace",
     "Settings search as Ctrl+F": "Recherche dans les paramètres comme Ctrl+F",
-    "only the categories with matches, Zen Fluent's settings among the results, from one match to the next": "seulement les catégories avec des résultats, les réglages de Zen Fluent parmi les résultats, d'un résultat à l'autre",
+    "about:preferences before Zen 1.25: only the categories with matches, Zen Fluent's settings among the results, from one match to the next": "about:preferences avant Zen 1.25 : seulement les catégories avec des résultats, les réglages de Zen Fluent parmi les résultats, d'un résultat à l'autre",
     "Search results": "Résultats de la recherche",
     "Previous result": "Résultat précédent",
     "Next result": "Résultat suivant",

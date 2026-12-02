@@ -1232,7 +1232,7 @@ function recommendations() {
 function renderThemes() {
   return [
     section(
-      "Themes",
+      "Ready-made themes",
       el(
         "p.section-desc",
         {},
@@ -1632,15 +1632,7 @@ function modItem(entry, layout, actions) {
     return el(
       `article.card.mod-card.${entry.verdict.key}`,
       { "data-pref": entry.pref ?? "" },
-      entry.image
-        ? el("img.mod-image", {
-            src: entry.image,
-            alt: "",
-            loading: "lazy",
-            referrerpolicy: "no-referrer",
-            onerror: (event) => event.currentTarget.remove(),
-          })
-        : null,
+      modArt(entry, "mod-image", true),
       el("div.mod-card-head", {}, title, verdictBadge(entry.verdict.key)),
       meta,
       el("p.mod-summary", {}, entry.summary || entry.verdict.reason),
@@ -1783,6 +1775,23 @@ function sineSection() {
   );
 }
 
+/** A mod's picture, or a placeholder in the same place when it has none
+ * or it does not load: every card keeps the same shape. */
+function modArt(entry, kind, lazy = false) {
+  const placeholder = () =>
+    el(`div.${kind}.mod-placeholder`, { "aria-hidden": "true" });
+  if (!entry.image) {
+    return placeholder();
+  }
+  return el(`img.${kind}`, {
+    src: entry.image,
+    alt: "",
+    loading: lazy ? "lazy" : null,
+    referrerpolicy: "no-referrer",
+    onerror: (event) => event.currentTarget.replaceWith(placeholder()),
+  });
+}
+
 /** Its preferences.json, or null when this page cannot draw all of it. */
 async function drawableModPrefs(installed) {
   if (!installed.preferences) {
@@ -1911,14 +1920,7 @@ function modDetails(entry, primaryAction) {
   const dialog = el(
     "dialog.mod-dialog.mod-details",
     { "aria-label": entry.name },
-    entry.image
-      ? el("img.mod-details-image", {
-          src: entry.image,
-          alt: "",
-          referrerpolicy: "no-referrer",
-          onerror: (event) => event.currentTarget.remove(),
-        })
-      : null,
+    modArt(entry, "mod-details-image"),
     el(
       "div.mod-dialog-header",
       {},
@@ -3748,7 +3750,11 @@ function spaceIcon(space) {
   if (space.icon?.endsWith(".svg")) {
     return el("img.icon.space-icon", { src: space.icon, alt: "" });
   }
-  return el("span.space-icon", { "aria-hidden": "true" }, space.icon || "•");
+  if (!space.icon) {
+    // A space without an icon: the Spaces section's own icon, not a dot
+    return el("img.icon.space-icon", { src: "icons/layer.svg", alt: "" });
+  }
+  return el("span.space-icon", { "aria-hidden": "true" }, space.icon);
 }
 
 /** One space: its overrides, each with its value, and "Add a setting". */

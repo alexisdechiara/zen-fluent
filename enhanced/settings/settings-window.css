@@ -159,3 +159,31 @@
 :root[data-filtering] #zf-sw-subnav {
   display: none;
 }
+
+/* NavigationView's compact mode (core settings-window/layout.css): the
+   sections show their icon only, their name in a tooltip */
+@media (width < 1008px) {
+  .zf-sw-section {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+
+    & span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  #zf-sw-category::after {
+    display: none;
+  }
+}
+
+/* Zen's Mods entry: Sine's mods are in Zen Fluent's Mods section */
+#zen-settings-links > [data-action="open-mods"] {
+  display: none;
+}

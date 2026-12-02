@@ -539,7 +539,15 @@ openerWindow, url })` works with `zen.little-window.enabled` false; no
   Enhanced moves Zen Fluent and Sine out of about:preferences
   (`hasSettingsWindow()` in `zf-settings.sys.mjs`): Sine's nav entry is
   hidden there, its pane stays (Open in Sine), settings-search does not
-  run.
+  run. Zen 1.25b ships `fr/browser/zen-settings.ftl` empty and a few
+  messages missing elsewhere (Little Zen, menus): Enhanced's Fluent
+  source (`enhanced/l10n/fr/browser/`) holds them, read after Zen's
+  file; a window's first translation does not reach that source, so
+  `watchWindow` (`lib/zf-l10n.sys.mjs`) translates each window again.
+  The settings window takes `color-scheme` from the system, not
+  `zen.view.window.scheme`: core sets it. `ZenLittleWindow` keeps a
+  preloaded Little Zen window: pick the main window by
+  `:not([zen-little-window])` in tests, never `getMostRecentWindow`.
 
 ## Tests
 

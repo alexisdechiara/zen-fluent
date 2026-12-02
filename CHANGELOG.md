@@ -31,7 +31,24 @@ one `vX.Y.Z` tag.
   Enhanced writes the window's title in the title bar and folds the Zen
   Fluent sections under their entry with a chevron; the window's search
   finds Zen Fluent's settings too, under a Zen Fluent heading, and a
-  page's commands sit on their own row under its title.
+  page's commands sit on their own row under its title. Under 1008 px
+  the list of panes folds to its icons (NavigationView's compact mode,
+  names in tooltips); the list scrolls below the title bar, and Zen
+  Fluent's page spans a maximized window. Zen's Mods entry is hidden:
+  Sine's mods are in Zen Fluent's Mods section, where a mod without a
+  picture gets a placeholder so every card has the same shape. Little
+  Zen's address field fills its toolbar again (the main window's 560 px
+  cap no longer reaches it), and Enhanced's Downloads card stops cleanly
+  on Zen 1.25. The settings window follows Zen's light or dark choice
+  (Zen leaves it on the system's), long choices in the page's combo boxes
+  are no longer cut, the Themes page's section has its own name, and a
+  space without an icon shows the Spaces icon. Little Zen's container
+  chip is quiet while no container is chosen.
+- Zen Fluent Enhanced, French: the text Zen 1.25b ships untranslated (its
+  settings window, Little Zen's "Open in", the New Little Window menu
+  item, a few toasts) is translated from Enhanced, after Zen's own
+  translation; each window is translated again once Enhanced's source is
+  registered.
 - Zen Fluent Enhanced, **Mods** section: Sine's own settings (automatic
   updates, scripts from unofficial sources, another marketplace and its
   address, developer commands), Sine's version, and a link to Sine's page

@@ -218,6 +218,11 @@
           "change",
           () => win.setTimeout(syncLook, 0),
         );
+        // Zen's own light or dark choice, which Zen Fluent gives this window
+        // (core settings-window/layout.css)
+        ctx.observePref("zen.view.window.scheme", () =>
+          win.setTimeout(syncLook, 50),
+        );
 
         // A frame in this chrome window fires no load event: the page is
         // watched until it is ready, and again after a reload (Sine
@@ -262,6 +267,27 @@
           { attributes: true, attributeFilter: ["data-pane"] },
           paneShown,
         );
+
+        // In NavigationView's compact mode (a narrow window, core
+        // settings-window/layout.css) the entries show their icon only:
+        // their name in a tooltip, read when the pointer comes (Zen
+        // translates them after the window opens)
+        const sidebar = doc.getElementById("zen-settings-sidebar");
+        if (sidebar) {
+          const named = new Set();
+          ctx.listen(sidebar, "mouseover", (event) => {
+            const item = event.target.closest?.(".zen-settings-category");
+            if (item && (!item.title || named.has(item))) {
+              item.title = item.textContent.trim();
+              named.add(item);
+            }
+          });
+          ctx.onCleanup(() => {
+            for (const item of named) {
+              item.removeAttribute("title");
+            }
+          });
+        }
 
         // -------- Zen's search (ZenSettingsFilter) --------
         // Zen's filter only reads its own groups and rows: it hides this

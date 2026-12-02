@@ -16,6 +16,17 @@
     background: transparent !important;
   }
 
+  /* Zen's light or dark choice (zen.view.window.scheme: 0 dark, 1 light,
+     2 the system's), as its browser windows: Zen leaves this window on
+     the system's */
+  @media (-moz-pref("zen.view.window.scheme", 0)) {
+    color-scheme: dark !important;
+  }
+
+  @media (-moz-pref("zen.view.window.scheme", 1)) {
+    color-scheme: light !important;
+  }
+
   /* -------- Title bar: the app's name, then the search box -------- */
   & #zen-settings-root {
     -moz-window-dragging: drag;
@@ -114,7 +125,10 @@
   & #zen-settings-sidebar {
     width: var(--zf-sw-nav-width) !important;
     gap: 4px !important;
-    padding: calc(var(--zf-sw-titlebar) + 4px) 4px 8px !important;
+    /* Below the title bar, not under it: a margin, so that the list
+       scrolls under nothing (padding would scroll it under the title) */
+    margin-block-start: var(--zf-sw-titlebar) !important;
+    padding: 4px 4px 8px !important;
     background: transparent !important;
     box-shadow: none !important;
     scrollbar-width: thin;
@@ -256,6 +270,34 @@
   & .zen-settings-pane {
     gap: 28px !important;
     max-width: 1000px;
+  }
+
+  /* Enhanced's Zen Fluent page caps its own width: its frame spans the
+     page, so that its scroll bar sits at the window's edge, maximized too */
+  &:not([data-filtering]) #zen-settings-pane-zen-fluent {
+    max-width: none;
+  }
+
+  /* -------- NavigationView's compact mode, under 1008px --------
+     Only the icons, so that the page keeps its room; the names stay for
+     screen readers and in a tooltip (Enhanced) */
+  @media (width < 1008px) {
+    --zf-sw-nav-width: 56px;
+
+    & .zen-settings-category {
+      justify-content: center !important;
+      gap: 0 !important;
+      padding: 0 !important;
+
+      & > span {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        overflow: hidden !important;
+        clip-path: inset(50%) !important;
+        white-space: nowrap !important;
+      }
+    }
   }
 
   /* Section headers: BodyStrong, 14px semibold, on the text's color */

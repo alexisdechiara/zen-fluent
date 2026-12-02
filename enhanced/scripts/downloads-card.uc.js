@@ -841,10 +841,16 @@
           return;
         }
         await list.addView(view);
-        ctx.onCleanup(() => list.removeView(view).catch(() => {}));
+        // removeView returns a promise in some Firefox versions, nothing
+        // in others (Zen 1.25): either way, never a failed clean-up
+        const remove = () =>
+          Promise.resolve()
+            .then(() => list.removeView(view))
+            .catch(() => {});
+        ctx.onCleanup(remove);
         ready = true;
         if (stopped) {
-          list.removeView(view).catch(() => {});
+          remove();
         }
       })().catch((error) =>
         console.error("[Zen Fluent Enhanced] downloads-card", error),
