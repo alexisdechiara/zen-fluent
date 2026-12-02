@@ -624,17 +624,29 @@ pinceau en bas de la Bibliothèque) masque n'importe lequel d'entre eux. Avec
 réordonnés et retirés comme ses propres sections ; un onglet retiré là reste
 retiré. Tant que la Bibliothèque est désactivée (`zen.library.enabled`),
 chaque tableau s'ouvre dans un panneau depuis un bouton de la ligne du bas,
-comme avant la 0.4.2. Les libellés des onglets sont en anglais et en
-français (`enhanced/l10n/<locale>/zen-fluent-enhanced.ftl`).
+comme avant la 0.4.2. Les libellés des onglets suivent la langue de
+Zen (`enhanced/l10n/<language>/zen-fluent-enhanced.ftl`).
 
 ## Langues
 
-Zen Fluent Enhanced parle français quand Zen est en français : la page de
-réglages, les entrées Zen Fluent des paramètres de Zen, les menus, les
-toasts, les tableaux de la Bibliothèque et les actions de la palette de
-commandes. La boîte de dialogue de réglages de Sine garde les libellés
-anglais (elle lit un seul `preferences.json`). Les traductions se trouvent
-dans `enhanced/l10n/<language>/strings.json`, indexées par le texte anglais.
+Zen Fluent Enhanced suit la langue de Zen en français, allemand, italien et
+portugais du Brésil (le portugais du Portugal reçoit le texte brésilien) :
+la page de réglages, les entrées Zen Fluent des paramètres de Zen, les
+menus, les toasts, les tableaux de la Bibliothèque et les actions de la
+palette de commandes. Les autres langues restent en anglais. La boîte de
+dialogue de réglages de Sine garde les libellés anglais (elle lit un seul
+`preferences.json`). Les traductions se trouvent dans
+`enhanced/l10n/<language>/strings.json`, indexées par le texte anglais.
+
+Pour ajouter une langue : copier `enhanced/l10n/fr/` vers
+`enhanced/l10n/<language>/` et traduire les valeurs de `strings.json` (sans
+toucher aux clés ni à leurs `{0}`, `{1}`…) et `zen-fluent-enhanced.ftl`, puis
+ajouter le nom du dossier à `LANGUAGES` dans
+`enhanced/scripts/lib/zf-l10n.sys.mjs`. Le dossier porte le nom de la langue
+(`de`, qui sert aussi `de-AT`) ; la région (`pt-BR`) seulement quand elle
+compte. `fr/browser/` ne fait que compléter des messages que Zen livre vides
+en français : ne pas le reprendre. Tester avec `intl.locale.requested` réglé
+sur la langue (redémarrer Zen).
 
 ## Installation
 

@@ -70,11 +70,13 @@ url)` (dominant color of an icon, cached per process), `pageTopColor(window, bro
   a tab of Zen's Library (a panel from a bottom-row button while the
   Library is off); compatible with ZenLibraryTweaks' sections. Tab labels
   in `enhanced/l10n/<locale>/zen-fluent-enhanced.ftl`.
-- `zf-l10n.sys.mjs`: the interface in French when Zen is: `t(text)`,
+- `zf-l10n.sys.mjs`: the interface in Zen's language when Enhanced has
+  it (`LANGUAGES`): `t(text)`,
   `translate(node)`, `watch(doc)`, and every element with a `zf-` id or
   class in the browser windows (from `ZFFeature.attach`). Strings live in
-  `enhanced/l10n/fr/strings.json`, keyed by the English text; write UI text
-  in English, then add its translation there. A name the user gave takes
+  `enhanced/l10n/<language>/strings.json`, keyed by the English text; write
+  UI text in English, then add its translation to every language's file
+  (a missing one stays in English). A name the user gave takes
   `translate="no"`.
 - `zf-spaces.sys.mjs`: settings per space (`SETTINGS`, `activate(space)`,
   `setOverride`, `clearSpace`, `restoreAll`), shared by
