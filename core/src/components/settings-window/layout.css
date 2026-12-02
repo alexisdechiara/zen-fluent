@@ -278,11 +278,29 @@
     max-width: none;
   }
 
-  /* -------- NavigationView's compact mode, under 1008px --------
-     Only the icons, so that the page keeps its room; the names stay for
-     screen readers and in a tooltip (Enhanced) */
+  /* -------- NavigationView's compact mode --------
+     Under 1008px the list shows its icons only, so that the page keeps
+     its room; the names stay for screen readers and in a tooltip.
+     Enhanced's toggle button (settings-window.uc.js) forces either mode
+     with zf-nav="compact" or "expanded". */
+  --zf-sw-nav: expanded;
+
   @media (width < 1008px) {
-    --zf-sw-nav-width: 56px;
+    --zf-sw-nav: compact;
+  }
+
+  &[zf-nav="compact"] {
+    --zf-sw-nav: compact;
+  }
+
+  &[zf-nav="expanded"] {
+    --zf-sw-nav: expanded;
+  }
+
+  @container style(--zf-sw-nav: compact) {
+    & #zen-settings-sidebar {
+      width: 56px !important;
+    }
 
     & .zen-settings-category {
       justify-content: center !important;
@@ -296,6 +314,12 @@
         overflow: hidden !important;
         clip-path: inset(50%) !important;
         white-space: nowrap !important;
+      }
+
+      /* Zen's arrow on the entries that open about:preferences would push
+         their icon aside */
+      &::after {
+        display: none !important;
       }
     }
   }

@@ -43,7 +43,11 @@ one `vX.Y.Z` tag.
   (Zen leaves it on the system's), long choices in the page's combo boxes
   are no longer cut, the Themes page's section has its own name, and a
   space without an icon shows the Spaces icon. Little Zen's container
-  chip is quiet while no container is chosen.
+  chip is quiet while no container is chosen. With Enhanced the settings
+  window can be resized and maximized (Zen opens it at a fixed size) and
+  keeps its size; a button above the list folds it to its icons or
+  unfolds it, whatever the width, and the folded list keeps every icon
+  centered.
 - Zen Fluent Enhanced, French: the text Zen 1.25b ships untranslated (its
   settings window, Little Zen's "Open in", the New Little Window menu
   item, a few toasts) is translated from Enhanced, after Zen's own

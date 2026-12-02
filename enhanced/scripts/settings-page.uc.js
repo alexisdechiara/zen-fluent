@@ -20,6 +20,7 @@
     SETTINGS_URL,
     openSettings,
     hasSettingsWindow,
+    resizableSettingsWindow,
     useAboutPage,
     rememberSection,
     takeSection,
@@ -45,6 +46,8 @@
       const { document } = ctx;
       const win = ctx.window;
       ctx.onCleanup(useAboutPage());
+      // Zen 1.25's settings window: resizable, maximizable
+      ctx.onCleanup(resizableSettingsWindow());
 
       for (const tab of gBrowser.tabs) {
         const browser = tab.linkedBrowser;

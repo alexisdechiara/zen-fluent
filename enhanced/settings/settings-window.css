@@ -160,9 +160,10 @@
   display: none;
 }
 
-/* NavigationView's compact mode (core settings-window/layout.css): the
-   sections show their icon only, their name in a tooltip */
-@media (width < 1008px) {
+/* NavigationView's compact mode (core settings-window/layout.css,
+   --zf-sw-nav): the sections show their icon only, their name in a
+   tooltip */
+@container style(--zf-sw-nav: compact) {
   .zf-sw-section {
     justify-content: center;
     gap: 0;
@@ -180,6 +181,45 @@
 
   #zf-sw-category::after {
     display: none;
+  }
+}
+
+/* The button that folds or unfolds the list (NavigationView's
+   PaneToggleButton), above the entries */
+#zf-sw-nav-toggle {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 36px;
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
+  border-radius: var(--zf-radius-control, 4px);
+  background: none;
+  color: inherit;
+  -moz-window-dragging: no-drag;
+
+  & > img {
+    width: 16px;
+    height: 16px;
+    -moz-context-properties: fill, fill-opacity;
+    fill: currentcolor;
+  }
+
+  &:hover {
+    background: var(--zf-fill-subtle-hover, rgb(128 128 128 / 10%));
+  }
+
+  &:hover:active {
+    background: var(--zf-fill-subtle-press, rgb(128 128 128 / 6%));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--zf-text-primary, CanvasText);
+    outline-offset: -2px;
   }
 }
 

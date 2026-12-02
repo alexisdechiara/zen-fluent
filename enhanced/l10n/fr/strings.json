@@ -1,6 +1,8 @@
 {
   "$comment": "Zen Fluent Enhanced: the French interface (lib/zf-l10n.sys.mjs). Keys are the English text exactly as the page or the window shows it; {0}, {1}… stand for the parts that change, translated on their own when they are in this list too. Names you give (spaces, mods) are never translated: the page marks them translate=\"no\".",
   "strings": {
+    "Expand the navigation": "Développer la navigation",
+    "Collapse the navigation": "Réduire la navigation",
     "Ready-made themes": "Thèmes prêts à l'emploi",
     "Opaque, tinted by the desktop wallpaper": "Opaque, teinté par le fond d'écran",
     "A stronger wallpaper tint, for tabbed windows": "Une teinte du fond d'écran plus forte, pour les fenêtres à onglets",

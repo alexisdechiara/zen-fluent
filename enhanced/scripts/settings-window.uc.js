@@ -30,6 +30,7 @@
   const PAGE = `${BASE}settings.html?embed`;
   const ICONS = `${BASE}icons/`;
   const SHEET = `${BASE}settings-window.css`;
+  const NAV_PREF = "zen-fluent.enhanced.settings-window-nav";
 
   const feature = ZFFeature.attach(window, {
     name: "settings-page",
@@ -287,7 +288,88 @@
               item.removeAttribute("title");
             }
           });
+
+          // NavigationView's PaneToggleButton: folds the list to its icons
+          // or unfolds it, whatever the width; the choice is kept
+          // (NAV_PREF: "auto", the width decides, "compact" or "expanded")
+          const toggle = ctx.element("html:button", {
+            id: "zf-sw-nav-toggle",
+            type: "button",
+          });
+          const glyph = doc.createElementNS(
+            "http://www.w3.org/1999/xhtml",
+            "img",
+          );
+          glyph.src = `${ICONS}panel-left.svg`;
+          glyph.alt = "";
+          toggle.append(glyph);
+          const categories = doc.getElementById("zen-settings-categories");
+          sidebar.insertBefore(toggle, categories);
+          const compact = () =>
+            win
+              .getComputedStyle(root)
+              .getPropertyValue("--zf-sw-nav")
+              .trim() === "compact";
+          const showNav = () => {
+            const choice = Services.prefs.getStringPref(NAV_PREF, "auto");
+            if (choice === "compact" || choice === "expanded") {
+              root.setAttribute("zf-nav", choice);
+            } else {
+              root.removeAttribute("zf-nav");
+            }
+            const label = compact()
+              ? t("Expand the navigation")
+              : t("Collapse the navigation");
+            toggle.title = label;
+            toggle.setAttribute("aria-label", label);
+            toggle.setAttribute("aria-expanded", String(!compact()));
+          };
+          ctx.listen(toggle, "click", () => {
+            Services.prefs.setStringPref(
+              NAV_PREF,
+              compact() ? "expanded" : "compact",
+            );
+          });
+          ctx.observePref(NAV_PREF, showNav);
+          ctx.listen(win, "resize", showNav);
+          ctx.onCleanup(() => root.removeAttribute("zf-nav"));
+          showNav();
         }
+
+        // -------- The window's size --------
+        // Zen opens the window at a fixed size (lib/zf-settings.sys.mjs,
+        // resizableSettingsWindow, lets it be resized): its size and
+        // maximized state are kept for the next time, as Zen keeps its
+        // position (persist="screenX screenY")
+        const STORE = [doc.documentURI, root.id || "zen-settings-window"];
+        const store = Services.xulStore;
+        const saved = (name) =>
+          store.hasValue(...STORE, name) ? store.getValue(...STORE, name) : "";
+        const width = Number(saved("zf-width"));
+        const height = Number(saved("zf-height"));
+        if (width > 400 && height > 300) {
+          win.resizeTo(width, height);
+        }
+        if (saved("zf-sizemode") === "maximized") {
+          win.maximize();
+        }
+        let sizeTimer = 0;
+        ctx.listen(win, "resize", () => {
+          win.clearTimeout(sizeTimer);
+          sizeTimer = win.setTimeout(() => {
+            const maximized = win.windowState === win.STATE_MAXIMIZED;
+            store.setValue(
+              ...STORE,
+              "zf-sizemode",
+              maximized ? "maximized" : "normal",
+            );
+            if (!maximized && win.windowState === win.STATE_NORMAL) {
+              store.setValue(...STORE, "zf-width", String(win.outerWidth));
+              store.setValue(...STORE, "zf-height", String(win.outerHeight));
+            }
+          }, 400);
+        });
+        ctx.onCleanup(() => win.clearTimeout(sizeTimer));
 
         // -------- Zen's search (ZenSettingsFilter) --------
         // Zen's filter only reads its own groups and rows: it hides this
