@@ -9,15 +9,18 @@
 @media (not (-moz-pref("zen-fluent.fluent-icons", false))) and (-moz-pref("svg.context-properties.content.enabled")) {
   /* -------- Navigation: WinUI arrows, or macOS chevrons -------- */
 
-  #back-button {
+  #back-button,
+  .zen-browser-toolbar-back {
     list-style-image: url("../../../icons/back.svg") !important;
   }
 
-  #forward-button {
+  #forward-button,
+  .zen-browser-toolbar-forward {
     list-style-image: url("../../../icons/forward.svg") !important;
   }
 
-  #reload-button {
+  #reload-button,
+  .zen-browser-toolbar-reload {
     list-style-image: url("../../../icons/reload.svg") !important;
   }
 
@@ -40,11 +43,13 @@
   }
 
   @media (-moz-pref("zen-fluent.mac-back-forward")) {
-    #back-button {
+    #back-button,
+    .zen-browser-toolbar-back {
       list-style-image: url("../../../icons/back-mac.svg") !important;
     }
 
-    #forward-button {
+    #forward-button,
+    .zen-browser-toolbar-forward {
       list-style-image: url("../../../icons/forward-mac.svg") !important;
     }
 

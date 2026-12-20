@@ -15,19 +15,22 @@
    that a pref not written yet falls back to the global choice. */
 
 @media (-moz-pref("zen-fluent.variant.essentials", "solid")) or ((not ((-moz-pref("zen-fluent.variant.essentials", "solid")) or (-moz-pref("zen-fluent.variant.essentials", "standard")) or (-moz-pref("zen-fluent.variant.essentials", "tint")) or (-moz-pref("zen-fluent.variant.essentials", "outline")) or (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "transparent")) or (-moz-pref("zen-fluent.variant.essentials", "translucent")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")))) and (-moz-pref("zen-fluent.variant.global", "solid"))) {
-  .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected]) {
-    & > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab:not([selected], [visuallyselected]),
+  .zen-essentials-container > tab-group[split-view-group]:not([hasactivetab]) {
+    & > .tab-stack > .tab-background,
+    & > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-variant-solid-bg) !important;
       box-shadow: var(--zf-variant-solid-stroke) !important;
     }
 
-    &:hover > .tab-stack > .tab-background {
+    &:hover > .tab-stack > .tab-background,
+    &:hover > .tab-group-container {
       background-color: var(--zf-variant-solid-bg-hover) !important;
     }
 
-    &:hover:active > .tab-stack > .tab-background {
+    &:hover:active > .tab-stack > .tab-background,
+    &:hover:active > .tab-group-container {
       background-color: var(--zf-variant-solid-bg-press) !important;
       box-shadow: var(--zf-variant-solid-stroke-press) !important;
     }
@@ -35,19 +38,22 @@
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials", "standard")) or ((not ((-moz-pref("zen-fluent.variant.essentials", "solid")) or (-moz-pref("zen-fluent.variant.essentials", "standard")) or (-moz-pref("zen-fluent.variant.essentials", "tint")) or (-moz-pref("zen-fluent.variant.essentials", "outline")) or (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "transparent")) or (-moz-pref("zen-fluent.variant.essentials", "translucent")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")))) and (-moz-pref("zen-fluent.variant.global", "standard"))) {
-  .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected]) {
-    & > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab:not([selected], [visuallyselected]),
+  .zen-essentials-container > tab-group[split-view-group]:not([hasactivetab]) {
+    & > .tab-stack > .tab-background,
+    & > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-variant-standard-bg) !important;
       box-shadow: var(--zf-variant-standard-stroke) !important;
     }
 
-    &:hover > .tab-stack > .tab-background {
+    &:hover > .tab-stack > .tab-background,
+    &:hover > .tab-group-container {
       background-color: var(--zf-variant-standard-bg-hover) !important;
     }
 
-    &:hover:active > .tab-stack > .tab-background {
+    &:hover:active > .tab-stack > .tab-background,
+    &:hover:active > .tab-group-container {
       background-color: var(--zf-variant-standard-bg-press) !important;
       box-shadow: var(--zf-variant-standard-stroke-press) !important;
     }
@@ -55,19 +61,22 @@
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials", "tint")) or ((not ((-moz-pref("zen-fluent.variant.essentials", "solid")) or (-moz-pref("zen-fluent.variant.essentials", "standard")) or (-moz-pref("zen-fluent.variant.essentials", "tint")) or (-moz-pref("zen-fluent.variant.essentials", "outline")) or (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "transparent")) or (-moz-pref("zen-fluent.variant.essentials", "translucent")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")))) and (-moz-pref("zen-fluent.variant.global", "tint"))) {
-  .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected]) {
-    & > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab:not([selected], [visuallyselected]),
+  .zen-essentials-container > tab-group[split-view-group]:not([hasactivetab]) {
+    & > .tab-stack > .tab-background,
+    & > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-variant-tint-bg) !important;
       box-shadow: var(--zf-variant-tint-stroke) !important;
     }
 
-    &:hover > .tab-stack > .tab-background {
+    &:hover > .tab-stack > .tab-background,
+    &:hover > .tab-group-container {
       background-color: var(--zf-variant-tint-bg-hover) !important;
     }
 
-    &:hover:active > .tab-stack > .tab-background {
+    &:hover:active > .tab-stack > .tab-background,
+    &:hover:active > .tab-group-container {
       background-color: var(--zf-variant-tint-bg-press) !important;
       box-shadow: var(--zf-variant-tint-stroke-press) !important;
     }
@@ -75,19 +84,22 @@
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials", "outline")) or ((not ((-moz-pref("zen-fluent.variant.essentials", "solid")) or (-moz-pref("zen-fluent.variant.essentials", "standard")) or (-moz-pref("zen-fluent.variant.essentials", "tint")) or (-moz-pref("zen-fluent.variant.essentials", "outline")) or (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "transparent")) or (-moz-pref("zen-fluent.variant.essentials", "translucent")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")))) and (-moz-pref("zen-fluent.variant.global", "outline"))) {
-  .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected]) {
-    & > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab:not([selected], [visuallyselected]),
+  .zen-essentials-container > tab-group[split-view-group]:not([hasactivetab]) {
+    & > .tab-stack > .tab-background,
+    & > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-variant-outline-bg) !important;
       box-shadow: var(--zf-variant-outline-stroke) !important;
     }
 
-    &:hover > .tab-stack > .tab-background {
+    &:hover > .tab-stack > .tab-background,
+    &:hover > .tab-group-container {
       background-color: var(--zf-variant-outline-bg-hover) !important;
     }
 
-    &:hover:active > .tab-stack > .tab-background {
+    &:hover:active > .tab-stack > .tab-background,
+    &:hover:active > .tab-group-container {
       background-color: var(--zf-variant-outline-bg-press) !important;
       box-shadow: var(--zf-variant-outline-stroke-press) !important;
     }
@@ -95,19 +107,22 @@
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")) or ((not ((-moz-pref("zen-fluent.variant.essentials", "solid")) or (-moz-pref("zen-fluent.variant.essentials", "standard")) or (-moz-pref("zen-fluent.variant.essentials", "tint")) or (-moz-pref("zen-fluent.variant.essentials", "outline")) or (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "transparent")) or (-moz-pref("zen-fluent.variant.essentials", "translucent")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")))) and ((-moz-pref("zen-fluent.variant.global", "subtle")) or (-moz-pref("zen-fluent.variant.global", "ghost")))) {
-  .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected]) {
-    & > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab:not([selected], [visuallyselected]),
+  .zen-essentials-container > tab-group[split-view-group]:not([hasactivetab]) {
+    & > .tab-stack > .tab-background,
+    & > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-variant-subtle-bg) !important;
       box-shadow: var(--zf-variant-subtle-stroke) !important;
     }
 
-    &:hover > .tab-stack > .tab-background {
+    &:hover > .tab-stack > .tab-background,
+    &:hover > .tab-group-container {
       background-color: var(--zf-variant-subtle-bg-hover) !important;
     }
 
-    &:hover:active > .tab-stack > .tab-background {
+    &:hover:active > .tab-stack > .tab-background,
+    &:hover:active > .tab-group-container {
       background-color: var(--zf-variant-subtle-bg-press) !important;
       box-shadow: var(--zf-variant-subtle-stroke-press) !important;
     }
@@ -115,19 +130,22 @@
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials", "transparent")) or ((not ((-moz-pref("zen-fluent.variant.essentials", "solid")) or (-moz-pref("zen-fluent.variant.essentials", "standard")) or (-moz-pref("zen-fluent.variant.essentials", "tint")) or (-moz-pref("zen-fluent.variant.essentials", "outline")) or (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "transparent")) or (-moz-pref("zen-fluent.variant.essentials", "translucent")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")))) and (-moz-pref("zen-fluent.variant.global", "transparent"))) {
-  .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected]) {
-    & > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab:not([selected], [visuallyselected]),
+  .zen-essentials-container > tab-group[split-view-group]:not([hasactivetab]) {
+    & > .tab-stack > .tab-background,
+    & > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-variant-transparent-bg) !important;
       box-shadow: var(--zf-variant-transparent-stroke) !important;
     }
 
-    &:hover > .tab-stack > .tab-background {
+    &:hover > .tab-stack > .tab-background,
+    &:hover > .tab-group-container {
       background-color: var(--zf-variant-transparent-bg-hover) !important;
     }
 
-    &:hover:active > .tab-stack > .tab-background {
+    &:hover:active > .tab-stack > .tab-background,
+    &:hover:active > .tab-group-container {
       background-color: var(--zf-variant-transparent-bg-press) !important;
       box-shadow: var(--zf-variant-transparent-stroke-press) !important;
     }
@@ -135,19 +153,22 @@
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials", "translucent")) or ((not ((-moz-pref("zen-fluent.variant.essentials", "solid")) or (-moz-pref("zen-fluent.variant.essentials", "standard")) or (-moz-pref("zen-fluent.variant.essentials", "tint")) or (-moz-pref("zen-fluent.variant.essentials", "outline")) or (-moz-pref("zen-fluent.variant.essentials", "subtle")) or (-moz-pref("zen-fluent.variant.essentials", "transparent")) or (-moz-pref("zen-fluent.variant.essentials", "translucent")) or (-moz-pref("zen-fluent.variant.essentials", "ghost")))) and (-moz-pref("zen-fluent.variant.global", "translucent"))) {
-  .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected]) {
-    & > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab:not([selected], [visuallyselected]),
+  .zen-essentials-container > tab-group[split-view-group]:not([hasactivetab]) {
+    & > .tab-stack > .tab-background,
+    & > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-variant-translucent-bg) !important;
       box-shadow: var(--zf-variant-translucent-stroke) !important;
     }
 
-    &:hover > .tab-stack > .tab-background {
+    &:hover > .tab-stack > .tab-background,
+    &:hover > .tab-group-container {
       background-color: var(--zf-variant-translucent-bg-hover) !important;
     }
 
-    &:hover:active > .tab-stack > .tab-background {
+    &:hover:active > .tab-stack > .tab-background,
+    &:hover:active > .tab-group-container {
       background-color: var(--zf-variant-translucent-bg-press) !important;
       box-shadow: var(--zf-variant-translucent-stroke-press) !important;
     }
@@ -155,13 +176,19 @@
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials-shape", "square")) or ((not ((-moz-pref("zen-fluent.variant.essentials-shape", "square")) or (-moz-pref("zen-fluent.variant.essentials-shape", "rounded")) or (-moz-pref("zen-fluent.variant.essentials-shape", "pill")))) and (not (-moz-pref("zen-fluent.variant.essentials", "pill"))) and (-moz-pref("zen-fluent.variant.global-shape", "square"))) {
-  .zen-essentials-container .tabbrowser-tab > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab > .tab-stack > .tab-background,
+  .zen-essentials-container
+    > tab-group[split-view-group]
+    > .tab-group-container {
     border-radius: 0 !important;
   }
 }
 
 @media (-moz-pref("zen-fluent.variant.essentials-shape", "pill")) or ((not ((-moz-pref("zen-fluent.variant.essentials-shape", "square")) or (-moz-pref("zen-fluent.variant.essentials-shape", "rounded")) or (-moz-pref("zen-fluent.variant.essentials-shape", "pill")))) and ((-moz-pref("zen-fluent.variant.essentials", "pill")) or (-moz-pref("zen-fluent.variant.global-shape", "pill")) or ((not ((-moz-pref("zen-fluent.variant.global-shape", "square")) or (-moz-pref("zen-fluent.variant.global-shape", "rounded")) or (-moz-pref("zen-fluent.variant.global-shape", "pill")))) and (-moz-pref("zen-fluent.variant.global", "pill"))))) {
-  .zen-essentials-container .tabbrowser-tab > .tab-stack > .tab-background {
+  .zen-essentials-container .tabbrowser-tab > .tab-stack > .tab-background,
+  .zen-essentials-container
+    > tab-group[split-view-group]
+    > .tab-group-container {
     border-radius: 9999px !important;
     corner-shape: round !important;
   }

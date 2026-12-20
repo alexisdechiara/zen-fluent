@@ -555,6 +555,25 @@ openerWindow, url })` works with `zen.little-window.enabled` false; no
   `ZenSettings.open()` while settings-page runs. HTML elements of a
   chrome page have no `ownerGlobal`: use `ownerDocument.defaultView`.
 
+- Zen 1.27.1b (stable, Firefox 162.0.1, checked headless on 2026-12-20
+  against Twilight 1.25t): the favicon glow (`.tab-background::after`) is now
+  `inset: -40px; padding: 42px` with an excluding `mask` (a 2px ring):
+  `components/sidebar/essentials.css` resets both. A split view can be an
+  Essential: `tab-group[split-view-group][zen-essential]` directly in
+  `.zen-essentials-container`, its tile is `.tab-group-container`
+  (`[hasactivetab]` when selected): a rule for an Essential tile must list it
+  too (`components/sidebar/essentials-split.css`). In a split, each pane has
+  a `.zen-browser-toolbar` (`.zen-split-view-dots` opens
+  `#zen-split-view-actions`); `.zen-view-splitter-header*`,
+  `.zen-tab-unsplit-button` and `.zen-tab-rearrange-button` are gone. Toast
+  buttons are `toolbarbutton.zen-raised-button`. New: Integrations
+  (`#zen-integrations-panel`, `.zen-integrations-pill`), site search
+  (`#zen-site-search-hint`, a colored `#urlbar-search-mode-indicator`),
+  `#zen-urlbar-notification`, lockable spaces. Zen dropped many of its
+  `!important`, so a Firefox rule can come back (`.urlbarView-tabGroup`).
+  Enhanced: same features, no script error; `gZenViewSplitter.splitTabs` and
+  its layout tree still work for Snap Layouts.
+
 ## Tests
 
 Final campaign on 2026-10-28 on Windows 11 (26 checks out of 26, README

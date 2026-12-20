@@ -78,6 +78,12 @@
     }
   }
 
+  /* The "..." button next to Reset: square, its dots in the middle */
+  & #zen-settings-shortcuts-more {
+    width: 32px !important;
+    padding: 0 !important;
+  }
+
   /* The accent button */
   & .zen-settings-button-primary {
     border-color: transparent !important;

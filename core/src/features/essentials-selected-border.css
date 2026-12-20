@@ -16,7 +16,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       box-sizing: border-box !important;
       outline: none !important;
       padding: 0 !important;
@@ -28,7 +31,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border-color: transparent !important;
     }
   }
@@ -37,7 +43,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border: var(--zf-essential-border-width, 1px) solid
         var(--zf-stroke-control) !important;
     }
@@ -47,7 +56,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border: var(--zf-essential-border-width, 1px) solid
         color-mix(in srgb, var(--zf-text-primary) 32%, transparent) !important;
     }
@@ -57,7 +69,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border: var(--zf-essential-border-width, 2px) solid
         var(--zf-essential-color) !important;
     }
@@ -67,7 +82,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       padding: 2px !important;
       border: var(--zf-essential-border-width, 1.5px) solid
         color-mix(in srgb, var(--zf-text-primary) 40%, transparent) !important;
@@ -79,7 +97,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border-color: var(--zf-essential-color) !important;
     }
   }

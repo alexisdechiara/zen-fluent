@@ -44,5 +44,10 @@
   & .browserSidebarContainer.deck-selected:not(.zen-glance-overlay) {
     outline: 2px solid var(--zf-accent) !important;
     outline-offset: 0 !important;
+
+    /* Zen 1.26 draws its own ring over the page, inside this one */
+    &::after {
+      content: none !important;
+    }
   }
 }

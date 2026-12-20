@@ -19,7 +19,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       &::before,
       &::after {
         content: none !important;
@@ -32,7 +35,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background::after {
+      > .tab-background::after,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container::after {
       opacity: 0.5 !important;
     }
   }
@@ -42,7 +48,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       background-color: var(--zf-fill-card) !important;
       box-shadow: none !important;
 
@@ -69,7 +78,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border: 2px solid var(--zf-essential-color) !important;
       background-color: color-mix(
         in srgb,
@@ -116,6 +128,14 @@
         ) !important;
       }
     }
+
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
+      border-color: transparent !important;
+      background-color: var(--zf-essential-color) !important;
+      box-shadow: var(--zf-shadow-tab) !important;
+    }
   }
 
   /* -------- Indicator: the taskbar's running app pill -------- */
@@ -123,7 +143,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border-color: var(--zf-stroke-control) !important;
       background-color: var(--zf-fill-subtle-hover) !important;
       box-shadow: none !important;
@@ -149,7 +172,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border-color: transparent !important;
       background-color: var(--zf-fill-card) !important;
       box-shadow: none !important;
@@ -177,6 +203,18 @@
           0 1px 1px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 20%)) !important;
       }
     }
+
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
+      translate: 0 -1px !important;
+      border-color: var(--zf-stroke-control) !important;
+      background-color: color-mix(
+        in srgb,
+        var(--zf-fill-control-hover),
+        white 8%
+      ) !important;
+    }
   }
 
   /* -------- Tint: 25 % of the color, a thin border of it -------- */
@@ -184,7 +222,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background {
+      > .tab-background,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
       border: 1px solid var(--zf-essential-color) !important;
       background-color: color-mix(
         in srgb,
@@ -200,7 +241,10 @@
     .zen-essentials-container
       .tabbrowser-tab:is([selected], [visuallyselected])
       > .tab-stack
-      > .tab-background::before {
+      > .tab-background::before,
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container::before {
       content: "" !important;
       position: absolute !important;
       inset: 50% auto auto 2px !important;
@@ -211,6 +255,15 @@
       background: var(--zf-essential-color) !important;
       opacity: 1 !important;
       z-index: 1;
+    }
+  }
+
+  /* Room for the bar beside a split view's two icons */
+  @media (-moz-pref("zen-fluent.essentials.selected-style", "side")) {
+    .zen-essentials-container
+      > tab-group[split-view-group][zen-essential][hasactivetab]
+      > .tab-group-container {
+      padding-inline-start: 4px !important;
     }
   }
 

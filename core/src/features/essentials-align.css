@@ -15,7 +15,7 @@
     flex-wrap: wrap !important;
     justify-content: center !important;
 
-    & .tabbrowser-tab[zen-essential] {
+    & > :is(.tabbrowser-tab, tab-group)[zen-essential] {
       flex: none !important;
       width: min(
         var(

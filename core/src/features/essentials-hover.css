@@ -10,7 +10,10 @@
   .zen-essentials-container
     .tabbrowser-tab:hover
     > .tab-stack
-    > .tab-background {
+    > .tab-background,
+  .zen-essentials-container
+    > tab-group[split-view-group]:hover
+    > .tab-group-container {
     background-image: radial-gradient(
       ellipse 90% 70% at 50% 100%,
       color-mix(in srgb, var(--zf-text-primary) 16%, transparent),
