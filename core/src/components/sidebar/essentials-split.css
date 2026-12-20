@@ -1,0 +1,113 @@
+/* Zen Fluent: Split view in the Essentials (Zen 1.27): one tile holding the icon of each pane.
+   User sheet: declarations take !important to win over Zen's own CSS. */
+
+/* tab-group[split-view-group] > .tab-group-container is the tile: it looks
+   like the others (essentials.css), and the Essentials options that draw a
+   tile list it next to .tab-background. Imported before them. The tabs
+   inside are bare icons: Zen draws each as a part of the tile, and the
+   Essentials rules would make a small card of each. */
+
+.zen-essentials-container > tab-group[split-view-group] {
+  & > .tab-group-container {
+    position: relative !important;
+    isolation: isolate !important;
+    gap: 0 !important;
+    overflow: clip !important;
+    border: 1px solid var(--zf-stroke-control) !important;
+    border-radius: var(--zf-radius-card) !important;
+    outline: none !important;
+    background-color: var(--zf-fill-card) !important;
+    box-shadow: none !important;
+    transition: background-color var(--zf-duration-fast) linear !important;
+
+    /* Zen's glow, one half per icon: filling the tile, as in essentials.css */
+    &::after {
+      inset: -50% !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      mask: none !important;
+    }
+  }
+
+  &:hover > .tab-group-container {
+    background-color: var(--zf-fill-control-hover) !important;
+  }
+
+  &[hasactivetab] > .tab-group-container {
+    background-color: var(--zf-fill-control) !important;
+    box-shadow: var(--zf-shadow-tab) !important;
+
+    &::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: auto auto 3px 50% !important;
+      width: 14px !important;
+      height: 3px !important;
+      margin: 0 0 0 -7px !important;
+      border-radius: 2px !important;
+      background: var(--zf-essential-color) !important;
+      z-index: 2;
+    }
+  }
+
+  @media (-moz-pref("zen-fluent.style", "edge")) {
+    & > .tab-group-container {
+      border-color: var(--zf-edge-field-stroke) !important;
+      border-radius: var(--zf-radius-overlay) !important;
+      background-color: var(--zf-edge-tile) !important;
+    }
+
+    &:hover > .tab-group-container {
+      background-color: var(--zf-edge-tile-hover) !important;
+    }
+
+    &[hasactivetab] > .tab-group-container {
+      border-color: transparent !important;
+      background-color: var(--zf-edge-raised) !important;
+      box-shadow: var(--zf-shadow-4) !important;
+
+      &::before {
+        content: none !important;
+      }
+    }
+  }
+
+  /* The class twice: above the options' rules for a whole tile */
+  & > .tab-group-container > .tabbrowser-tab.tabbrowser-tab {
+    border: none !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+
+    & > .tab-stack {
+      translate: none !important;
+
+      & > .tab-background {
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        outline: none !important;
+        background: none !important;
+        box-shadow: none !important;
+
+        &::before,
+        &::after {
+          content: none !important;
+        }
+      }
+
+      /* Zen's size: two icons share a 36px tile */
+      & > .tab-content .tab-icon-image {
+        width: 12px !important;
+        height: 12px !important;
+      }
+    }
+  }
+}
+
+/* Collapsed sidebar: as wide as the tiles above it */
+#navigator-toolbox:not([zen-sidebar-expanded])
+  .zen-essentials-container
+  > tab-group[split-view-group]
+  > .tab-group-container {
+  margin-inline: 6px !important;
+}

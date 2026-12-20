@@ -93,3 +93,12 @@
 .search-one-offs .searchbar-engine-one-off-item {
   border-radius: var(--zf-radius-control) !important;
 }
+
+/* The name of a suggested tab's group, or "Unnamed group" for a split view:
+   Zen 1.27 lets Firefox fill it with the group's color, where its white text
+   hardly shows. A neutral chip, as before. */
+.urlbarView-tabGroup {
+  border-radius: var(--zf-radius-control) !important;
+  background-color: var(--zf-fill-control) !important;
+  color: var(--zf-text-secondary) !important;
+}

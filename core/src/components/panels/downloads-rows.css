@@ -54,4 +54,6 @@
   margin: 2px 0 0 !important;
   font-size: 12px !important;
   line-height: 16px !important;
+  /* Firefox 162 dims them without --downloads-item-details-opacity */
+  opacity: 1 !important;
 }

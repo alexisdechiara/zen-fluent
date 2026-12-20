@@ -25,6 +25,16 @@
       background-color: var(--zf-fill-card) !important;
       box-shadow: none !important;
       transition: background-color var(--zf-duration-fast) linear !important;
+
+      /* Zen 1.27 keeps only the outer 2px of that glow (a mask and 42px of
+         padding), as a ring around its own opaque tile. Here the glow fills
+         the tile, as it did before. */
+      &::after {
+        inset: -50% !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        mask: none !important;
+      }
     }
 
     &:hover .tab-background {

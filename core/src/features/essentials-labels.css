@@ -16,7 +16,7 @@
       --tab-min-height: calc(var(--zf-size-essential) + 14px) !important;
     }
 
-    & .zen-essentials-container .tabbrowser-tab {
+    & .zen-essentials-container > .tabbrowser-tab {
       & .tab-content {
         flex-direction: column !important;
         justify-content: center !important;

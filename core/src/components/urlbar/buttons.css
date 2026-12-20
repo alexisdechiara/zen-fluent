@@ -30,3 +30,21 @@
   color: var(--zf-text-secondary) !important;
   font-size: 12px !important;
 }
+
+/* Zen 1.27 makes the indicator a pill in the accent (or the searched site's)
+   color: a glow, and a title black or white for that color, not for ours. */
+#urlbar-search-mode-indicator {
+  box-shadow: none !important;
+}
+
+#urlbar-search-mode-indicator-title {
+  color: inherit !important;
+}
+
+/* Zen 1.27's hint (the key that starts searching the site) */
+#zen-site-search-hint {
+  color: var(--zf-text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+}

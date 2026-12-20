@@ -4,11 +4,12 @@
 /* "dot": a loaded Essential (not [pending], so its page is open) that is
    not selected gets a small grey dot under its icon, like a running app on
    the Windows taskbar; the selected one keeps its own mark
-   (zen-fluent.essentials.selected-style). An unloaded tile has none. */
+   (zen-fluent.essentials.selected-style). An unloaded tile has none, nor has
+   a split view (two icons, no room under them). */
 
 @media (-moz-pref("zen-fluent.essentials.running", "dot")) {
   .zen-essentials-container
-    .tabbrowser-tab:not([selected], [visuallyselected], [pending])
+    > .tabbrowser-tab:not([selected], [visuallyselected], [pending])
     > .tab-stack
     > .tab-background::before {
     content: "" !important;

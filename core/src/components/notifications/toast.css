@@ -74,7 +74,8 @@
 
   /* -------- Action: a standard icon Button -------- */
 
-  & button {
+  /* A button up to Zen 1.25, a toolbarbutton since */
+  & :is(button, toolbarbutton) {
     appearance: none !important;
     width: var(--zf-size-icon-button) !important;
     min-width: 0 !important;
@@ -95,7 +96,12 @@
       outline-offset: var(--focus-outline-offset) !important;
     }
 
-    & .button-icon {
+    /* Zen 1.26 paints the button on ::before and grows it on hover */
+    &::before {
+      content: none !important;
+    }
+
+    & :is(.button-icon, .toolbarbutton-icon) {
       width: 16px !important;
       height: 16px !important;
       opacity: 1 !important;

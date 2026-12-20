@@ -73,6 +73,8 @@
   (-moz-pref("zen-fluent.fluent-sidebar", false));
 @import url("src/components/sidebar/essentials.css") not
   (-moz-pref("zen-fluent.fluent-sidebar", false));
+@import url("src/components/sidebar/essentials-split.css") not
+  (-moz-pref("zen-fluent.fluent-sidebar", false));
 @import url("src/features/style-edge/essentials.css") not
   (-moz-pref("zen-fluent.fluent-sidebar", false));
 @import url("src/features/essentials-gray.css") not
@@ -354,6 +356,8 @@
 
 /* Site panels, permissions, downloads */
 @import url("src/components/panels/shared-flyouts.css") not
+  (-moz-pref("zen-fluent.fluent-menus", false));
+@import url("src/components/panels/integrations.css") not
   (-moz-pref("zen-fluent.fluent-menus", false));
 @import url("src/components/panels/site-panel-quick-actions.css") not
   (-moz-pref("zen-fluent.fluent-menus", false));

@@ -9,6 +9,26 @@ one `vX.Y.Z` tag.
 
 ## [Unreleased]
 
+### Added
+
+- **Zen 1.27's split views in the Essentials** are one tile with the icon of
+  each pane. The Essentials settings apply to it as to any tile (selected
+  style, borders, hover, alignment, collapsed sidebar).
+- The toolbar Zen 1.27 puts on each pane of a split view, its actions menu
+  and the Integrations panel take the Fluent look and icons.
+
+### Fixed
+
+- **Essentials on Zen 1.27**: the selected tile's favicon glow fills the tile
+  again. Zen now cuts its glow down to a thin ring.
+- Split view: one accent ring around the focused pane, not two.
+- Toasts: their buttons keep the Fluent look (Zen 1.27 changed the element).
+- URL bar: the search mode chip has no glow and its name stays readable in
+  light mode; the name of a suggested tab's group is a neutral chip again,
+  not white text on light blue.
+- Downloads panel: the details line is no longer dimmed twice.
+- Settings window, Shortcuts: the dots of the "..." button are centered.
+
 ## [0.5.1] - 2026-12-02
 
 ### Added

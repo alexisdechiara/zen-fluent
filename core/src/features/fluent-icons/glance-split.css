@@ -34,4 +34,36 @@
   .zen-tab-unsplit-button {
     list-style-image: url("../../../icons/minus.svg") !important;
   }
+
+  /* Zen 1.26: the menu of the dots between two panes, and the pane toolbar
+     (Back, Forward and Reload: navigation.css) */
+  .zen-split-view-actions-expand {
+    list-style-image: url("../../../icons/fullscreen.svg") !important;
+  }
+
+  .zen-split-view-actions-remove,
+  .zen-browser-toolbar-unsplit {
+    list-style-image: url("../../../icons/close.svg") !important;
+  }
+
+  .zen-split-view-actions-add {
+    list-style-image: url("../../../icons/new-tab.svg") !important;
+  }
+
+  .zen-split-view-actions-rearrange {
+    list-style-image: url("../../../icons/drag.svg") !important;
+  }
+
+  .zen-browser-toolbar-layout {
+    list-style-image: url("../../../icons/split.svg") !important;
+  }
+
+  .zen-browser-toolbar-copy,
+  .zen-browser-toolbar-copy-domain {
+    list-style-image: url("../../../icons/link.svg") !important;
+  }
+
+  .zen-browser-toolbar-site-info {
+    list-style-image: url("../../../icons/site-settings.svg") !important;
+  }
 }
