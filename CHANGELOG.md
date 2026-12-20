@@ -9,6 +9,8 @@ one `vX.Y.Z` tag.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-20
+
 ### Added
 
 - **Zen 1.27's split views in the Essentials** are one tile with the icon of
