@@ -1,6 +1,6 @@
 // Zen Fluent Enhanced: style sheets for every document, web pages included.
 //
-// Sine's content sheet never reaches web pages (CLAUDE.md), but the style
+// Sine's content sheet never reaches web pages (.claude/rules/sine.md), but the style
 // sheet service does: a sheet registered there applies to every document
 // of every process, chrome windows too, so each sheet scopes itself with
 // @-moz-document. Registration is global while features run per window:
