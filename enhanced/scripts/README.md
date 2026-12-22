@@ -84,7 +84,7 @@ url)` (dominant color of an icon, cached per process), `pageTopColor(window, bro
   Fluent string ids.
 
 Scripts cannot run code in web pages: Firefox refuses a window actor from a
-profile mod in web content processes (CLAUDE.md, "Sine 2.3"). Style sheets
+profile mod in web content processes (`.claude/rules/sine.md`). Style sheets
 can reach them (`zf-sheets.sys.mjs`).
 
 ## How Sine 2.3 runs scripts (read in its code)

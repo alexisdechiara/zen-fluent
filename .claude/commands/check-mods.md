@@ -1,13 +1,14 @@
 ---
 description: Check every mod of compatible-mods.json against this Zen Fluent, in a headless Zen
+disable-model-invocation: true
 ---
 
 Check every mod listed in `enhanced/settings/compatible-mods.json` against the
 current Zen Fluent and Zen Fluent Enhanced, then update the list and the docs.
 $ARGUMENTS narrows it to some mods (ids) when given.
 
-Follow CLAUDE.md (Tests: headless Zen driven by Marionette, never input on the
-owner's desktop; Mods: the welcome screens to skip, the sheet order).
+Use the `test-zen` skill to drive Zen, and read `.claude/rules/scripts.md` (Other
+mods: the welcome screens, the sheet order).
 
 1. `npm run check:mods`: the mods' latest versions against `tested`, the
    Featured ones first, and active Vertex Mods repositories missing from the

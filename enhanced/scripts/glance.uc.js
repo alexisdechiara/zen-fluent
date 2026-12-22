@@ -4,7 +4,7 @@
 // by default) over a link shows, at the bottom of the page, a card with
 // the link: its icon, its title if the history knows the page, its address,
 // and the click that opens it in Glance. Web pages cannot be read from
-// here (CLAUDE.md, "Sine 2.3"): the link comes from the OverLink event
+// here (.claude/rules/sine.md): the link comes from the OverLink event
 // Firefox sends the window for its status bar, the title from Places.
 // The card goes away when the key is released or the pointer leaves the
 // link. Nothing shows while Glance is off (zen.glance.enabled).

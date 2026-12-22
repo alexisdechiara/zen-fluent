@@ -342,6 +342,7 @@ for (const file of [
   "README.md",
   "THIRD-PARTY-NOTICES.md",
   "CLAUDE.md",
+  ...walk(".claude", ".md"),
   ...walk("docs", ".md"),
 ]) {
   for (const m of read(file).matchAll(

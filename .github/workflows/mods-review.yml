@@ -66,7 +66,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           prompt: |
-            Zen Fluent ${{ github.ref_name }} was just released. Read CLAUDE.md, docs/compatibility.md and enhanced/settings/compatible-mods.json.
+            Zen Fluent ${{ github.ref_name }} was just released. Read CLAUDE.md, .claude/rules/css.md, .claude/rules/scripts.md, docs/compatibility.md and enhanced/settings/compatible-mods.json.
             For every mod listed there, download its repository (git clone --depth 1, never run its code) and compare its CSS (and the elements its scripts create) with Zen Fluent's core/src and enhanced/src: list what both style, and whether Zen Fluent's compat rules (core/src/compat/) still cover it.
             Then comment one report on issue #${{ steps.issue.outputs.number }} with gh issue comment: Featured mods first, one line per mod (still fine / to look at, and why), and the mods whose verdict may change. Do not edit files and do not open pull requests: the owner runs the full check with Zen.
           claude_args: --max-turns 60 --allowedTools "Bash(git clone:*),Bash(gh issue comment:*),Read,Glob,Grep"
