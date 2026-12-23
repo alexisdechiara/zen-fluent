@@ -441,7 +441,7 @@
     }
 
     /* A count of Essentials per row sets their width */
-    @media not (-moz-pref("zen-fluent.essentials-per-row", "auto")) {
+    @media (-moz-pref("zen-fluent.essentials-per-row", "2")) or (-moz-pref("zen-fluent.essentials-per-row", "3")) or (-moz-pref("zen-fluent.essentials-per-row", "4")) or (-moz-pref("zen-fluent.essentials-per-row", "5")) or (-moz-pref("zen-fluent.essentials-per-row", "6")) or (-moz-pref("zen-fluent.essentials-per-row", "custom")) {
       & > #zen-fluent-essentials-width {
         display: none !important;
       }

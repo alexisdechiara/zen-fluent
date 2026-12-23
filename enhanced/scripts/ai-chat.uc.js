@@ -4,8 +4,9 @@
 // Gemini, Le Chat…) in its sidebar, with "Ask a chatbot" in the page's
 // context menu and a shortcut on selected text. Zen turns it all off
 // (browser.ml.chat.*); while checked, this feature turns the chatbot and
-// those entry points back on, and adds a button to Zen's sidebar bottom
-// row that opens or closes the panel (as Ctrl+Alt+X). Unchecked, Zen's
+// those entry points back on (once, when it is checked: turned off since in
+// Firefox's AI controls, they stay off), and adds a button to Zen's sidebar
+// bottom row that opens or closes the panel (as Ctrl+Alt+X). Unchecked, Zen's
 // defaults come back. The chatbot itself is chosen in the panel, or in
 // the AI controls page (ai-controls.uc.js).
 {
@@ -21,6 +22,8 @@
     "browser.ml.chat.shortcuts",
     "browser.ml.chat.shortcuts.custom",
   ];
+  // Set once the preferences above are turned on
+  const TURNED_ON = "zen-fluent.enhanced.ai-chat.turned-on";
   const PANEL = "viewGenaiChatSidebar";
 
   const feature = ZFFeature.attach(window, {
@@ -28,8 +31,11 @@
     start(ctx) {
       const win = ctx.window;
       const doc = ctx.document;
-      for (const pref of FIREFOX_PREFS) {
-        Services.prefs.setBoolPref(pref, true);
+      if (!Services.prefs.getBoolPref(TURNED_ON, false)) {
+        for (const pref of FIREFOX_PREFS) {
+          Services.prefs.setBoolPref(pref, true);
+        }
+        Services.prefs.setBoolPref(TURNED_ON, true);
       }
 
       const foot = doc.getElementById("zen-sidebar-foot-buttons");
@@ -73,6 +79,7 @@
         for (const pref of FIREFOX_PREFS) {
           Services.prefs.clearUserPref(pref);
         }
+        Services.prefs.clearUserPref(TURNED_ON);
       }
     },
   });

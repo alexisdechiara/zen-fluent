@@ -9,6 +9,25 @@ one `vX.Y.Z` tag.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Defaults before Sine's settings are opened**: WinUI corners, the space
+  pill, the selected Essential's glow, automatic Essentials width, the tab
+  close button and the tab switch animation no longer wait for Sine to write
+  their preference.
+- **Tab archiving**: no tab is closed when the archive cannot be written (a
+  message says so); before, the tabs were lost at the next start. An archive
+  without a list of tabs, or one that cannot be set aside, is never
+  overwritten. A tab comes back in its container.
+- **Shelf**: a file that cannot be read is kept aside instead of being
+  replaced, and two links added at once are both kept. Only web pages, files
+  and images are kept as links (a `javascript:` or `chrome:` address stays
+  text), and web pages open without the browser's own privileges.
+- **AI chatbot panel**: turned off in Firefox's AI controls, the chatbot stays
+  off in the next windows.
+- **Quick window, Focus sessions**: compact mode no longer stays on at the next
+  start.
+
 ## [0.5.2] - 2026-12-20
 
 ### Added

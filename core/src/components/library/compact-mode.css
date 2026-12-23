@@ -8,7 +8,7 @@
    takes the clicks there. Edge: the page keeps 4px from the window, so the
    same clip leaves the 4px gap it has on its other sides. Same condition as
    Zen's compact layout (hide the tab bar, or a single toolbar). */
-@media ((-moz-pref("zen-fluent.corners", "winui")) or (-moz-pref("zen-fluent.style", "edge"))) and ((-moz-pref("zen.view.compact.hide-tabbar")) or (-moz-pref("zen.view.use-single-toolbar"))) {
+@media ((not (-moz-pref("zen-fluent.corners", "zen"))) or (-moz-pref("zen-fluent.style", "edge"))) and ((-moz-pref("zen.view.compact.hide-tabbar")) or (-moz-pref("zen.view.use-single-toolbar"))) {
   :root[zen-compact-mode="true"] zen-library {
     --zf-library-overlap: var(--zen-element-separation);
 

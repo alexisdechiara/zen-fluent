@@ -34,7 +34,7 @@
   }
 
   /* Pastille (default) */
-  @media (-moz-pref("zen-fluent.workspace-style", "pill")) {
+  @media not ((-moz-pref("zen-fluent.workspace-style", "fill")) or (-moz-pref("zen-fluent.workspace-style", "minimal"))) {
     & toolbarbutton[active="true"]::after {
       content: "";
       position: absolute;

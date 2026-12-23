@@ -43,7 +43,7 @@
   /* WinUI corners round and stroke the sidebar's side only, the page being
      flush with the window: with a gap it floats, rounded and stroked all
      round */
-  @media (not (-moz-pref("zen-fluent.page-gap", "0"))) and (-moz-pref("zen-fluent.corners", "winui")) and (not (-moz-pref("zen-fluent.style", "edge"))) {
+  @media (not (-moz-pref("zen-fluent.page-gap", "0"))) and (not (-moz-pref("zen-fluent.corners", "zen"))) and (not (-moz-pref("zen-fluent.style", "edge"))) {
     :root
       #tabbrowser-tabpanels:not([zen-split-view="true"])
       .browserSidebarContainer:not(.zen-glance-overlay),

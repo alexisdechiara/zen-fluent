@@ -20,7 +20,7 @@ What it does, and its options without the window:
    `alexisdechiara/zen-fluent`.
 2. Open the mod's settings (gear on its card).
 
-Sine writes the defaults of `core/preferences.json`, except for Firefox and
+Sine then writes the defaults of `core/preferences.json`, except for Firefox and
 Zen preferences that already exist (**Allow the mod's icons** and the **Zen
 settings** group): they keep their value, and **Allow the mod's icons** has to
 be checked by hand.

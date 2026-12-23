@@ -65,8 +65,10 @@ par `chrome.css` ou `userContent.css`.
   défaut se lit `not (-moz-pref(name, false))` (et son apparence désactivée
   `(-moz-pref(name, false))`) : Sine n'écrit la valeur par défaut qu'à
   l'ouverture des réglages du mod, donc d'ici là la préférence manque et un
-  simple `-moz-pref(name)` la lit comme désactivée. `npm run check` refuse
-  cette forme.
+  simple `-moz-pref(name)` la lit comme désactivée. La valeur par
+  défaut d'une liste se traite de même : son apparence teste les autres
+  valeurs, `not ((…"a") or (…"b"))`, jamais la valeur par défaut elle-même.
+  `npm run check` refuse ces deux formes.
 - Commentaires du code en anglais ; documentation d'abord en anglais.
 - Le code source de Zen
   ([zen-browser/desktop](https://github.com/zen-browser/desktop), `src/zen`)

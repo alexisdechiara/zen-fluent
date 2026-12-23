@@ -16,7 +16,7 @@
 @media not (forced-colors) {
   @media (-moz-pref("zen-fluent.essentials.selected-color", "icon")) {
     /* -------- Marks -------- */
-    @media (-moz-pref("zen-fluent.essentials.selected-style", "glow")) or (-moz-pref("zen-fluent.essentials.selected-style", "indicator")) or (-moz-pref("zen-fluent.essentials.selected-style", "side")) {
+    @media not ((-moz-pref("zen-fluent.essentials.selected-style", "glow-only")) or (-moz-pref("zen-fluent.essentials.selected-style", "arc")) or (-moz-pref("zen-fluent.essentials.selected-style", "fill")) or (-moz-pref("zen-fluent.essentials.selected-style", "outline")) or (-moz-pref("zen-fluent.essentials.selected-style", "lift")) or (-moz-pref("zen-fluent.essentials.selected-style", "tint")) or (-moz-pref("zen-fluent.essentials.selected-style", "none"))) {
       .zen-essentials-container
         .tabbrowser-tab:is([selected], [visuallyselected])
         > .tab-stack
@@ -35,7 +35,7 @@
       }
     }
 
-    @media (-moz-pref("zen-fluent.essentials.selected-style", "glow")) {
+    @media not ((-moz-pref("zen-fluent.essentials.selected-style", "glow-only")) or (-moz-pref("zen-fluent.essentials.selected-style", "arc")) or (-moz-pref("zen-fluent.essentials.selected-style", "fill")) or (-moz-pref("zen-fluent.essentials.selected-style", "indicator")) or (-moz-pref("zen-fluent.essentials.selected-style", "outline")) or (-moz-pref("zen-fluent.essentials.selected-style", "lift")) or (-moz-pref("zen-fluent.essentials.selected-style", "tint")) or (-moz-pref("zen-fluent.essentials.selected-style", "side")) or (-moz-pref("zen-fluent.essentials.selected-style", "none"))) {
       .zen-essentials-container
         .tabbrowser-tab:is([selected], [visuallyselected])
         > .tab-stack

@@ -2,7 +2,7 @@
    User sheet: declarations take !important to win over Zen's own CSS.
    Adapted from Firefox-WinUI (MIT), see THIRD-PARTY-NOTICES.md. */
 
-@media (-moz-pref("zen-fluent.tab-close-button", "1")) {
+@media not ((-moz-pref("zen-fluent.tab-close-button", "2")) or (-moz-pref("zen-fluent.tab-close-button", "3"))) {
   .tabbrowser-tab:not([pinned], :hover, [selected]) .tab-close-button {
     display: none !important;
   }
