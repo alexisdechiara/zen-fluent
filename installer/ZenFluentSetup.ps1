@@ -70,6 +70,7 @@ param(
   [switch]$RemoveSine,
   # Internal: the elevated copy of this script that writes the bootloader
   [string]$BootloaderZip,
+  [string]$BootloaderHash,
   [string]$BootloaderTarget
 )
 
@@ -96,7 +97,25 @@ if ($BootloaderTarget -and $Uninstall -and -not $BootloaderZip) {
 
 # -------- Elevated step: the bootloader into Zen's folder --------
 if ($BootloaderZip -and $BootloaderTarget) {
-  Expand-Archive -LiteralPath $BootloaderZip -DestinationPath $BootloaderTarget -Force
+  # The temporary folder is the user's: from memory, and only the very file
+  # the other copy downloaded
+  try {
+    $bytes = [IO.File]::ReadAllBytes($BootloaderZip)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    if ([BitConverter]::ToString($sha.ComputeHash($bytes)).Replace("-", "") -ne $BootloaderHash) { exit 1 }
+    Add-Type -AssemblyName System.IO.Compression
+    $archive = New-Object IO.Compression.ZipArchive (New-Object IO.MemoryStream (, $bytes))
+    $root = [IO.Path]::GetFullPath($BootloaderTarget).TrimEnd("\") + "\"
+    foreach ($entry in $archive.Entries) {
+      $path = [IO.Path]::GetFullPath((Join-Path $root $entry.FullName))
+      if (-not $path.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { exit 1 }
+      if (-not $entry.Name) { [void][IO.Directory]::CreateDirectory($path); continue }
+      [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
+      $from = $entry.Open()
+      $to = [IO.File]::Create($path)
+      try { $from.CopyTo($to) } finally { $to.Dispose(); $from.Dispose() }
+    }
+  } catch { exit 1 }
   exit 0
 }
 
@@ -328,7 +347,8 @@ function Install-Bootloader([string]$Zen, [string]$ProfileDir, [string]$Temp, [s
   } else {
     & $Log (T "Elevate")
     $self = Get-SelfCommand
-    $argList = $self.Args + @("-BootloaderZip", "`"$program`"", "-BootloaderTarget", "`"$Zen`"")
+    $hash = (Get-FileHash -LiteralPath $program -Algorithm SHA256).Hash
+    $argList = $self.Args + @("-BootloaderZip", "`"$program`"", "-BootloaderHash", $hash, "-BootloaderTarget", "`"$Zen`"")
     $process = Start-Process -FilePath $self.File -ArgumentList $argList -Verb RunAs -Wait -PassThru -WindowStyle Hidden
     if ($process.ExitCode -ne 0 -or -not (Test-Path (Join-Path $Zen "config.js"))) {
       throw "the bootloader could not be written to $Zen"
@@ -440,11 +460,42 @@ function Remove-Folder([string]$Dir, [scriptblock]$Log) {
   if ($item.LinkType) { $item.Delete() } else { Remove-Item -LiteralPath $Dir -Recurse -Force }
 }
 
+# The Firefox and Zen preferences an Enhanced feature turns on (or off),
+# each with the zen-fluent.enhanced.* preference that says it did
+$BorrowedPrefs = @{
+  "ai-chat" = @("browser.ml.chat.enabled", "browser.ml.chat.sidebar", "browser.ml.chat.menu",
+    "browser.ml.chat.page", "browser.ml.chat.shortcuts", "browser.ml.chat.shortcuts.custom")
+  "ai-controls" = @("browser.preferences.aiControls")
+  "tab-notes" = @("browser.tabs.notes.enabled")
+  "start-page.replace-newtab-off" = @("zen.urlbar.replace-newtab")
+}
+
+# The lines of prefs.js that stay after an uninstall. With the settings:
+# neither zen-fluent.* nor what Enhanced's features changed in Firefox and
+# Zen (back to their defaults). With the last of Sine's mods: not the two
+# preferences the setup had set for them either.
+function Select-KeptPrefs([string[]]$Lines, [bool]$Settings, [bool]$LastMods) {
+  $gone = @()
+  if ($Settings) {
+    foreach ($owner in $BorrowedPrefs.Keys) {
+      if ($Lines -contains "user_pref(`"zen-fluent.enhanced.$owner`", true);") { $gone += $BorrowedPrefs[$owner] }
+    }
+  }
+  if ($LastMods) { $gone += @("sine.allow-unsafe-js", "svg.context-properties.content.enabled") }
+  foreach ($line in $Lines) {
+    if ($Settings -and $line -like 'user_pref("zen-fluent.*') { continue }
+    if ($line -match '^user_pref\("([^"]+)",' -and $gone -contains $Matches[1]) { continue }
+    $line
+  }
+}
+
 function Invoke-Uninstall {
   param([string]$Zen, [string]$ProfileDir, [bool]$Settings, [bool]$Sine, [scriptblock]$Log)
   if (Test-ProfileInUse $ProfileDir) { throw (T "ZenRunning") }
   $chrome = Join-Path $ProfileDir "chrome"
   $modsDir = Join-Path $chrome "sine-mods"
+  # No mod left: what Sine's mods needed goes too
+  $lastMods = $Sine
   if ($Sine) {
     foreach ($name in @("JS", "utils", "sine-mods")) { Remove-Folder (Join-Path $chrome $name) $Log }
     $config = Join-Path $Zen "config.js"
@@ -475,14 +526,15 @@ function Invoke-Uninstall {
           if ($p.Name -notin @("Zen-Fluent", "Zen-Fluent-Enhanced")) { $list[$p.Name] = $p.Value }
         }
         Write-Utf8 $listFile ($list | ConvertTo-Json -Depth 32)
+        $lastMods = $list.Count -eq 0
       }
     }
   }
-  if ($Settings) {
-    & $Log (T "RemovingSettings")
+  if ($Settings -or $lastMods) {
+    if ($Settings) { & $Log (T "RemovingSettings") }
     $prefsFile = Join-Path $ProfileDir "prefs.js"
     if (Test-Path $prefsFile) {
-      $kept = @(Get-Content -LiteralPath $prefsFile -Encoding UTF8 | Where-Object { $_ -notlike 'user_pref("zen-fluent.*' })
+      $kept = @(Select-KeptPrefs @(Get-Content -LiteralPath $prefsFile -Encoding UTF8) $Settings $lastMods)
       Write-Utf8 $prefsFile (($kept -join "`n") + "`n")
     }
   }

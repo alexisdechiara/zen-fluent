@@ -1,9 +1,11 @@
 // Zen Fluent setup: the application.
 //
 // Command line, for itself and for tests:
-//   --bootloader <zip> <folder>  unpack Sine's bootloader into Zen's
+//   --bootloader <zip> <folder> <sha256>
+//                                unpack Sine's bootloader into Zen's
 //                                protected folder (the copy started with
-//                                administrator rights), then quit
+//                                administrator rights) if the zip has that
+//                                hash, then quit
 //   --remove-bootloader <folder> remove Sine's bootloader from Zen's
 //                                protected folder (when it is Sine's)
 //   --selftest <file>            build the window without showing it, write
@@ -13,7 +15,6 @@
 //                                for the CI, which uploads them
 // Any failure is written to %TEMP%\ZenFluentSetup-error.log and shown in a
 // message box: a WinUI app without a console would otherwise just vanish.
-using System.IO.Compression;
 using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
 
@@ -39,11 +40,11 @@ public partial class App : Application
         UnhandledException += (_, e) => Fatal(e.Exception);
 
         var index = Array.IndexOf(Args, "--bootloader");
-        if (index >= 0 && index + 2 < Args.Length)
+        if (index >= 0 && index + 3 < Args.Length)
         {
             try
             {
-                ZipFile.ExtractToDirectory(Args[index + 1], Args[index + 2], overwriteFiles: true);
+                Installer.UnpackBootloader(Args[index + 1], Args[index + 2], Args[index + 3]);
                 Environment.Exit(0);
             }
             catch (Exception error)

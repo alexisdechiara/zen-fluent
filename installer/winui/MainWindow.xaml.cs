@@ -110,6 +110,7 @@ public sealed partial class MainWindow : Window
     /// so a page that fails to build fails the test.</summary>
     public async Task<string> SelfTestAsync()
     {
+        Installer.SelfCheck();
         await (loading ??= LoadAsync(minimum: 0));
         var found = $"editions={editions.Count} profiles={allProfiles.Count} tiles={EditionGrid.Items.Count}+{ComponentGrid.Items.Count}";
         foreach (var p in pages) ShowPage(p);
