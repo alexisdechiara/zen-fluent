@@ -295,10 +295,10 @@
           : null;
         const text = html("span", { class: "zf-ar-text" });
         text.append(
-          html("span", { class: "zf-ar-name" }, entry.title),
+          html("span", { class: "zf-ar-name", translate: "no" }, entry.title),
           html(
             "span",
-            { class: "zf-ar-meta" },
+            { class: "zf-ar-meta", translate: "no" },
             [host, when(entry.archivedAt), space].filter(Boolean).join(" · "),
           ),
         );

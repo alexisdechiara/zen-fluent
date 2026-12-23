@@ -98,6 +98,7 @@
             "span",
           );
           el.className = "zf-crumb";
+          el.setAttribute("translate", "no");
           el.textContent = crumb.label;
           if (i === list.length - 1) {
             // the page itself: a click goes through to the address

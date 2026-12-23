@@ -52,7 +52,7 @@ const TOPICS = [
 // The flag is computed on Firefox's own thread after a change: read it
 // again a little later too
 const SETTLE = [0, 1500, 5000];
-// A safety net for a change no topic announced
+// A safety net for a change no topic announced, while a window shows
 const POLL_MS = 10000;
 const NETWORK_CLASS = String.raw`SYSTEM\CurrentControlSet\Control\Network\{4D36E972-E325-11CE-BFC1-08002BE10318}`;
 const ADAPTER_CLASS = String.raw`SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}`;
@@ -285,13 +285,23 @@ export function refresh() {
   watching.settle = SETTLE.map((ms) => setTimeout(update, ms));
 }
 
+/** The regular check; a minimized or covered window has nothing to show. */
+function poll() {
+  for (const win of Services.wm.getEnumerator("navigator:browser")) {
+    if (!win.document.hidden) {
+      update();
+      return;
+    }
+  }
+}
+
 function startWatching() {
   const observer = { observe: () => refresh() };
   for (const topic of TOPICS) {
     Services.obs.addObserver(observer, topic);
   }
   Services.prefs.addObserver(TEST_PREF, observer);
-  watching = { observer, settle: [], poll: setInterval(update, POLL_MS) };
+  watching = { observer, settle: [], poll: setInterval(poll, POLL_MS) };
 }
 
 function stopWatching() {

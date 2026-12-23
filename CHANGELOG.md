@@ -33,6 +33,16 @@ one `vX.Y.Z` tag.
   by Enhanced (chatbot, AI controls page, tab notes, new tab) go back to their
   defaults; with the last of Sine's mods, so do the permission to run their
   scripts and the one to color icons.
+- **Names in French**: the titles of tabs, notes, archived tabs and shelf
+  links are never translated.
+- **Keyboard shortcuts sheet**: lists Snap layouts, Performance, Tab notes,
+  Shelf, Quick window and the AI chatbot while they are on.
+- **Snap layouts**: a split view is no longer lost when a chosen tab was closed
+  meanwhile or Zen refuses the new split.
+- **Settings page**: picking a color counts once in **Most used**; an import
+  file without settings says so.
+- An icon that failed to load once gets its color at the next try, and the VPN
+  card no longer checks the network while every window is hidden.
 
 ## [0.5.2] - 2026-12-20
 

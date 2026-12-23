@@ -75,8 +75,16 @@ class FeatureContext {
   }
 
   timeout(fn, ms) {
-    const id = this.window.setTimeout(fn, ms);
-    this.onCleanup(() => this.window.clearTimeout(id));
+    const cancel = () => this.window.clearTimeout(id);
+    const id = this.window.setTimeout(() => {
+      // Fired: nothing left to clean up
+      const index = this.#cleanups.indexOf(cancel);
+      if (index >= 0) {
+        this.#cleanups.splice(index, 1);
+      }
+      fn();
+    }, ms);
+    this.onCleanup(cancel);
     return id;
   }
 
@@ -241,12 +249,20 @@ export class ZFFeature {
   }
 
   #start() {
-    this.#context = new FeatureContext(this.#window, this.name);
-    try {
-      this.#spec.start(this.#context);
-    } catch (error) {
+    const context = new FeatureContext(this.#window, this.name);
+    this.#context = context;
+    const failed = (error) => {
       console.error(`${LOG_PREFIX} ${this.name}: failed to start`, error);
-      this.#stop();
+      // An async start() can fail after the feature stopped or restarted
+      if (this.#context === context) {
+        this.#stop();
+      }
+    };
+    try {
+      // start() may be async
+      this.#spec.start(context)?.catch?.(failed);
+    } catch (error) {
+      failed(error);
     }
   }
 
