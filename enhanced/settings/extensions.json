@@ -53,14 +53,6 @@
       "author": "Dmitry Selivanov",
       "icon": "data-bar-vertical",
       "summary": "Shows the number of dislikes under YouTube videos again."
-    },
-    {
-      "name": "SingleFile",
-      "id": "{531906d3-e22f-4a6c-a102-8057b88a1a63}",
-      "slug": "single-file",
-      "author": "gildas",
-      "icon": "document",
-      "summary": "Saves a whole page, images included, in one HTML file."
     }
   ]
 }
