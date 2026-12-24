@@ -107,7 +107,7 @@
           ...shown.map((note) => {
             const item = html("li", { tabindex: "0", title: note.url });
             item.append(
-              html("span", { class: "zf-nt-text" }, note.text),
+              html("span", { class: "zf-nt-text", translate: "no" }, note.text),
               html(
                 "span",
                 { class: "zf-nt-meta" },

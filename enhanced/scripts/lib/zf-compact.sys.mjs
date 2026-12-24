@@ -3,12 +3,11 @@
 //
 // Zen 1.24 keeps compact mode per window, but each toggle also writes
 // zen.view.compact.enable-at-startup, the state every window starts in.
-// A feature that turns it on for a while (a quick window, a focus
-// session) would then leave the next start in compact mode: this puts the
+// A feature that turns it on for a while (a focus session) would then leave the next start in compact mode: this puts the
 // startup value back once Zen has written it (after its animation), or
 // when the application quits before that.
 
-// not the window's timer: a quick window can close before it fires
+// not the window's timer: the window can close before it fires
 import { clearTimeout, setTimeout } from "resource://gre/modules/Timer.sys.mjs";
 
 const STARTUP_PREF = "zen.view.compact.enable-at-startup";

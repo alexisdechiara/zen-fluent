@@ -440,7 +440,7 @@ zenSyncedWindow: false })` opens an unsynced window. A split's layout tree
   (`gZenViewSplitter._data[i].layoutTree`, any sizes) is saved with the
   session. Ctrl+Tab handlers (tabbox, Firefox's ctrlTab) are system-group
   listeners that skip a `defaultPrevented` event. Lot 3 shortcuts:
-  Ctrl+Alt+Shift+K, Z, P, N, W, O (F: the settings page).
+  Ctrl+Alt+Shift+K, Z, P, N, W (F: the settings page).
 
 - Zen 1.24 sets `zen-default-theme="true"` on the root while the space has
   no color in the gradient picker (Zen then writes a transparent or grey

@@ -91,6 +91,7 @@
         text.className = "zf-lp-text";
         const name = document.createElementNS(HTML, "span");
         name.className = "zf-lp-title";
+        name.setAttribute("translate", "no");
         name.textContent = title ?? host;
         const address = document.createElementNS(HTML, "span");
         address.className = "zf-lp-url";

@@ -121,7 +121,7 @@
           });
           head.append(
             icon,
-            html("span", { class: "zf-sw-title" }, tab.label),
+            html("span", { class: "zf-sw-title", translate: "no" }, tab.label),
             close,
           );
           const preview = html("div", { class: "zf-sw-preview" });

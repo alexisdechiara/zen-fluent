@@ -343,7 +343,7 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
   panneaux : Quick Settings, onglets archivés, **Archive this tab**,
   statistiques de navigation, la feuille des raccourcis clavier, Snap
   layouts, Performance, Tab notes, AI controls, le chatbot IA, Focus session,
-  Widgets and shelf, Quick window et tous les réglages de Zen Fluent. Une
+  Widgets and shelf et tous les réglages de Zen Fluent. Une
   commande ne s'affiche que si elle change quelque chose (la valeur courante
   et le panneau d'une fonction désactivée sont laissés de côté). Sans le mod,
   elle ne fait rien.
@@ -489,21 +489,6 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
   nouvel onglet par la barre d'adresse** de Zen
   (`zen.urlbar.replace-newtab`), qui ne l'afficherait jamais ; les deux
   reviennent quand la case est décochée. La page : `enhanced/start/`.
-- **Quick window** (désactivé par défaut), comme le Little Arc d'Arc :
-  Ctrl+Alt+Maj+O, le menu contextuel d'un lien (**Open link in a quick
-  window**) ou la palette de commandes ouvre une petite fenêtre (520 x 720)
-  à côté de la fenêtre courante, en mode compact pour que la page la
-  remplisse. C'est la fenêtre non synchronisée de Zen : aucun de vos
-  espaces, et elle n'est pas restaurée avec la session. Sans lien, sa barre
-  d'adresse s'ouvre pour taper une adresse ou une recherche. **Open in main
-  window**, en bas de la page, déplace son onglet vers la fenêtre d'où il
-  vient et la ferme ; fermer la fenêtre rapide abandonne simplement
-  l'onglet. **Obsolète** : Zen 1.25 apporte la sienne, **Little Zen**
-  (d'abord dans Zen Twilight, `zen.little-window.enabled`). Là où Zen l'a,
-  le raccourci, le menu d'un lien (**Open link in Little Zen**) et la
-  palette de commandes ouvrent Little Zen à la place (raccourci de Zen :
-  Ctrl+Alt+N). Quick window sera retirée quand Little Zen arrivera dans les
-  versions stables de Zen.
 - **VPN card** (désactivé par défaut) : une carte dans la barre latérale,
   sous la carte média de Zen et au-dessus de la rangée du bas, affiche
   **VPN connecté** (un bouclier plein avec une coche) ou **VPN non

@@ -198,7 +198,7 @@
               src: tab.getAttribute("image") || DEFAULT_ICON,
               alt: "",
             }),
-            html("span", { class: "zf-sh-label" }, tab.label),
+            html("span", { class: "zf-sh-label", translate: "no" }, tab.label),
           );
           go.addEventListener("click", () => {
             board.hide();
@@ -332,11 +332,21 @@
             } else if (item.type === "link") {
               li.append(
                 html("img", { src: `page-icon:${item.url}`, alt: "" }),
-                html("span", { class: "zf-sh-label" }, item.title),
+                html(
+                  "span",
+                  { class: "zf-sh-label", translate: "no" },
+                  item.title,
+                ),
                 html("span", { class: "zf-sh-meta" }, host(item.url)),
               );
             } else {
-              li.append(html("span", { class: "zf-sh-quote" }, item.text));
+              li.append(
+                html(
+                  "span",
+                  { class: "zf-sh-quote", translate: "no" },
+                  item.text,
+                ),
+              );
             }
             const close = html("button", {
               class: "zf-sh-remove",

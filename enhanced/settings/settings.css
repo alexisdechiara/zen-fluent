@@ -218,8 +218,7 @@ button {
 }
 
 .card {
-  border: 1px solid
-    var(--zf-stroke-card, light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 20%)));
+  border: 1px solid light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 20%));
   border-radius: var(--radius-card);
   background: var(
     --zf-fill-card,
@@ -365,10 +364,6 @@ button {
   height: 32px;
   padding: 0 12px 1px;
   border: 1px solid var(--zf-stroke-control, ButtonBorder);
-  border-bottom-color: var(
-    --zf-stroke-control-bottom,
-    var(--zf-stroke-control, ButtonBorder)
-  );
   border-radius: var(--radius);
   background: var(--zf-fill-control, ButtonFace);
   background-clip: padding-box;
@@ -699,7 +694,7 @@ button {
   align-items: center;
   margin-top: 16px;
   padding: 14px 16px;
-  border: 1px solid var(--zf-stroke-card, rgb(128 128 128 / 20%));
+  border: 1px solid rgb(128 128 128 / 20%);
   border-radius: var(--radius-card);
   background: color-mix(
     in oklab,
@@ -970,7 +965,7 @@ button {
   flex-direction: column;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--zf-stroke-card, rgb(128 128 128 / 20%));
+  border: 1px solid rgb(128 128 128 / 20%);
   border-radius: var(--radius-card);
   background: var(--zf-fill-card, transparent);
   text-align: start;
@@ -2646,7 +2641,7 @@ button {
   width: min(640px, calc(100vw - 48px));
   max-height: calc(100vh - 96px);
   padding: 0;
-  border: 1px solid var(--zf-stroke-surface, rgb(128 128 128 / 25%));
+  border: 1px solid rgb(128 128 128 / 25%);
   border-radius: var(--radius-big);
   background: var(--zf-solid-base, Canvas);
   color: inherit;
@@ -2709,8 +2704,7 @@ button {
   gap: 8px;
   justify-content: end;
   padding: 16px 24px;
-  border-top: 1px solid var(--zf-stroke-card, rgb(128 128 128 / 20%));
-  background: var(--zf-fill-layer, transparent);
+  border-top: 1px solid rgb(128 128 128 / 20%);
 }
 
 /* -------- Variants: the extensions' two looks, the docked panel -------- */
@@ -2795,7 +2789,7 @@ button {
     width: auto;
     box-shadow: none;
     background: var(--zf-fill-card, transparent);
-    border-color: var(--zf-stroke-card, rgb(128 128 128 / 20%));
+    border-color: rgb(128 128 128 / 20%);
     animation: none;
 
     &::before {

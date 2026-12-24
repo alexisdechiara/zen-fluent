@@ -145,8 +145,8 @@
         parts.push(box);
         const text = html("div", { class: "zf-hc-text" });
         text.append(
-          html("span", { class: "zf-hc-title" }, tab.label),
-          html("span", { class: "zf-hc-host" }, hostOf(url)),
+          html("span", { class: "zf-hc-title", translate: "no" }, tab.label),
+          html("span", { class: "zf-hc-host", translate: "no" }, hostOf(url)),
         );
         const states = [
           tab.hasAttribute("pending") && "Sleeping",
@@ -165,7 +165,13 @@
             ?.get(tab)
             .then((note) => {
               if (note?.text && current === tab && text.isConnected) {
-                text.append(html("span", { class: "zf-hc-note" }, note.text));
+                text.append(
+                  html(
+                    "span",
+                    { class: "zf-hc-note", translate: "no" },
+                    note.text,
+                  ),
+                );
               }
             })
             .catch(() => {});

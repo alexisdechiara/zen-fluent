@@ -217,7 +217,11 @@
               src: tab.getAttribute("image") || DEFAULT_ICON,
               alt: "",
             }),
-            html("span", { class: "zf-snap-label" }, tab.label),
+            html(
+              "span",
+              { class: "zf-snap-label", translate: "no" },
+              tab.label,
+            ),
           );
           const choose = () => {
             chosen[next] = tab;
@@ -249,16 +253,29 @@
       };
 
       const apply = (layout, tabs) => {
+        // One closed while Snap Assist was open: nothing to lay out
+        if (tabs.some((tab) => !tab.isConnected || tab.closing)) {
+          return;
+        }
         // tabs already in a split leave it first
+        const former = [];
         for (const group of [...splitter._data]) {
           if (group.tabs.some((tab) => tabs.includes(tab))) {
+            former.push({ tabs: [...group.tabs], gridType: group.gridType });
             splitter.removeGroup(splitter._data.indexOf(group));
           }
         }
         const selected = Math.max(0, tabs.indexOf(win.gBrowser.selectedTab));
         const data = splitter.splitTabs(tabs, "vsep", selected);
         // splitTabs may skip or duplicate tabs (pinned with unpinned)
-        if (!data || data.tabs.length !== tabs.length) {
+        if (!data) {
+          // Zen refused: the former splits come back
+          for (const group of former) {
+            splitter.splitTabs(group.tabs, group.gridType, 0);
+          }
+          return;
+        }
+        if (data.tabs.length !== tabs.length) {
           return;
         }
         const Node = data.layoutTree.constructor;

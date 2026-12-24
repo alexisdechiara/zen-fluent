@@ -109,7 +109,9 @@ export async function iconColor(win, url) {
     context.drawImage(image, 0, 0, SIZE, SIZE);
     color = dominant(context.getImageData(0, 0, SIZE, SIZE).data);
   } catch {
-    // Not an image, or gone (a page that changed its icon meanwhile)
+    // Not an image, or gone (a page that changed its icon meanwhile): not
+    // kept, the next call may succeed
+    return null;
   }
   if (cache.size >= CACHE_SIZE) {
     cache.delete(cache.keys().next().value);

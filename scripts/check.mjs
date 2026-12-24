@@ -75,6 +75,29 @@ for (const file of sheets) {
   }
 }
 
+// Every --zf-* variable read is declared somewhere: a sheet, or a script or
+// page that sets it. A fallback would hide the mistake.
+{
+  const code = [".js", ".mjs", ".html"]
+    .flatMap((ext) => walk("enhanced", ext))
+    .map(read)
+    .join("\n");
+  const css = sheets.map((file) => read(file).replace(/\/\*[\s\S]*?\*\//g, ""));
+  const declared = new Set(
+    css.flatMap((text) => [
+      ...[...text.matchAll(/(--zf-[\w-]+)\s*:/g)].map((m) => m[1]),
+      ...[...text.matchAll(/@property\s+(--zf-[\w-]+)/g)].map((m) => m[1]),
+    ]),
+  );
+  for (const m of code.matchAll(/--zf-[\w-]+/g)) declared.add(m[0]);
+  sheets.forEach((file, i) => {
+    for (const name of new Set(
+      [...css[i].matchAll(/var\(\s*(--zf-[\w-]+)/g)].map((m) => m[1]),
+    ))
+      if (!declared.has(name)) fail(`${file}: ${name} is never declared`);
+  });
+}
+
 // ---- Sine manifests
 const core = json("theme.json");
 const enhanced = json("enhanced/theme.json");

@@ -89,12 +89,18 @@
     ["shortcuts", "Ctrl+Alt+Shift+M", "Material"],
     ["tab-archive", "Ctrl+Alt+Shift+A", "Archived tabs"],
     ["browsing-stats", "Ctrl+Alt+Shift+S", "Browsing stats"],
+    ["snap-layouts", "Ctrl+Alt+Shift+Z", "Snap layouts"],
+    ["performance", "Ctrl+Alt+Shift+P", "Performance"],
+    ["tab-notes", "Ctrl+Alt+Shift+N", "Tab notes"],
+    ["shelf", "Ctrl+Alt+Shift+W", "Shelf"],
+    ["ai-chat", "Ctrl+Alt+X", "AI chatbot"],
     ["shortcut-overlay", "Ctrl+Alt+Shift+K", "This sheet"],
     ["settings-page", "Ctrl+Alt+Shift+F", "Zen Fluent settings"],
   ];
   const DEFAULTS = {
     "tab-numbers": true,
     shortcuts: true,
+    "snap-layouts": true,
     "shortcut-overlay": true,
     "settings-page": true,
   };

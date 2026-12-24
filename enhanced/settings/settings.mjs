@@ -97,7 +97,6 @@ const FEATURES = {
   "focus-session": "target",
   shelf: "box",
   "start-page": "home",
-  "quick-window": "desktop",
   "vpn-card": "shield",
   "update-card": "megaphone",
   "downloads-card": "folder",
@@ -596,10 +595,13 @@ function text(pref, labelledBy) {
     const picker = el("input.color-picker", {
       type: "color",
       "aria-label": "Pick a color",
+      // Shown as it moves, counted once chosen (Most used)
       oninput: () => {
         input.value = picker.value;
-        commit();
+        input.removeAttribute("aria-invalid");
+        write(pref, picker.value);
       },
+      onchange: () => change(pref, picker.value),
     });
     parts.unshift(picker);
     watch(pref.property, () => {
@@ -3351,6 +3353,7 @@ async function importSettings(file) {
   }
   if (
     data?.format !== "zen-fluent-settings" ||
+    !data.prefs ||
     typeof data.prefs !== "object"
   ) {
     toast("This file is not a Zen Fluent settings export");

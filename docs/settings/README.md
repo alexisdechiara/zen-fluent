@@ -239,7 +239,6 @@ One checkbox per feature, with its options; what each feature does:
 | Distracting sites                                | `zen-fluent.enhanced.focus-session.sites`         | `youtube.com,reddit.com,x.com,facebook.com,instagram.com,tiktok.com` |
 | Widgets and shelf                                | `zen-fluent.enhanced.shelf`                       | `false`                                                              |
 | Start page                                       | `zen-fluent.enhanced.start-page`                  | `false`                                                              |
-| Quick window                                     | `zen-fluent.enhanced.quick-window`                | `false`                                                              |
 | Downloads card                                   | `zen-fluent.enhanced.downloads-card`              | `false`                                                              |
 | Efficiency card                                  | `zen-fluent.enhanced.efficiency-card`             | `false`                                                              |
 | Show the efficiency card on battery below        | `zen-fluent.enhanced.efficiency-card.battery`     | `20`                                                                 |

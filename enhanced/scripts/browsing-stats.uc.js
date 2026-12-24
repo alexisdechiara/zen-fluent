@@ -261,7 +261,7 @@
           );
           const text = html("span", { class: "zf-st-text" });
           text.append(
-            html("span", { class: "zf-st-name" }, site.site),
+            html("span", { class: "zf-st-name", translate: "no" }, site.site),
             html(
               "span",
               { class: "zf-st-meta" },

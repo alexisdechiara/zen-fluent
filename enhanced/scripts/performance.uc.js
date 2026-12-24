@@ -205,7 +205,7 @@
                 src: tab.getAttribute("image") || DEFAULT_ICON,
                 alt: "",
               }),
-              html("span", { class: "zf-pf-name" }, tab.label),
+              html("span", { class: "zf-pf-name", translate: "no" }, tab.label),
               html("span", { class: "zf-pf-memory" }, `≈ ${size(bytes)}`),
               button,
             );
