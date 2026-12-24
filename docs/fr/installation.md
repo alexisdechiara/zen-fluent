@@ -28,7 +28,7 @@ Zen.
    `alexisdechiara/zen-fluent`.
 2. Ouvrez les réglages du mod (la roue dentée sur sa carte).
 
-Sine écrit les valeurs par défaut de `core/preferences.json`, sauf pour les
+Sine écrit alors les valeurs par défaut de `core/preferences.json`, sauf pour les
 préférences de Firefox et de Zen qui existent déjà (**Allow the mod's icons**,
 « Autoriser les icônes du mod », et le groupe **Zen settings**) : elles
 gardent leur valeur, et **Allow the mod's icons** doit être coché à la main.

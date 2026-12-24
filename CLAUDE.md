@@ -120,6 +120,10 @@ come later. The owner writes to Claude in French: answer in French.
   opens them, the pref is missing. Enhanced features read it with their
   `default` (checked against `enhanced/preferences.json`).
 - `modules` (homepages) installs missing dependencies; no version constraint.
+- A script that throws at its top level (a failed import) stops every script
+  loaded after it. Firefox moves modules between `resource://gre/modules/` and
+  `moz-src:///` (Zen 1.27.1b: `ContextualIdentityService`): import a module
+  not used before where it is needed, inside a `try`.
 - Checked end to end from GitHub on 2026-11-11 (fresh profile, Sine
   2.3.4.1c): `installMod("alexisdechiara/zen-fluent")` and
   `…/zen-fluent/tree/main/enhanced` (short or full address) install both

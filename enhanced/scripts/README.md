@@ -57,6 +57,9 @@ and undone.
 url)` (dominant color of an icon, cached per process), `pageTopColor(window, browser)` (the color across the top of a page, drawn in the chrome), `chroma()`, `rgb()`.
 - `zf-archive.sys.mjs`: the tab archive file, shared by every window
   (`list`, `add`, `remove`, `prune`, `subscribe`).
+- `zf-store.sys.mjs`: `JSONStore`, a list in a JSON file of the profile:
+  queued changes that reject when they are not on disk, a damaged file kept
+  aside. The archive and the shelf (`zf-shelf.sys.mjs`) use it.
 - `zf-sheets.sys.mjs`: `useSheet(url, "agent" | "user")`, a sheet for every
   document (web pages included) through the style sheet service; its files
   live in `enhanced/content/` and scope themselves with `@-moz-document`.

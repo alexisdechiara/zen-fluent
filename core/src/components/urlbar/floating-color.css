@@ -17,7 +17,7 @@
   --zf-url-floating-solid: light-dark(#fff, #1c1c1c);
 }
 
-@media (-moz-pref("zen-fluent.url-floating-color", "solid")) or (not ((-moz-pref("zen-fluent.url-floating-color", "standard")) or (-moz-pref("zen-fluent.url-floating-color", "material")) or (-moz-pref("zen-fluent.url-floating-color", "translucent")) or (-moz-pref("zen-fluent.url-floating-color", "tint")) or (-moz-pref("zen-fluent.url-floating-color", "theme")))) {
+@media not ((-moz-pref("zen-fluent.url-floating-color", "standard")) or (-moz-pref("zen-fluent.url-floating-color", "material")) or (-moz-pref("zen-fluent.url-floating-color", "translucent")) or (-moz-pref("zen-fluent.url-floating-color", "tint")) or (-moz-pref("zen-fluent.url-floating-color", "theme"))) {
   #urlbar[breakout-extend][zen-floating-urlbar="true"] .urlbar-background {
     background-color: var(--zf-url-floating-solid) !important;
   }

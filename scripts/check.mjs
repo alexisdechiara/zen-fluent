@@ -171,6 +171,22 @@ for (const f of sheets)
         `${f}: ${m[1]} is on by default but missing until Sine writes it: test -moz-pref("${m[1]}", false)`,
       );
 
+// The same for a dropdown: until Sine writes its default, -moz-pref(name,
+// default) is false. List the other values instead: not ((…) or (…)).
+const dropdownDefaults = new Map(
+  prefs
+    .filter((p) => p.type === "dropdown")
+    .map((p) => [p.property, p.defaultValue]),
+);
+for (const f of sheets)
+  for (const m of read(f).matchAll(
+    /-moz-pref\(\s*"(zen-fluent\.[^"]+)"\s*,\s*"([^"]*)"\s*\)/g,
+  ))
+    if (dropdownDefaults.get(m[1]) === m[2])
+      fail(
+        `${f}: "${m[2]}" is the default of ${m[1]}, missing until Sine writes it: test the other values`,
+      );
+
 // Every setting has a row with its default in docs/settings/README.md
 const readme = read("docs/settings/README.md");
 const shown = (v) =>

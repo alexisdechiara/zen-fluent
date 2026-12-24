@@ -10,8 +10,8 @@
 //     shelf (or on the button: the panel opens), or add the current page.
 //     A click opens a link or an image in a new tab and copies a text;
 //     items can be dragged out again; × takes one away.
-// The shelf is a JSON file in the profile (zen-fluent-shelf.json, written
-// through a temporary file), shared by every window. A private window can
+// The shelf is a JSON file in the profile (zen-fluent-shelf.json,
+// lib/zf-store.sys.mjs), shared by every window. A private window can
 // read and use it but adds nothing to it, and each kind of window lists
 // its own downloads only: nothing of a private session reaches the disk or
 // a normal window.
@@ -24,6 +24,9 @@
   );
   const { librarySurface } = ChromeUtils.importESModule(
     "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-library.sys.mjs",
+  );
+  const { shelfStore } = ChromeUtils.importESModule(
+    "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-shelf.sys.mjs",
   );
   const { Downloads } = ChromeUtils.importESModule(
     "resource://gre/modules/Downloads.sys.mjs",
@@ -41,28 +44,21 @@
   const IMAGE = /\.(png|jpe?g|gif|webp|avif|svg|bmp)(\?|#|$)/i;
 
   // -------- The shelf file --------
-  const file = () =>
-    PathUtils.join(PathUtils.profileDir, "zen-fluent-shelf.json");
-  async function load() {
+  const store = shelfStore();
+  async function change(fn) {
     try {
-      const items = await IOUtils.readJSON(file());
-      return Array.isArray(items) ? items : [];
-    } catch {
-      return [];
+      await store.change((items) => fn(items).slice(0, MAX_ITEMS));
+      Services.obs.notifyObservers(null, TOPIC);
+    } catch (error) {
+      console.error("[Zen Fluent Enhanced] shelf not saved", error);
+      showToast(window, "The shelf could not be saved");
     }
   }
-  async function save(items) {
-    await IOUtils.writeJSON(file(), items.slice(0, MAX_ITEMS), {
-      tmpPath: `${file()}.tmp`,
-    });
-    Services.obs.notifyObservers(null, TOPIC);
-  }
-  async function add(item) {
-    const items = await load();
+  function add(item) {
     const same = (other) =>
       (item.url && other.url === item.url) ||
       (item.text && other.text === item.text);
-    await save([
+    return change((items) => [
       {
         ...item,
         id: Services.uuid.generateUUID().toString(),
@@ -71,16 +67,38 @@
       ...items.filter((other) => !same(other)),
     ]);
   }
-  async function remove(id) {
-    await save((await load()).filter((item) => item.id !== id));
+  function remove(id) {
+    return change((items) => items.filter((item) => item.id !== id));
+  }
+
+  // What a link on the shelf may be: never javascript:, chrome:, about:…
+  // (a page chooses what its links carry when dragged)
+  const WEB = /^https?:/i;
+  const LOCAL = /^(file:|data:image\/(png|jpeg|gif|webp|avif|bmp)[;,])/i;
+  const keeps = (url) =>
+    URL.canParse(url) && (WEB.test(url) || LOCAL.test(url));
+
+  /** Opens a shelf link in a new tab, a web page without our privileges. */
+  function openURL(win, url) {
+    if (WEB.test(url)) {
+      win.openWebLinkIn(url, "tab", {
+        triggeringPrincipal: Services.scriptSecurityManager.createNullPrincipal(
+          {},
+        ),
+      });
+    } else if (LOCAL.test(url)) {
+      win.openTrustedLinkIn(url, "tab");
+    } else {
+      showToast(win, "This link cannot be opened from the shelf");
+    }
   }
 
   /** A shelf item from dropped data, or null. */
   function fromDrop(dataTransfer) {
     const types = [...dataTransfer.types];
     const mozUrl = dataTransfer.getData("text/x-moz-url");
-    if (mozUrl) {
-      const [url, title] = mozUrl.split("\n");
+    const [url, title] = mozUrl.split("\n");
+    if (keeps(url)) {
       const image =
         types.includes("application/x-moz-nativeimage") || IMAGE.test(url);
       return { type: image ? "image" : "link", url, title: title || url };
@@ -88,7 +106,7 @@
     const list = dataTransfer.getData("text/uri-list");
     if (list) {
       const url = list.split(/\r?\n/).find((l) => l && !l.startsWith("#"));
-      if (url) {
+      if (url && keeps(url)) {
         return { type: IMAGE.test(url) ? "image" : "link", url, title: url };
       }
     }
@@ -286,7 +304,15 @@
       shelf.append(shelfHeader, items, drop);
 
       const renderShelf = async () => {
-        const list = await load();
+        let list;
+        try {
+          list = await store.list();
+        } catch (error) {
+          console.error("[Zen Fluent Enhanced] shelf unreadable", error);
+          items.replaceChildren();
+          drop.textContent = "The shelf could not be read.";
+          return;
+        }
         items.replaceChildren(
           ...list.map((item) => {
             const li = html("li", {
@@ -297,7 +323,11 @@
             });
             if (item.type === "image") {
               li.append(
-                html("img", { class: "zf-sh-thumb", src: item.url, alt: "" }),
+                html("img", {
+                  class: "zf-sh-thumb",
+                  src: keeps(item.url) ? item.url : DEFAULT_ICON,
+                  alt: "",
+                }),
               );
             } else if (item.type === "link") {
               li.append(
@@ -320,7 +350,7 @@
             li.append(close);
             const use = () => {
               if (item.url) {
-                win.openTrustedLinkIn(item.url, "tab");
+                openURL(win, item.url);
               } else {
                 Cc["@mozilla.org/widget/clipboardhelper;1"]
                   .getService(Ci.nsIClipboardHelper)

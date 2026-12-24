@@ -14,7 +14,7 @@
       var(--zf-shadow-flyout), var(--zf-flyout-highlight, 0 0 transparent) !important;
     --panel-box-shadow-margin: 24px !important;
 
-    @media (-moz-pref("zen-fluent.corners", "winui")) or (-moz-pref("zen-fluent.style", "edge")) {
+    @media (not (-moz-pref("zen-fluent.corners", "zen"))) or (-moz-pref("zen-fluent.style", "edge")) {
       --zen-squircle-value: 1 !important;
     }
   }

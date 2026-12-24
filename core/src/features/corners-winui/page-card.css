@@ -3,7 +3,7 @@
 
 /* WinUI: the page sits flush against the window, rounded on the sidebar's
    side only, with a 1px stroke (no gaps, WinUI style). */
-@media (-moz-pref("zen-fluent.corners", "winui")) and (not (-moz-pref("zen-fluent.style", "edge"))) {
+@media (not (-moz-pref("zen-fluent.corners", "zen"))) and (not (-moz-pref("zen-fluent.style", "edge"))) {
   #zen-tabbox-wrapper {
     margin: 0 !important;
   }

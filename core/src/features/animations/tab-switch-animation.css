@@ -7,7 +7,7 @@
 @media not (prefers-reduced-motion: reduce) {
   /* -------- Tab switch (Fluent timing) -------- */
 
-  @media (-moz-pref("zen-fluent.tab-switch-animation", "fluent")) {
+  @media not ((-moz-pref("zen-fluent.tab-switch-animation", "fade")) or (-moz-pref("zen-fluent.tab-switch-animation", "none"))) {
     #tabbrowser-tabpanels:not([zen-split-view="true"])
       > .browserSidebarContainer.deck-selected:not(.zen-glance-overlay)
       .browserStack {

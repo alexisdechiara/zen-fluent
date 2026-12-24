@@ -57,7 +57,9 @@ points by name: no file under `src/` may end in `chrome.css` or
   A setting that is on by default reads `not (-moz-pref(name, false))` (and
   its off look `(-moz-pref(name, false))`): Sine only writes the default once
   the mod's settings are opened, so until then the preference is missing and a
-  bare `-moz-pref(name)` reads it as off. `npm run check` refuses that form.
+  bare `-moz-pref(name)` reads it as off. A dropdown's default works the same
+  way: its look tests the other values, `not ((…"a") or (…"b"))`, never the
+  default itself. `npm run check` refuses both forms.
 - Code comments in English; docs in English first.
 - Zen's source ([zen-browser/desktop](https://github.com/zen-browser/desktop),
   `src/zen`) is the reference for selectors; check them live (Ctrl+Shift+Alt+I ›

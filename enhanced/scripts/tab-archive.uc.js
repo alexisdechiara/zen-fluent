@@ -12,7 +12,7 @@
 //
 // The archive is a panel (tab context menu › Archived tabs…, or
 // Ctrl+Alt+Shift+A): search by title or address, open a tab back in its
-// space, remove entries. Entries older than the kept period
+// space and container, remove entries. Entries older than the kept period
 // (zen-fluent.enhanced.tab-archive.keep, 90 days) are dropped.
 {
   const { ZFFeature, choice } = ChromeUtils.importESModule(
@@ -28,12 +28,28 @@
     "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
   );
 
+  // Read when a tab comes back, not at the top: Firefox moved this module
+  // (moz-src: since), and a failed import there would stop every script
+  // Sine loads after this one
+  function containers() {
+    for (const url of [
+      "moz-src:///toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs",
+      "resource://gre/modules/ContextualIdentityService.sys.mjs",
+    ]) {
+      try {
+        return ChromeUtils.importESModule(url).ContextualIdentityService;
+      } catch {}
+    }
+    return null;
+  }
+
   const PREF = "zen-fluent.enhanced.tab-archive";
   const SWEEP_EVERY = 5 * 60 * 1000;
   // Leaves the session time to restore before the first sweep
   const FIRST_SWEEP = 60 * 1000;
   const HOUR = 60 * 60 * 1000;
   const SKIPPED_URLS = /^about:(blank|newtab|home|privatebrowsing)\b/;
+  const LOG = "[Zen Fluent Enhanced] tab archive:";
   const SHOWN = 200;
   const HTML = "http://www.w3.org/1999/xhtml";
 
@@ -96,6 +112,7 @@
       ? tab.getAttribute("image")
       : null,
     workspaceId: tab.getAttribute("zen-workspace-id"),
+    userContextId: Number(tab.getAttribute("usercontextid")) || 0,
     lastAccessed: tab.lastAccessed,
   });
 
@@ -112,13 +129,23 @@
       let running = true;
       ctx.onCleanup(() => (running = false));
 
-      /** Opens archived tabs again, in their space if it still exists. */
+      /** The container of an archived tab, while it still exists. */
+      const containerOf = ({ userContextId }) =>
+        userContextId && containers()?.getPublicIdentityFromId(userContextId)
+          ? { userContextId }
+          : {};
+
+      /**
+       * Opens archived tabs again, in their space and their container if
+       * they still exist.
+       */
       async function restore(entries, { select = false } = {}) {
         let last = null;
         for (const entry of entries) {
           const tab = gBrowser.addTrustedTab(entry.url, {
             inBackground: !select,
             skipAnimation: true,
+            ...containerOf(entry),
           });
           const space =
             entry.workspaceId &&
@@ -129,7 +156,9 @@
           }
           last = { tab, space };
         }
-        await archive.remove(entries.map((entry) => entry.id));
+        await archive
+          .remove(entries.map((entry) => entry.id))
+          .catch((error) => console.error(LOG, "archive not saved", error));
         if (select && last) {
           if (last.space && last.space !== gZenWorkspaces.activeWorkspace) {
             await gZenWorkspaces.changeWorkspaceWithID(last.space);
@@ -138,12 +167,24 @@
         }
       }
 
+      let warned = false;
       /**
        * Saves tabs to the archive, then closes them. By hand (the context
-       * menu), the selected tab goes too.
+       * menu), the selected tab goes too. Not saved: they all stay open.
        */
       async function archiveTabs(tabs, { manual = false } = {}) {
-        const entries = await archive.add(tabs.map(entryOf));
+        let entries;
+        try {
+          entries = await archive.add(tabs.map(entryOf));
+        } catch (error) {
+          console.error(LOG, "archive not saved, no tab closed", error);
+          // Once by itself: the next sweep tries again in 5 minutes
+          if (manual || !warned) {
+            warned = true;
+            showToast(win, "The archive could not be saved: no tab was closed");
+          }
+          return;
+        }
         // The user may have picked one meanwhile: it stays, out of the archive
         const kept = [];
         const closed = [];
@@ -155,7 +196,9 @@
           }
         });
         if (kept.length) {
-          await archive.remove(kept);
+          await archive
+            .remove(kept)
+            .catch((error) => console.error(LOG, "archive not saved", error));
         }
         if (!closed.length) {
           return;
@@ -175,7 +218,9 @@
       async function sweep() {
         const days = keptDays();
         if (days) {
-          await archive.prune(days);
+          await archive
+            .prune(days)
+            .catch((error) => console.error(LOG, "archive not pruned", error));
         }
         const now = Date.now();
         const tabs = gBrowser.tabs.filter((tab) => archivable(tab, now));
@@ -277,7 +322,12 @@
           title: "Remove from the archive",
           "aria-label": `Remove ${entry.title} from the archive`,
         });
-        remove.addEventListener("click", () => archive.remove([entry.id]));
+        remove.addEventListener("click", () =>
+          archive.remove([entry.id]).catch((error) => {
+            console.error(LOG, "archive not saved", error);
+            showToast(win, "The archive could not be saved");
+          }),
+        );
         item.append(open, remove);
         return item;
       }
@@ -287,7 +337,22 @@
       async function render() {
         // Only the latest render writes (typing fires one per key)
         const current = ++rendering;
-        const all = await archive.list();
+        let all;
+        try {
+          all = await archive.list();
+        } catch (error) {
+          console.error(LOG, "archive unreadable", error);
+          count.textContent = "";
+          clear.disabled = true;
+          list.replaceChildren(
+            html(
+              "li",
+              { class: "zf-ar-empty" },
+              "The archive could not be read.",
+            ),
+          );
+          return;
+        }
         if (current !== rendering) {
           return;
         }
@@ -326,7 +391,12 @@
         win.clearTimeout(confirming);
         confirming = 0;
         clear.textContent = "Clear archive";
-        await archive.remove((await archive.list()).map((entry) => entry.id));
+        try {
+          await archive.remove((await archive.list()).map((entry) => entry.id));
+        } catch (error) {
+          console.error(LOG, "archive not cleared", error);
+          showToast(win, "The archive could not be saved");
+        }
       });
       ctx.listen(search, "input", render);
       ctx.listen(search, "keydown", (event) => {
