@@ -266,6 +266,11 @@
         background: var(--zf-accent-hover) !important;
       }
     }
+
+    &[disabled] {
+      background: var(--zf-fill-control-disabled) !important;
+      color: var(--zf-text-disabled) !important;
+    }
   }
 
   & .zf-wl-start .zf-wl-button {

@@ -107,6 +107,18 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
     élément au repos. **Your changes** liste ce qui a sa propre apparence.
   - _Enhanced_ : chaque fonction avec son icône ; ses options s'affichent
     tant qu'elle est activée.
+  - _Get extensions_ (Obtenir des extensions) : six extensions de navigateur
+    qui vont bien avec Zen, toutes recommandées par Mozilla : uBlock Origin,
+    Dark Reader, Bitwarden, SponsorBlock, Consent-O-Matic et Return YouTube
+    Dislike. **Install** télécharge la version actuelle
+    depuis [addons.mozilla.org](https://addons.mozilla.org) avec
+    l'installateur de Firefox, qui vérifie sa signature, et Zen demande ses
+    autorisations dans la fenêtre du navigateur : rien n'est ajouté avant
+    votre accord, et rien n'est demandé à Mozilla avant votre clic. Le mod ne
+    contient rien de leur code : elles se mettent à jour et se désinstallent
+    comme n'importe quelle extension. Une extension déjà là s'affiche
+    **Installed**, ou **Turn on** quand elle est désactivée. La liste est
+    `enhanced/settings/extensions.json`.
   - _Mods_ : la boutique de Sine sur cette page. **Marketplace** liste tous
     les mods de la boutique de Sine (aperçu, étoiles, dernière mise à jour,
     présence de scripts) avec leur compatibilité avec Zen Fluent
@@ -155,7 +167,8 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
   de la barre d'adresse, animations de boutons, icônes animées) ; puis dix
   fonctions à activer (Site color, Adaptive accent, Tab hover cards, Ctrl+Tab
   as Alt+Tab, Tab archiving, Sleeping tabs, Start page, Breadcrumb address,
-  Focus sessions, Widgets and shelf), et où tout retrouver. Elle bouge avec
+  Focus sessions, Widgets and shelf), cinq extensions de navigateur à
+  installer (voir _Get extensions_ plus haut), et où tout retrouver. Elle bouge avec
   la bibliothèque de mouvement de Zen (les ressorts et les décalages de
   l'accueil de Zen). Elle attend la fermeture des écrans d'accueil de Zen et
   des autres mods, s'affiche une fois (`zen-fluent.enhanced.welcome.seen`),

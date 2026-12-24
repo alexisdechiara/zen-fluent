@@ -1,0 +1,58 @@
+{
+  "$comment": "Browser extensions Zen Fluent suggests (the settings page's Get extensions, and the welcome tour for those with tour: true). Each one is Recommended by Mozilla on addons.mozilla.org and installs from there: slug is its address, id the add-on id its file must have (installing stops when it differs). icon: enhanced/icons/fluent/. summary: translated in enhanced/l10n/<language>/strings.json.",
+  "extensions": [
+    {
+      "name": "uBlock Origin",
+      "id": "uBlock0@raymondhill.net",
+      "slug": "ublock-origin",
+      "author": "Raymond Hill",
+      "icon": "shield",
+      "summary": "Blocks ads, trackers and malicious sites, with little memory.",
+      "tour": true
+    },
+    {
+      "name": "Dark Reader",
+      "id": "addon@darkreader.org",
+      "slug": "darkreader",
+      "author": "Dark Reader Ltd",
+      "icon": "weather-moon",
+      "summary": "A dark mode for every site, to go with Zen Fluent's.",
+      "tour": true
+    },
+    {
+      "name": "Bitwarden",
+      "id": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
+      "slug": "bitwarden-password-manager",
+      "author": "Bitwarden Inc.",
+      "icon": "key",
+      "summary": "A password manager, synced across your devices.",
+      "tour": true
+    },
+    {
+      "name": "SponsorBlock",
+      "id": "sponsorBlocker@ajay.app",
+      "slug": "sponsorblock",
+      "author": "Ajay",
+      "icon": "movies-and-tv",
+      "summary": "Skips the sponsored parts of YouTube videos.",
+      "tour": true
+    },
+    {
+      "name": "Consent-O-Matic",
+      "id": "gdpr@cavi.au.dk",
+      "slug": "consent-o-matic",
+      "author": "CAVI - Aarhus University",
+      "icon": "cookies",
+      "summary": "Answers cookie banners for you, with the choices you set.",
+      "tour": true
+    },
+    {
+      "name": "Return YouTube Dislike",
+      "id": "{762f9885-5a13-4abd-9c77-433dcd38b8fd}",
+      "slug": "return-youtube-dislikes",
+      "author": "Dmitry Selivanov",
+      "icon": "data-bar-vertical",
+      "summary": "Shows the number of dislikes under YouTube videos again."
+    }
+  ]
+}
