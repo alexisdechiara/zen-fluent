@@ -2,7 +2,7 @@
    User sheet: declarations take !important to win over Zen's own CSS. */
 
 /* -------- History: the design's one-line rows -------- */
-/* 36px rows: favicon, title, then the address in the tertiary color (and
+/* 36px rows: favicon, title, then the address in the secondary color (and
    the time pushed to the end, when Zen shows it); day headers as WinUI list
    headers. ZenLibraryTweaks swaps the section for its own subclass, which
    renders the same rows (and shows the time instead of the address on

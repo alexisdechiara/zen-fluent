@@ -37,16 +37,21 @@ tooltip {
 
   /* -------- Accent -------- */
   --zf-accent-base: AccentColor;
+  /* Never too light in light mode nor too dark in dark mode, or the marks and
+     links drawn with it fade into the background (a yellow or white custom
+     accent on white). Windows' usual accents hardly change. */
   --zf-accent: light-dark(
-    color-mix(in srgb, var(--zf-accent-base) 85%, black),
-    color-mix(in srgb, var(--zf-accent-base) 55%, white)
+    oklch(
+      from color-mix(in srgb, var(--zf-accent-base) 85%, black) min(l, 0.55) c h
+    ),
+    oklch(
+      from color-mix(in srgb, var(--zf-accent-base) 55%, white) max(l, 0.72) c h
+    )
   );
   --zf-accent-hover: color-mix(in srgb, var(--zf-accent) 90%, transparent);
   --zf-accent-pressed: color-mix(in srgb, var(--zf-accent) 80%, transparent);
   /* Black or white, whichever reads on the accent: WinUI's white in light
-     and black in dark for the system accent, but an adaptive or custom
-     accent can be light in light mode (a yellow site gave white text on
-     yellow, e.g. the autofilled part of the floating URL bar) */
+     and black in dark, also where a feature sets an --zf-accent of its own */
   --zf-on-accent: oklch(
     from var(--zf-accent) clamp(0, (0.7 - l) * 1000, 1) 0 0deg
   );

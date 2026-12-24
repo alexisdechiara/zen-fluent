@@ -44,7 +44,8 @@ En-tête du groupe : `zen-fluent.ui.open-essentials` (ouvert par défaut :
   (`zen-fluent.essentials.border-width-custom`, 8 px au plus) ; la bordure
   grossit vers l'intérieur et la tuile garde sa taille.
 - **Essentials per row** : Automatic garde autant de colonnes de 36 px
-  qu'il en tient, une ligne seule étant étirée sur toute la largeur. Un
+  qu'il en tient, une ligne seule étant étirée sur toute la largeur, ou deux colonnes quand
+  **Labels** montre les titres. Un
   nombre fixe 2 à 6 colonnes égales : les tuiles gardent leur hauteur et leur
   espacement, et gardent leur largeur quand leur ligne n'est pas pleine. Une
   barre latérale trop étroite pour ce nombre garde autant de colonnes de

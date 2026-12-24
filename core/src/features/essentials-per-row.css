@@ -11,6 +11,14 @@
    grids stay overridden. The collapsed sidebar stacks one column: left to Zen
    and components/sidebar/collapsed.css. */
 
+/* "auto" with the titles shown (zen-fluent.essentials.labels): two per row,
+   or the titles are cut after a few letters. A count below replaces it. */
+@media (-moz-pref("zen-fluent.essentials.labels", "show")) {
+  #navigator-toolbox[zen-sidebar-expanded] .zen-essentials-container {
+    --zf-essentials-per-row: 2;
+  }
+}
+
 @media (-moz-pref("zen-fluent.essentials-per-row", "2")) {
   #navigator-toolbox[zen-sidebar-expanded] .zen-essentials-container {
     --zf-essentials-per-row: 2;
@@ -41,7 +49,7 @@
   }
 }
 
-@media (-moz-pref("zen-fluent.essentials-per-row", "2")) or (-moz-pref("zen-fluent.essentials-per-row", "3")) or (-moz-pref("zen-fluent.essentials-per-row", "4")) or (-moz-pref("zen-fluent.essentials-per-row", "5")) or (-moz-pref("zen-fluent.essentials-per-row", "6")) {
+@media (-moz-pref("zen-fluent.essentials-per-row", "2")) or (-moz-pref("zen-fluent.essentials-per-row", "3")) or (-moz-pref("zen-fluent.essentials-per-row", "4")) or (-moz-pref("zen-fluent.essentials-per-row", "5")) or (-moz-pref("zen-fluent.essentials-per-row", "6")) or (-moz-pref("zen-fluent.essentials.labels", "show")) or ((-moz-pref("zen-fluent.expert")) and (-moz-pref("zen-fluent.essentials-per-row", "custom"))) {
   #navigator-toolbox[zen-sidebar-expanded] .zen-essentials-container {
     /* One column = the row minus its gaps, split N ways (100% resolves
        against the grid where the variable is used). 1px of slack, given back

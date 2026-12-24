@@ -26,7 +26,11 @@ const ATTRIBUTES = [
   "placeholder",
   "aria-label",
   "aria-description",
+  "value",
 ];
+// "value" is the text of a XUL label only: elsewhere it is a setting's value
+const isText = (element, name) =>
+  name !== "value" || element.localName === "label";
 const SKIP = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "KBD"]);
 
 /**
@@ -157,7 +161,7 @@ function translateAttributes(element) {
     return;
   }
   for (const name of ATTRIBUTES) {
-    const value = element.getAttribute?.(name);
+    const value = isText(element, name) && element.getAttribute?.(name);
     if (value) {
       const translated = t(value);
       if (translated !== value) {
@@ -228,7 +232,11 @@ export function watch(doc, { root = doc.documentElement, accept } = {}) {
         if (ok(record.target)) {
           translateText(record.target);
         }
-      } else if (ok(record.target) && !record.target.closest?.(KEEP)) {
+      } else if (
+        ok(record.target) &&
+        isText(record.target, record.attributeName) &&
+        !record.target.closest?.(KEEP)
+      ) {
         const value = record.target.getAttribute(record.attributeName);
         const translated = t(value);
         if (value && translated !== value) {

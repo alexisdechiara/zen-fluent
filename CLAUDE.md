@@ -577,6 +577,16 @@ openerWindow, url })` works with `zen.little-window.enabled` false; no
   `!important`, so a Firefox rule can come back (`.urlbarView-tabGroup`).
   Enhanced: same features, no script error; `gZenViewSplitter.splitTabs` and
   its layout tree still work for Snap Layouts.
+- Zen's Library class is loaded on first use since Zen 1.27
+  (`moz-src:///zen/library/ZenLibrary.mjs`, a module of the window):
+  `customElements.get("zen-library")` is undefined at start. A `.sys.mjs`
+  loads it with the window's own
+  `win.ChromeUtils.importESModule(url, { global: "current" })`
+  (`libraryClass` in `lib/zf-library.sys.mjs`). A partial
+  `l10n/fr/browser/<file>.ftl` in Enhanced's source can hide Zen's complete
+  one (its Library was in English): delete it once Zen's file is complete
+  (Zen 1.28b: `zen-library.ftl` done; the three others are complete too, and
+  harmless so far).
 
 ## Tests
 
