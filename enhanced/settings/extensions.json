@@ -55,14 +55,6 @@
       "summary": "Shows the number of dislikes under YouTube videos again."
     },
     {
-      "name": "Stylus",
-      "id": "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}",
-      "slug": "styl-us",
-      "author": "Stylus Team",
-      "icon": "paint-brush",
-      "summary": "Restyles sites with themes made by others, or your own CSS."
-    },
-    {
       "name": "SingleFile",
       "id": "{531906d3-e22f-4a6c-a102-8057b88a1a63}",
       "slug": "single-file",

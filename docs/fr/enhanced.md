@@ -107,10 +107,10 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
     élément au repos. **Your changes** liste ce qui a sa propre apparence.
   - _Enhanced_ : chaque fonction avec son icône ; ses options s'affichent
     tant qu'elle est activée.
-  - _Get extensions_ (Obtenir des extensions) : huit extensions de navigateur
+  - _Get extensions_ (Obtenir des extensions) : sept extensions de navigateur
     qui vont bien avec Zen, toutes recommandées par Mozilla : uBlock Origin,
     Dark Reader, Bitwarden, SponsorBlock, Consent-O-Matic, Return YouTube
-    Dislike, Stylus et SingleFile. **Install** télécharge la version actuelle
+    Dislike et SingleFile. **Install** télécharge la version actuelle
     depuis [addons.mozilla.org](https://addons.mozilla.org) avec
     l'installateur de Firefox, qui vérifie sa signature, et Zen demande ses
     autorisations dans la fenêtre du navigateur : rien n'est ajouté avant

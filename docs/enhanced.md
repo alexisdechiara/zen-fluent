@@ -148,9 +148,9 @@ strict minimum: anything CSS can do lives in Zen Fluent.
     what has its own look.
   - _Enhanced_: each feature with its icon; its options show while it is
     on.
-  - _Get extensions_: eight browser extensions that go well with Zen, all
+  - _Get extensions_: seven browser extensions that go well with Zen, all
     recommended by Mozilla: uBlock Origin, Dark Reader, Bitwarden,
-    SponsorBlock, Consent-O-Matic, Return YouTube Dislike, Stylus and
+    SponsorBlock, Consent-O-Matic, Return YouTube Dislike and
     SingleFile. **Install** downloads the current version from
     [addons.mozilla.org](https://addons.mozilla.org) through Firefox's own
     installer, which checks its signature, and Zen asks for its permissions
