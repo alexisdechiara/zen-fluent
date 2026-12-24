@@ -16,6 +16,18 @@ const now = new Date();
 const stamp = now.toISOString().replace(/\.\d+Z$/, "Z");
 const day = stamp.slice(0, 10);
 
+// Checked before anything is written: no half-made release
+const log = path.join(root, "CHANGELOG.md");
+const text = fs.readFileSync(log, "utf8");
+if (!text.includes("## [Unreleased]")) {
+  console.error('CHANGELOG.md: no "## [Unreleased]" section');
+  process.exit(1);
+}
+if (text.includes(`## [${version}]`)) {
+  console.error(`CHANGELOG.md: "## [${version}]" is already there`);
+  process.exit(1);
+}
+
 const editJSON = (file, fn) => {
   const p = path.join(root, file);
   const data = JSON.parse(fs.readFileSync(p, "utf8"));
@@ -23,18 +35,16 @@ const editJSON = (file, fn) => {
   fs.writeFileSync(p, JSON.stringify(data, null, 2) + "\n");
 };
 editJSON("package.json", (d) => (d.version = version));
+editJSON("package-lock.json", (d) => {
+  d.version = version;
+  d.packages[""].version = version;
+});
 for (const file of ["theme.json", "enhanced/theme.json"])
   editJSON(file, (d) => Object.assign(d, { version, updatedAt: stamp }));
 editJSON("components.json", (d) => {
   for (const c of d.components) if (c.kind === "mod") c.version = version;
 });
 
-const log = path.join(root, "CHANGELOG.md");
-const text = fs.readFileSync(log, "utf8");
-if (!text.includes("## [Unreleased]")) {
-  console.error('CHANGELOG.md: no "## [Unreleased]" section');
-  process.exit(1);
-}
 fs.writeFileSync(
   log,
   text.replace(

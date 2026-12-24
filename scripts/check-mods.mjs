@@ -38,9 +38,17 @@ const headers = {
 };
 
 async function get(url, { json = true } = {}) {
-  const response = await fetch(url, { headers });
-  if (!response.ok) {
-    return { status: response.status };
+  let response;
+  // A 5xx or no answer at all: tried again twice
+  for (let attempt = 0; ; attempt++) {
+    response = await fetch(url, { headers }).catch(() => null);
+    if ((response && response.status < 500) || attempt === 2) {
+      break;
+    }
+    await new Promise((done) => setTimeout(done, 2000 * (attempt + 1)));
+  }
+  if (!response?.ok) {
+    return { status: response?.status ?? 0 };
   }
   return {
     status: 200,
@@ -144,11 +152,16 @@ lines.push(
 for (const mod of registry.mods) {
   const repo = await get(`https://api.github.com/repos/${mod.repo}`);
   if (repo.status !== 200) {
-    failed = true;
+    // Only a 404 says the mod is gone; a rate limit or an outage does not
+    const gone = repo.status === 404;
+    const reason = gone
+      ? "repository not found"
+      : `could not be checked (${repo.status || "no answer"})`;
+    failed ||= gone;
     lines.push(
-      `| ${mod.name} | ${mod.status} | ${mod.tested?.version ?? ""} | — | repository not found (${repo.status}) |`,
+      `| ${mod.name} | ${mod.status} | ${mod.tested?.version ?? ""} | — | ${reason} |`,
     );
-    warnings.push(`${mod.name}: repository ${mod.repo} not found`);
+    warnings.push(`${mod.name}: ${mod.repo}: ${reason}`);
     continue;
   }
   const branch = repo.body.default_branch;

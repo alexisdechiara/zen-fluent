@@ -7,6 +7,7 @@
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Win32;
@@ -264,6 +265,8 @@ public sealed class Installer
         var chrome = System.IO.Path.Combine(profile.Path, "chrome");
         var modsDir = System.IO.Path.Combine(chrome, "sine-mods");
 
+        // No mod left: what Sine's mods needed goes too
+        var lastMods = removeSine;
         if (removeSine)
         {
             foreach (var name in new[] { "JS", "utils", "sine-mods" })
@@ -295,18 +298,19 @@ public sealed class Installer
                 {
                     list.Remove("Zen-Fluent");
                     list.Remove("Zen-Fluent-Enhanced");
+                    lastMods = list.Count == 0;
                     File.WriteAllText(listFile, list.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
                 }
             }
         }
 
-        if (removeSettings)
+        if (removeSettings || lastMods)
         {
-            log(S.Get("RemovingSettings"));
+            if (removeSettings) log(S.Get("RemovingSettings"));
             var prefsFile = System.IO.Path.Combine(profile.Path, "prefs.js");
             if (File.Exists(prefsFile))
             {
-                var kept = File.ReadAllLines(prefsFile).Where(l => !l.StartsWith("user_pref(\"zen-fluent.")).ToList();
+                var kept = PrefsToKeep(File.ReadAllLines(prefsFile), removeSettings, lastMods);
                 File.WriteAllText(prefsFile, string.Join("\n", kept) + "\n");
             }
         }
@@ -314,11 +318,90 @@ public sealed class Installer
         log(S.Get("Uninstalled"));
     }
 
+    // The Firefox and Zen preferences an Enhanced feature turns on (or off),
+    // each with the zen-fluent.enhanced.* preference that says it did
+    private static readonly (string Owner, string[] Prefs)[] BorrowedPrefs =
+    {
+        ("ai-chat", new[]
+        {
+            "browser.ml.chat.enabled", "browser.ml.chat.sidebar", "browser.ml.chat.menu",
+            "browser.ml.chat.page", "browser.ml.chat.shortcuts", "browser.ml.chat.shortcuts.custom",
+        }),
+        ("ai-controls", new[] { "browser.preferences.aiControls" }),
+        ("tab-notes", new[] { "browser.tabs.notes.enabled" }),
+        ("start-page.replace-newtab-off", new[] { "zen.urlbar.replace-newtab" }),
+    };
+
+    /// <summary>
+    /// The lines of prefs.js that stay after an uninstall. With the
+    /// settings: neither zen-fluent.* nor what Enhanced's features changed
+    /// in Firefox and Zen (back to their defaults). With the last of Sine's
+    /// mods: not the two preferences the setup had set for them either.
+    /// </summary>
+    internal static List<string> PrefsToKeep(IReadOnlyCollection<string> lines, bool removeSettings, bool lastMods)
+    {
+        var gone = new HashSet<string>();
+        if (removeSettings)
+        {
+            foreach (var (owner, prefs) in BorrowedPrefs)
+            {
+                if (lines.Contains($"user_pref(\"zen-fluent.enhanced.{owner}\", true);")) gone.UnionWith(prefs);
+            }
+        }
+        if (lastMods)
+        {
+            gone.Add("sine.allow-unsafe-js");
+            gone.Add("svg.context-properties.content.enabled");
+        }
+        return lines
+            .Where(l => !(removeSettings && l.StartsWith("user_pref(\"zen-fluent."))
+                        && !gone.Any(name => l.StartsWith($"user_pref(\"{name}\",")))
+            .ToList();
+    }
+
+    /// <summary>For --selftest (the CI): the uninstall's rules on prefs.js.</summary>
+    internal static void SelfCheck()
+    {
+        var lines = new[]
+        {
+            "user_pref(\"browser.ml.chat.enabled\", true);",
+            "user_pref(\"browser.tabs.notes.enabled\", true);",
+            "user_pref(\"sine.allow-unsafe-js\", true);",
+            "user_pref(\"zen-fluent.enhanced.ai-chat\", true);",
+        };
+        void Expect(bool settings, bool lastMods, params int[] kept)
+        {
+            if (!PrefsToKeep(lines, settings, lastMods).SequenceEqual(kept.Select(i => lines[i])))
+            {
+                throw new InvalidOperationException($"PrefsToKeep(settings: {settings}, lastMods: {lastMods})");
+            }
+        }
+        Expect(false, false, 0, 1, 2, 3);
+        Expect(true, false, 1, 2);
+        Expect(false, true, 0, 1, 3);
+        Expect(true, true, 1);
+    }
+
     /// <summary>A folder, or a junction to one (unlinked, never emptied).</summary>
     private static void DeleteDirectory(string dir)
     {
         var isLink = new DirectoryInfo(dir).Attributes.HasFlag(FileAttributes.ReparsePoint);
         Directory.Delete(dir, recursive: !isLink);
+    }
+
+    /// <summary>
+    /// The elevated step: unpacks the bootloader into Zen's folder, from
+    /// memory, once its SHA-256 is the expected one.
+    /// </summary>
+    public static void UnpackBootloader(string zip, string zenDir, string hash)
+    {
+        var bytes = File.ReadAllBytes(zip);
+        if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(hash, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidDataException("The bootloader changed since it was downloaded.");
+        }
+        using var archive = new ZipArchive(new MemoryStream(bytes), ZipArchiveMode.Read);
+        archive.ExtractToDirectory(zenDir, overwriteFiles: true);
     }
 
     /// <summary>Sine's bootloader files in Zen's folder, when they are Sine's.</summary>
@@ -367,7 +450,10 @@ public sealed class Installer
     }
 
     // GitHub sometimes answers 5xx or times out: five tries over about a
-    // minute; a 4xx fails at once
+    // minute; a 4xx fails at once. A connection cut in the middle of the file,
+    // or silent for a minute, counts as a failed try
+    private static readonly TimeSpan Stall = TimeSpan.FromSeconds(60);
+
     private async Task DownloadAsync(string url, string file)
     {
         var waits = new[] { 3, 8, 15, 30 };
@@ -380,10 +466,17 @@ public sealed class Installer
                 if (status >= 400 && status < 500) response.EnsureSuccessStatusCode();
                 if (status >= 500) throw new HttpRequestException($"{status}");
                 await using var output = File.Create(file);
-                await response.Content.CopyToAsync(output);
+                using var stalled = new CancellationTokenSource(Stall);
+                await using var input = await response.Content.ReadAsStreamAsync(stalled.Token);
+                var buffer = new byte[81920];
+                for (int read; (read = await input.ReadAsync(buffer, stalled.Token)) > 0;)
+                {
+                    stalled.CancelAfter(Stall);
+                    await output.WriteAsync(buffer.AsMemory(0, read));
+                }
                 return;
             }
-            catch (Exception error) when (error is HttpRequestException or TaskCanceledException)
+            catch (Exception error) when (error is HttpRequestException or OperationCanceledException or IOException)
             {
                 if (error is HttpRequestException { StatusCode: { } code } && (int)code is >= 400 and < 500) throw;
                 if (attempt >= waits.Length) throw new InvalidOperationException(string.Format(S.Get("GitHubDown"), new Uri(url).Host));
@@ -424,7 +517,10 @@ public sealed class Installer
         else
         {
             log(S.Get("Elevate"));
-            var start = new ProcessStartInfo(Environment.ProcessPath!, $"--bootloader \"{program}\" \"{zenDir}\"")
+            // The temporary folder is the user's: the elevated copy only
+            // unpacks the very file this one downloaded
+            var hash = Convert.ToHexString(SHA256.HashData(await File.ReadAllBytesAsync(program)));
+            var start = new ProcessStartInfo(Environment.ProcessPath!, $"--bootloader \"{program}\" \"{zenDir}\" {hash}")
             {
                 UseShellExecute = true,
                 Verb = "runas",

@@ -27,6 +27,12 @@ one `vX.Y.Z` tag.
   off in the next windows.
 - **Quick window, Focus sessions**: compact mode no longer stays on at the next
   start.
+- **Installer**: a download cut or stalled midway is tried again. With
+  administrator rights, it only unpacks the very file it downloaded.
+- **Uninstalling**: with the settings, the Firefox and Zen preferences changed
+  by Enhanced (chatbot, AI controls page, tab notes, new tab) go back to their
+  defaults; with the last of Sine's mods, so do the permission to run their
+  scripts and the one to color icons.
 
 ## [0.5.2] - 2026-12-20
 

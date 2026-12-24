@@ -56,12 +56,17 @@ version and profile and asks what to remove (a red Uninstall button):
 - Zen Fluent and Zen Fluent Enhanced (always): their folders in
   `chrome\sine-mods` and their entries in `mods.json`, the file saved as
   `mods.json.zen-fluent-setup.bak` first;
-- their settings: every `zen-fluent.*` preference in `prefs.js`;
+- their settings: every `zen-fluent.*` preference in `prefs.js`, and the
+  Firefox and Zen preferences Enhanced's features had changed (chatbot, AI
+  controls page, tab notes, new tab), back to their defaults;
 - Sine and every mod it installed: the profile's `chrome\JS`, `utils` and
   `sine-mods`, and Sine's loader in Zen's folder (`config.js` and
   `defaults\pref\config-prefs.js`, only when `config.js` is Sine's;
   administrator rights when the folder is protected). Sine then stops
   loading in every profile of that Zen version.
+
+When no mod of Sine's is left, `sine.allow-unsafe-js` and
+`svg.context-properties.content.enabled` go back to their defaults too.
 
 The startup cache is cleared, and the profile must not be in use. Without
 the window: `-NoGui -Uninstall`, with `-RemoveSettings` and `-RemoveSine`.

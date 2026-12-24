@@ -26,14 +26,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: windows-latest
     env:
-      # The branch (or tag) the installer installs Zen Fluent from
-      SOURCE_REF: ${{ github.head_ref || github.ref_name }}
+      # The branch (or tag) the installer installs Zen Fluent from; a
+      # fork's branch is not in this repository: the pull request's target
+      SOURCE_REF: ${{ github.event.pull_request.head.repo.fork && github.base_ref || github.head_ref || github.ref_name }}
       HAS_SIGNPATH: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
@@ -62,7 +63,7 @@ jobs:
           path: ZenFluentSetup.exe
       - name: Sign with SignPath
         if: env.HAS_SIGNPATH == 'true'
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
@@ -107,6 +108,15 @@ jobs:
           $errors = $null
           [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD\installer\ZenFluentSetup.ps1", [ref]$null, [ref]$errors)
           if ($errors) { $errors | ForEach-Object { Write-Error $_ }; exit 1 }
+          # The uninstall's rules on prefs.js, as in Setup.cs (SelfCheck)
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile("$PWD\installer\ZenFluentSetup.ps1", [ref]$null, [ref]$null)
+          $parts = $ast.EndBlock.Statements | Where-Object { $_.Name -eq "Select-KeptPrefs" -or "$($_.Left)" -eq '$BorrowedPrefs' }
+          $parts | ForEach-Object { . ([scriptblock]::Create($_.Extent.Text)) }
+          $lines = @("browser.ml.chat.enabled", "browser.tabs.notes.enabled", "sine.allow-unsafe-js", "zen-fluent.enhanced.ai-chat") | ForEach-Object { "user_pref(`"$_`", true);" }
+          foreach ($case in @(@($false, $false, "0 1 2 3"), @($true, $false, "1 2"), @($false, $true, "0 1 3"), @($true, $true, "1"))) {
+            $kept = @(Select-KeptPrefs $lines $case[0] $case[1] | ForEach-Object { [array]::IndexOf($lines, $_) }) -join " "
+            if ($kept -ne $case[2]) { throw "Select-KeptPrefs settings=$($case[0]) lastMods=$($case[1]): kept $kept, not $($case[2])" }
+          }
           $script = Get-Content installer\ZenFluentSetup.ps1 -Raw -Encoding UTF8
           $script = $script.Replace('[string]$Ref = "main"', "[string]`$Ref = `"$env:SOURCE_REF`"")
           New-Item -ItemType Directory -Force build | Out-Null
@@ -117,11 +127,25 @@ jobs:
           path: |
             ZenFluentSetup.exe
             build/ZenFluentSetup.ps1
+
+  # Apart: only this job may write to the repository, and it runs nothing
+  # from a pull request
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ZenFluentSetup
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
             gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
@@ -129,8 +153,6 @@ jobs:
       - name: Publish the branch pre-release
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           tag="installer-${GITHUB_REF_NAME//\//-}"
           gh release delete "$tag" --cleanup-tag --yes > /dev/null 2>&1 || true
