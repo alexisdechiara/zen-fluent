@@ -335,6 +335,24 @@ if (quick) {
   }
 }
 
+// ---- Extensions: complete entries, whose icon exists
+const suggested = json("enhanced/settings/extensions.json").extensions;
+for (const extension of suggested) {
+  for (const key of ["name", "id", "slug", "author", "icon", "summary"])
+    if (!extension[key])
+      fail(
+        `enhanced/settings/extensions.json: ${extension.name ?? "?"} has no ${key}`,
+      );
+  if (
+    !fs.existsSync(
+      path.join(root, `enhanced/icons/fluent/${extension.icon}.svg`),
+    )
+  )
+    fail(
+      `enhanced/settings/extensions.json: ${extension.name}: no icon ${extension.icon}`,
+    );
+}
+
 // ---- Mods: the Featured list (the Mods page) only names supported mods
 const modsList = fs.existsSync(
   path.join(root, "enhanced/settings/compatible-mods.json"),

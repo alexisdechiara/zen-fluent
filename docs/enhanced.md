@@ -148,6 +148,17 @@ strict minimum: anything CSS can do lives in Zen Fluent.
     what has its own look.
   - _Enhanced_: each feature with its icon; its options show while it is
     on.
+  - _Get extensions_: eight browser extensions that go well with Zen, all
+    recommended by Mozilla: uBlock Origin, Dark Reader, Bitwarden,
+    SponsorBlock, Consent-O-Matic, Return YouTube Dislike, Stylus and
+    SingleFile. **Install** downloads the current version from
+    [addons.mozilla.org](https://addons.mozilla.org) through Firefox's own
+    installer, which checks its signature, and Zen asks for its permissions
+    in the browser window: nothing is added before you accept, and nothing
+    is requested from Mozilla before you click. The mod holds none of their
+    code: they update and uninstall like any other extension. One already
+    there shows as **Installed**, or **Turn on** when it is off. The list is
+    `enhanced/settings/extensions.json`.
   - _Mods_: Sine's marketplace on this page. **Marketplace** lists every
     mod of Sine's store (its preview, stars, last update, whether it runs
     scripts) with its compatibility with Zen Fluent
@@ -188,7 +199,8 @@ strict minimum: anything CSS can do lives in Zen Fluent.
   bar animations, button animations, animated icons); then ten features
   to turn on (Site color, Adaptive accent, Tab hover cards, Ctrl+Tab as
   Alt+Tab, Tab archiving, Sleeping tabs, Start page, Breadcrumb address,
-  Focus sessions, Widgets and shelf), and where to find it all again. It
+  Focus sessions, Widgets and shelf), five browser extensions to install
+  (see _Get extensions_ above), and where to find it all again. It
   moves with Zen's own motion library (the springs and staggers of Zen's
   welcome). It waits for Zen's and other mods' welcome screens to close,
   shows once (`zen-fluent.enhanced.welcome.seen`), and **Show** in the

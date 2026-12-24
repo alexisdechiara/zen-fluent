@@ -9,6 +9,13 @@ one `vX.Y.Z` tag.
 
 ## [Unreleased]
 
+### Added
+
+- **Get extensions**, a page of Zen Fluent Enhanced's settings and a step of
+  the welcome tour: uBlock Origin, Dark Reader, Bitwarden, SponsorBlock and
+  others, each installed in one click from addons.mozilla.org. Zen asks for
+  the extension's permissions before adding it.
+
 ### Removed
 
 - Zen Fluent Enhanced, **Quick window** (`zen-fluent.enhanced.quick-window`),
