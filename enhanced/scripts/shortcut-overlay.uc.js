@@ -93,7 +93,6 @@
     ["performance", "Ctrl+Alt+Shift+P", "Performance"],
     ["tab-notes", "Ctrl+Alt+Shift+N", "Tab notes"],
     ["shelf", "Ctrl+Alt+Shift+W", "Shelf"],
-    ["quick-window", "Ctrl+Alt+Shift+O", "Quick window"],
     ["ai-chat", "Ctrl+Alt+X", "AI chatbot"],
     ["shortcut-overlay", "Ctrl+Alt+Shift+K", "This sheet"],
     ["settings-page", "Ctrl+Alt+Shift+F", "Zen Fluent settings"],

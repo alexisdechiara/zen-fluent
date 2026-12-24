@@ -9,6 +9,13 @@ one `vX.Y.Z` tag.
 
 ## [Unreleased]
 
+### Removed
+
+- Zen Fluent Enhanced, **Quick window** (`zen-fluent.enhanced.quick-window`),
+  deprecated since Zen 1.25 brought its own **Little Zen** (Ctrl+Alt+N). Its
+  shortcut (Ctrl+Alt+Shift+O), its entry in a link's menu and its Command
+  Palette action go with it.
+
 ### Fixed
 
 - **Defaults before Sine's settings are opened**: WinUI corners, the space
@@ -25,8 +32,7 @@ one `vX.Y.Z` tag.
   text), and web pages open without the browser's own privileges.
 - **AI chatbot panel**: turned off in Firefox's AI controls, the chatbot stays
   off in the next windows.
-- **Quick window, Focus sessions**: compact mode no longer stays on at the next
-  start.
+- **Focus sessions**: compact mode no longer stays on at the next start.
 - **Installer**: a download cut or stalled midway is tried again. With
   administrator rights, it only unpacks the very file it downloaded.
 - **Uninstalling**: with the settings, the Firefox and Zen preferences changed
@@ -36,7 +42,7 @@ one `vX.Y.Z` tag.
 - **Names in French**: the titles of tabs, notes, archived tabs and shelf
   links are never translated.
 - **Keyboard shortcuts sheet**: lists Snap layouts, Performance, Tab notes,
-  Shelf, Quick window and the AI chatbot while they are on.
+  Shelf and the AI chatbot while they are on.
 - **Snap layouts**: a split view is no longer lost when a chosen tab was closed
   meanwhile or Zen refuses the new split.
 - **Settings page**: picking a color counts once in **Most used**; an import

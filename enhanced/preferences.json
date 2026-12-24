@@ -561,12 +561,6 @@
     "defaultValue": false
   },
   {
-    "property": "zen-fluent.enhanced.quick-window",
-    "label": "Quick window ~deprecated: Ctrl+Alt+Shift+O or a link's menu opens a small window outside your spaces, or Zen's Little Zen where Zen has it~",
-    "type": "checkbox",
-    "defaultValue": false
-  },
-  {
     "property": "zen-fluent.enhanced.downloads-card",
     "label": "Downloads card ~a card in the sidebar follows each download (progress, pause, open) and flies into the Library when it is done~",
     "type": "checkbox",

@@ -97,7 +97,6 @@ const FEATURES = {
   "focus-session": "target",
   shelf: "box",
   "start-page": "home",
-  "quick-window": "desktop",
   "vpn-card": "shield",
   "update-card": "megaphone",
   "downloads-card": "folder",
