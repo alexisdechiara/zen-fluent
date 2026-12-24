@@ -89,14 +89,10 @@
     display: grid !important;
     grid-template-columns: 320px 1fr !important;
     width: min(1000px, calc(100vw - 48px)) !important;
-    /* As tall as the page needs (set by the script), within the window */
-    height: min(
-      var(--zf-wl-height, 620px),
-      660px,
-      calc(100vh - 48px)
-    ) !important;
+    /* The same height on every page, so that the buttons stay in place;
+       a longer page scrolls */
+    height: min(600px, calc(100vh - 48px)) !important;
     overflow: hidden !important;
-    transition: height var(--zf-duration-slow) var(--zf-ease);
     border: 1px solid var(--zf-stroke-control) !important;
     border-radius: var(--zf-radius-overlay) !important;
     background: var(--zf-acrylic-over-page) !important;
@@ -201,12 +197,14 @@
     }
   }
 
+  /* Side by side, or on two lines when their texts are too long */
   & .zf-wl-actions {
     display: flex !important;
+    flex-wrap: wrap !important;
     gap: 8px !important;
 
     & > * {
-      flex: 1 1 0 !important;
+      flex: 1 1 auto !important;
       white-space: nowrap !important;
     }
   }

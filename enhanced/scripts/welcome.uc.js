@@ -1307,18 +1307,6 @@
             { ...SPRING, bounce: 0.2, stagger: 0.035, delay: 0.04 },
           );
 
-          // The card as tall as the page needs (the CSS caps it, and a
-          // longer page scrolls): no empty band under a short page
-          const bottom = (node) =>
-            node ? node.offsetTop + node.offsetHeight : 0;
-          const side = card.firstElementChild;
-          const needed = Math.max(
-            side.offsetHeight - texts.offsetHeight + bottom(text.lastChild),
-            bottom(body.lastElementChild) +
-              parseFloat(win.getComputedStyle(body).paddingBottom),
-          );
-          card.style.setProperty("--zf-wl-height", `${Math.ceil(needed)}px`);
-
           back.toggleAttribute("disabled", index === 0);
           [...dots.children].forEach((dot, i) =>
             dot.setAttribute("aria-current", String(i === index)),

@@ -13,7 +13,8 @@
   background-position: center !important;
   background-repeat: no-repeat !important;
   background-size: 24px !important;
-  fill: var(--stroke) !important;
+  /* Zen's name for it since 1.27, then the older one */
+  fill: var(--zen-library-tab-icon-stroke, var(--stroke)) !important;
   animation: none !important;
 }
 
@@ -27,6 +28,14 @@
 
 .zen-library-tab[data-section="zf-quick-settings"] .zen-library-tab-icon-image {
   background-image: url("../icons/fluent/settings.svg") !important;
+}
+
+/* Nine tabs are taller than a laptop's window: without the gap between them
+   the last ones stay in view (Zen's list scrolls, without a scrollbar) */
+@media (height <= 810px) {
+  #zen-library-sidebar-tabs:has([data-section^="zf-"]) {
+    gap: 0 !important;
+  }
 }
 
 .zf-library-section {

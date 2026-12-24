@@ -1,4 +1,4 @@
-/* Zen Fluent: Library rows: hover fill, tertiary secondary text, accent progress arc.
+/* Zen Fluent: Library rows: hover fill, secondary text, accent progress arc.
    User sheet: declarations take !important to win over Zen's own CSS. */
 
 /* -------- Rows (history, downloads) -------- */
@@ -16,7 +16,9 @@
   & .zen-library-visit-url,
   & .zen-library-download-url {
     font-size: 12px !important;
-    color: var(--zf-text-tertiary) !important;
+    color: var(--zf-text-secondary) !important;
+    /* Zen fades it on top of its color: too light to read */
+    opacity: 1 !important;
   }
 
   & .zen-library-row-progress-arc {

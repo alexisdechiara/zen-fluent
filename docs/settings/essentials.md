@@ -38,7 +38,7 @@ Group header: `zen-fluent.ui.open-essentials` (open by default: `false`).
   expert mode, Custom takes any width in px
   (`zen-fluent.essentials.border-width-custom`, at most 8 px); the border
   grows inward and the tile keeps its size.
-- **Essentials per row**: Automatic keeps as many 36 px columns as fit, a lone row stretched across. A count sets 2 to 6 equal columns: the tiles keep their height and gap, and keep their width when their row is not full. A sidebar too narrow for the count keeps as many 36 px columns as fit; the collapsed sidebar stays one column.
+- **Essentials per row**: Automatic keeps as many 36 px columns as fit, a lone row stretched across, or two columns when **Labels** shows the titles. A count sets 2 to 6 equal columns: the tiles keep their height and gap, and keep their width when their row is not full. A sidebar too narrow for the count keeps as many 36 px columns as fit; the collapsed sidebar stays one column.
 - **Essentials width**: with Essentials per row on Automatic, the tiles
   stretch to fill each row. A width keeps them that wide, as many per row as
   fit, from the start of the row (never wider than the sidebar). Hidden when

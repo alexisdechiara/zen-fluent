@@ -60,7 +60,9 @@ Group header: `zen-fluent.ui.open-appearance` (open by default: `true`).
 - **Custom color** accepts any CSS color (`#0078d4`, `rgb(0 120 212)`,
   `teal`…). Its row only shows when the accent is **Custom**. An invalid value
   falls back to the Windows accent, and so do internal pages (`about:`), where
-  Sine does not pass text settings.
+  Sine does not pass text settings. A color too light for light mode is
+  darkened where it marks the interface, and one too dark for dark mode is
+  lightened.
 - **Tint opacity**: how much of the material's tint covers the system
   backdrop (Mica For Everyone, macOS, transparent Linux). **Follow the
   material** keeps each one's own: Mica 64 %, Mica Alt 79.75 % (nothing over

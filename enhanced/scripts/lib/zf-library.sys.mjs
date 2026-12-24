@@ -10,8 +10,9 @@
 // and the shortcuts keep running it: its command opens the board wherever
 // it lives.
 //
-// Zen 1.24's Library (read in its code): one element in the window from the
-// start, with zenLibrarySections, a map from a section id to a class with a
+// Zen's Library (read in its code, 1.24 then 1.28): one element in the window
+// from the start, whose class Zen 1.27 and later only load the first time the
+// Library is used (libraryClass() below), with zenLibrarySections, a map from a section id to a class with a
 // static id, a static label (a Fluent id) and a static render(library) that
 // gives what the content shows. The rail lists Object.values() of the map
 // and renders [...mounted ids] (each one looked up in the map) until the
@@ -34,9 +35,27 @@ import { useFluent } from "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib
 const HTML = "http://www.w3.org/1999/xhtml";
 const STATE = Symbol.for("zf-library-sections");
 const LIBRARY_PREF = "zen.library.enabled";
+const LIBRARY_MODULE = "moz-src:///zen/library/ZenLibrary.mjs";
 // The order of our tabs, after Zen's own
 const ORDER = ["zf-shelf", "zf-focus", "zf-quick-settings"];
 const byOrder = ([a], [b]) => ORDER.indexOf(a) - ORDER.indexOf(b);
+
+/**
+ * The class of the window's Library, or null. Zen 1.27 and later load it on
+ * the Library's first use: load it now, or our tabs would miss its first
+ * opening. The window's own ChromeUtils makes the window the module's global,
+ * so Zen gets the same module when it asks for it.
+ */
+function libraryClass(win) {
+  if (!win.customElements.get("zen-library")) {
+    try {
+      win.ChromeUtils.importESModule(LIBRARY_MODULE, { global: "current" });
+    } catch (error) {
+      console.error("[Zen Fluent Enhanced] no Library class", error);
+    }
+  }
+  return win.customElements.get("zen-library") ?? null;
+}
 
 /** The sections Zen Fluent Enhanced adds to this window's Library. */
 function stateOf(library) {
@@ -122,7 +141,6 @@ export function librarySurface(ctx, spec) {
   const doc = ctx.document;
   const foot = doc.getElementById("zen-sidebar-foot-buttons");
   const library = doc.querySelector("zen-library");
-  const Library = win.customElements.get("zen-library");
 
   const content = doc.createElementNS(HTML, "div");
   content.id = spec.id;
@@ -190,7 +208,9 @@ export function librarySurface(ctx, spec) {
   const Section = sectionClass(spec.id, spec.l10nId, section);
 
   const libraryOn = () =>
-    !!library && !!Library && Services.prefs.getBoolPref(LIBRARY_PREF, false);
+    !!library &&
+    Services.prefs.getBoolPref(LIBRARY_PREF, false) &&
+    !!libraryClass(win);
 
   let inLibrary = false;
   function place() {
@@ -260,7 +280,7 @@ export function librarySurface(ctx, spec) {
         return;
       }
       if (inLibrary) {
-        Library.toggle(spec.id);
+        libraryClass(win).toggle(spec.id);
       } else if (panel.state === "closed") {
         const anchor = button.hidden ? null : button;
         panel.openPopup(anchor, "before_start");
@@ -271,7 +291,7 @@ export function librarySurface(ctx, spec) {
         return;
       }
       if (inLibrary) {
-        Library.animateProgress(0);
+        libraryClass(win).animateProgress(0);
       } else {
         panel.hidePopup();
       }

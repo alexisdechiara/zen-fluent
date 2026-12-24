@@ -1088,6 +1088,14 @@
     "Developer commands": "Commandes de développement",
     "Sine's developer commands in the command palette": "Les commandes de développement de Sine dans la palette de commandes",
     "Sine's page": "La page de Sine",
-    "Its update branch, restart and the settings of mods this page cannot draw": "Son canal de mise à jour, le redémarrage et les paramètres des mods que cette page ne sait pas afficher"
+    "Its update branch, restart and the settings of mods this page cannot draw": "Son canal de mise à jour, le redémarrage et les paramètres des mods que cette page ne sait pas afficher",
+    "Preview": "Aperçu",
+    "Accent button": "Bouton d'accentuation",
+    "Search or address": "Recherche ou adresse",
+    "Selected tab": "Onglet sélectionné",
+    "On focus": "Au focus",
+    "Mail": "Courrier",
+    "Calendar": "Calendrier",
+    "Work": "Travail"
   }
 }

@@ -16,8 +16,29 @@ one `vX.Y.Z` tag.
   shortcut (Ctrl+Alt+Shift+O), its entry in a link's menu and its Command
   Palette action go with it.
 
+### Changed
+
+- **Essentials with their titles** (**Labels** on Icon and title): two per row
+  while **Essentials per row** is Automatic, so that the titles can be read. A
+  count or a width keeps its own layout.
+- **Welcome tour**: the window keeps one height, so the buttons stay in place
+  from page to page; a longer page scrolls. Buttons with a long text go on two
+  lines instead of being cut.
+
 ### Fixed
 
+- **Widgets, Focus and Quick settings in the Library** are back since Zen 1.27,
+  which loads its Library on first use. Their icons take the color of Zen's
+  own (black in dark mode before), and all nine tabs fit a laptop's window.
+- **The Library in French**: Zen's own French text shows again.
+- **French**: Quick settings' labels and the welcome tour's accent preview are
+  translated.
+- **Readable secondary text**: addresses, dates and day headers in the Library,
+  addresses and actions in the URL bar's results (contrast from about 2.4:1 to
+  above 4.5:1).
+- **Accent color**: a very light accent (yellow, white) is darkened in light
+  mode, a very dark one lightened in dark mode, so that it stays visible.
+- **Custom Essentials per row** (expert mode) applies: the count was ignored.
 - **Defaults before Sine's settings are opened**: WinUI corners, the space
   pill, the selected Essential's glow, automatic Essentials width, the tab
   close button and the tab switch animation no longer wait for Sine to write
