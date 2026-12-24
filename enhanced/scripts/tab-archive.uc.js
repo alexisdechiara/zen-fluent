@@ -28,9 +28,20 @@
     "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
   );
 
-  const { ContextualIdentityService } = ChromeUtils.importESModule(
-    "resource://gre/modules/ContextualIdentityService.sys.mjs",
-  );
+  // Read when a tab comes back, not at the top: Firefox moved this module
+  // (moz-src: since), and a failed import there would stop every script
+  // Sine loads after this one
+  function containers() {
+    for (const url of [
+      "moz-src:///toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs",
+      "resource://gre/modules/ContextualIdentityService.sys.mjs",
+    ]) {
+      try {
+        return ChromeUtils.importESModule(url).ContextualIdentityService;
+      } catch {}
+    }
+    return null;
+  }
 
   const PREF = "zen-fluent.enhanced.tab-archive";
   const SWEEP_EVERY = 5 * 60 * 1000;
@@ -120,8 +131,7 @@
 
       /** The container of an archived tab, while it still exists. */
       const containerOf = ({ userContextId }) =>
-        userContextId &&
-        ContextualIdentityService.getPublicIdentityFromId(userContextId)
+        userContextId && containers()?.getPublicIdentityFromId(userContextId)
           ? { userContextId }
           : {};
 
