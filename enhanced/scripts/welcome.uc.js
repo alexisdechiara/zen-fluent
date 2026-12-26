@@ -8,7 +8,8 @@
 // once). A start screen, then pages in a card (text and buttons on the
 // left, the choices on the right): a theme and the mode, the accent, the
 // window, tabs and sidebar, URL bar and menus, motion, Enhanced's
-// features, and where to find it all again. The setting pages are drawn
+// features, a few browser extensions to install (settings/extensions.json),
+// and where to find it all again. The setting pages are drawn
 // from core/preferences.json (labels, options; the Custom values left to
 // the settings page), the features from enhanced/preferences.json. It
 // shows in the first browser window while zen-fluent.enhanced.welcome.seen
@@ -37,6 +38,9 @@
   );
   const { openSettings } = ChromeUtils.importESModule(
     "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-settings.sys.mjs",
+  );
+  const addons = ChromeUtils.importESModule(
+    "chrome://sine/content/Zen-Fluent-Enhanced/scripts/lib/zf-extensions.sys.mjs",
   );
 
   const SEEN = "zen-fluent.enhanced.welcome.seen";
@@ -1119,6 +1123,52 @@
         };
       }
 
+      /** Install, Turn on or a greyed Installed, for an extension. */
+      function extensionButton(extension) {
+        const node = button("Install", async () => {
+          node.setAttribute("disabled", "");
+          node.textContent = "Installing…";
+          let result = "";
+          if (state === "off") {
+            await addons.enableExtension(extension);
+          } else {
+            result = await addons.installExtension(win, extension);
+          }
+          await update();
+          if (result === "failed") {
+            node.textContent = "Try again";
+          }
+        });
+        let state = "none";
+        const update = async () => {
+          state = await addons.extensionState(extension);
+          node.toggleAttribute("disabled", state === "on");
+          node.textContent = {
+            none: "Install",
+            off: "Turn on",
+            on: "Installed",
+          }[state];
+        };
+        update();
+        return node;
+      }
+
+      function extensionsPage(extensions) {
+        return {
+          title: "Extensions",
+          text: "Extensions many people add first, all recommended by Mozilla. Install takes them from Mozilla's site, and Zen asks before adding each one. More of them are in the settings, Get extensions.",
+          render: () =>
+            extensions.map((extension) =>
+              settingCard({
+                title: extension.name,
+                description: extension.summary,
+                lead: icon(extension.icon),
+                control: extensionButton(extension),
+              }),
+            ),
+        };
+      }
+
       function readyPage() {
         return {
           title: "You're all set",
@@ -1142,11 +1192,13 @@
         if (root || !firstWindow()) {
           return;
         }
-        const [quick, core, enhanced] = await Promise.all([
+        const [quick, core, enhanced, suggested] = await Promise.all([
           json(QUICK),
           json(CORE_PREFS),
           json(ENHANCED_PREFS),
+          addons.suggestedExtensions(),
         ]);
+        const extensions = suggested.filter((extension) => extension.tour);
         if (root) {
           return;
         }
@@ -1157,6 +1209,7 @@
             ? SETTING_PAGES.map((page) => settingsPage(page, core))
             : []),
           ...(enhanced ? [featuresPage(enhanced)] : []),
+          ...(extensions.length ? [extensionsPage(extensions)] : []),
           readyPage(),
         ];
         let index = -1;

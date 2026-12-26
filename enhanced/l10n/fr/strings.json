@@ -1096,6 +1096,21 @@
     "On focus": "Au focus",
     "Mail": "Courrier",
     "Calendar": "Calendrier",
-    "Work": "Travail"
+    "Work": "Travail",
+    "Get extensions": "Obtenir des extensions",
+    "Extensions that go well with Zen, all recommended by Mozilla": "Des extensions qui vont bien avec Zen, toutes recommandées par Mozilla",
+    "The real extensions, from Mozilla's site": "Les vraies extensions, depuis le site de Mozilla",
+    "Install downloads the extension from addons.mozilla.org, then Zen asks for its permissions in the browser window: nothing is added before you accept. It updates and uninstalls like any other extension.": "Installer télécharge l'extension depuis addons.mozilla.org, puis Zen demande ses autorisations dans la fenêtre du navigateur : rien n'est ajouté avant votre accord. Elle se met à jour et se désinstalle comme n'importe quelle extension.",
+    "Turning on…": "Activation…",
+    "{0} turned on": "{0} activé",
+    "Install {0}": "Installer {0}",
+    "Try again": "Réessayer",
+    "Extensions many people add first, all recommended by Mozilla. Install takes them from Mozilla's site, and Zen asks before adding each one. More of them are in the settings, Get extensions.": "Les extensions que beaucoup ajoutent en premier, toutes recommandées par Mozilla. Installer les prend sur le site de Mozilla, et Zen demande votre accord avant d'ajouter chacune. D'autres se trouvent dans les paramètres, Obtenir des extensions.",
+    "Blocks ads, trackers and malicious sites, with little memory.": "Bloque les publicités, les traqueurs et les sites malveillants, avec peu de mémoire.",
+    "A dark mode for every site, to go with Zen Fluent's.": "Un mode sombre pour tous les sites, assorti à celui de Zen Fluent.",
+    "A password manager, synced across your devices.": "Un gestionnaire de mots de passe, synchronisé entre vos appareils.",
+    "Skips the sponsored parts of YouTube videos.": "Passe les séquences sponsorisées des vidéos YouTube.",
+    "Answers cookie banners for you, with the choices you set.": "Répond aux bandeaux de cookies à votre place, selon vos choix.",
+    "Shows the number of dislikes under YouTube videos again.": "Affiche à nouveau le nombre de « Je n'aime pas » sous les vidéos YouTube."
   }
 }

@@ -131,6 +131,10 @@ const MATERIALS = {
 const l10n = ChromeUtils.importESModule(
   `${BASE}Zen-Fluent-Enhanced/scripts/lib/zf-l10n.sys.mjs`,
 );
+// The suggested browser extensions and their install
+const addons = ChromeUtils.importESModule(
+  `${BASE}Zen-Fluent-Enhanced/scripts/lib/zf-extensions.sys.mjs`,
+);
 const $ = (selector, root = document) => root.querySelector(selector);
 // A browser window: in Zen's settings window (Zen 1.25) the page's top
 // window has no tabs, so it acts on the last browser window used
@@ -368,6 +372,7 @@ const model = {
   groups: [],
   features: [],
   presets: [],
+  extensions: [],
   prefs: new Map(),
   versions: {},
 };
@@ -446,6 +451,7 @@ async function load() {
   model.presets = data.quick?.presets ?? [];
   model.mods = data.mods?.mods ?? [];
   model.featured = data.mods?.featured ?? [];
+  model.extensions = await addons.suggestedExtensions();
   model.versions = {
     core: data.coreTheme?.version,
     enhanced: data.enhancedTheme?.version,
@@ -2577,6 +2583,106 @@ function renderMods() {
   ];
 }
 
+// -------- Get extensions: the suggested browser extensions --------
+
+// Stops watching the add-ons of the page's last drawing
+let stopExtensions = null;
+window.addEventListener("unload", () => stopExtensions?.());
+
+/** Installs an extension, or turns it on again, then says so. */
+async function getExtension(extension, state) {
+  const { name } = extension;
+  if (state === "off") {
+    await addons.enableExtension(extension);
+    toast(`${name} turned on`);
+    return;
+  }
+  const win = chromeWindow();
+  // Firefox asks for the permissions in the browser window
+  win.focus();
+  const result = await addons.installExtension(win, extension);
+  if (result === "installed") {
+    toast(`${name} installed`);
+  } else if (result === "failed") {
+    toast(`${name} could not be installed`, {
+      label: "Open its page",
+      run: () => openLink(addons.extensionPage(extension)),
+    });
+  }
+}
+
+function extensionRow(extension) {
+  const action = el("span.toggle");
+  const draw = async () => {
+    const state = await addons.extensionState(extension);
+    const button = el(
+      `button.button.${state === "on" ? "mod-installed-button" : "accent"}`,
+      {
+        disabled: state === "on",
+        "aria-label": state === "none" ? `Install ${extension.name}` : null,
+        onclick: async () => {
+          button.disabled = true;
+          button.textContent = state === "off" ? "Turning on…" : "Installing…";
+          await getExtension(extension, state);
+          draw();
+        },
+      },
+      ...(state === "on"
+        ? [icon("checkmark"), el("span", {}, "Installed")]
+        : [state === "off" ? "Turn on" : "Install"]),
+    );
+    action.replaceChildren(button);
+  };
+  const row = el(
+    "div.card.setting",
+    { "data-pref": `extension:${extension.slug}` },
+    el("span.card-icon", {}, icon(extension.icon, FEATURE_ICONS)),
+    el(
+      "div.setting-text",
+      {},
+      el("span.setting-title", { translate: "no" }, extension.name),
+      el("span.setting-desc", {}, extension.summary),
+      el("span.mod-meta", {}, `by ${extension.author}`),
+    ),
+    el(
+      "div.setting-actions",
+      {},
+      openButton({
+        name: extension.name,
+        page: addons.extensionPage(extension),
+      }),
+      action,
+    ),
+  );
+  return { row, draw };
+}
+
+function renderExtensions() {
+  const rows = model.extensions.map(extensionRow);
+  const drawAll = () => rows.forEach(({ draw }) => draw());
+  drawAll();
+  stopExtensions?.();
+  stopExtensions = addons.watchExtensions(drawAll);
+  return [
+    el(
+      "div.infobar",
+      {},
+      icon("info"),
+      el(
+        "div.infobar-text",
+        {},
+        el("strong", {}, "The real extensions, from Mozilla's site"),
+        el(
+          "span",
+          {},
+          "Install downloads the extension from addons.mozilla.org, then Zen asks for its permissions in the browser window: nothing is added before you accept. It updates and uninstalls like any other extension.",
+        ),
+      ),
+    ),
+    columns(section("", ...stagger(rows.map(({ row }) => row)))),
+  ];
+}
+
 // -------- Variants: a window with a pin on each component --------
 
 // Each component's look when it and All components both say Auto: the
@@ -3970,6 +4076,16 @@ function buildPages() {
       render: renderSpaces,
     });
   }
+  if (model.extensions.length) {
+    pages.push({
+      id: "get-extensions",
+      title: "Get extensions",
+      description:
+        "Extensions that go well with Zen, all recommended by Mozilla",
+      icon: "arrow-download",
+      render: renderExtensions,
+    });
+  }
   if (model.mods.length) {
     pages.push({
       id: "mods",
@@ -4070,6 +4186,15 @@ function settingsIndex() {
       pageTitle: "Mods",
       title: mod.name,
       description: mod.summary,
+    });
+  }
+  for (const extension of model.extensions) {
+    entries.push({
+      property: `extension:${extension.slug}`,
+      page: "get-extensions",
+      pageTitle: "Get extensions",
+      title: extension.name,
+      description: extension.summary,
     });
   }
   for (const pref of model.features.flatMap((f) => [f.pref, ...f.options])) {
@@ -4186,7 +4311,9 @@ function reveal(property) {
     ? "themes"
     : property.startsWith("mod:")
       ? "mods"
-      : (pref?.group?.id ?? (pref ? "enhanced" : "overview"));
+      : property.startsWith("extension:")
+        ? "get-extensions"
+        : (pref?.group?.id ?? (pref ? "enhanced" : "overview"));
   if (current?.id !== id) {
     window.addEventListener("zf-route", () => reveal(property), { once: true });
     go(id);
