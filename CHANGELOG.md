@@ -27,6 +27,9 @@ one `vX.Y.Z` tag.
 
 ### Fixed
 
+- **VPN card**: a VPN client that keeps its network adapter up without being
+  connected (Tailscale) no longer shows as **VPN connected**, and only an
+  adapter in use can give the VPN's name (Windows).
 - **Widgets, Focus and Quick settings in the Library** are back since Zen 1.27,
   which loads its Library on first use. Their icons take the color of Zen's
   own (black in dark mode before), and all nine tabs fit a laptop's window.

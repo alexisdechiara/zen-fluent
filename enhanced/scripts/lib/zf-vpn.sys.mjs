@@ -1,7 +1,7 @@
 // Zen Fluent Enhanced: whether the computer goes through a VPN, as far as
 // the browser can tell without running a program or asking a web service.
 //
-// The one live signal is Firefox's network link service: when it lists the
+// Firefox's network link service gives the first signal: when it lists the
 // network adapters (at startup and on every IPv4 interface change), it
 // raises nsINetworkLinkService.VPN_DETECTED in platformDNSIndications if an
 // adapter that is up, has an address and is not a loopback or VMware's
@@ -9,15 +9,19 @@
 // WireGuardNT and TAP-Windows6 all report it), or "VPN" (case-sensitive) in
 // its name or description (nsNotifyAddrListener.cpp,
 // CheckAdaptersAddresses). It then notifies
-// network:dns-suffix-list-updated, after storing the flag. That flag alone
-// decides "connected".
+// network:dns-suffix-list-updated, after storing the flag. Without the
+// flag, no VPN is on.
 //
-// On Windows the adapters' names are also in the registry, readable without
-// rights (HKLM\SYSTEM\CurrentControlSet\Control\Network\{4D36E972-…}):
-// while the flag is up, the name of an adapter known to belong to a VPN
-// (Proton VPN, WireGuard, OpenVPN, Mullvad…) says which one. The registry
-// keeps adapters that are not connected (OpenVPN's TAP adapter stays
-// installed), so it only names the VPN, it never decides that one is on.
+// The flag alone is not enough: a VPN client can keep its adapter up while
+// it is not connected (Tailscale does), with nothing but the link-local
+// addresses Windows gives by itself (169.254.x.x, fe80::), and those raise
+// the flag too. So on Windows, while the flag is up, the same list is read
+// again from Windows (GetAdaptersAddresses, through js-ctypes): a VPN is
+// connected when an adapter that raises the flag has a real address. That
+// adapter also gives the name, when it is known to belong to a VPN (Proton
+// VPN, WireGuard, OpenVPN, Mullvad…) and is the only one: an adapter that
+// is not in use never names the VPN. If Windows' list cannot be read, the
+// flag decides alone and nothing is named.
 //
 // Nothing here asks a web service: the public address, the country and the
 // server stay unknown. On Linux and macOS Firefox's link service does not
@@ -54,9 +58,18 @@ const TOPICS = [
 const SETTLE = [0, 1500, 5000];
 // A safety net for a change no topic announced, while a window shows
 const POLL_MS = 10000;
-const NETWORK_CLASS = String.raw`SYSTEM\CurrentControlSet\Control\Network\{4D36E972-E325-11CE-BFC1-08002BE10318}`;
-const ADAPTER_CLASS = String.raw`SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}`;
-// Adapter names (connection name or driver) that belong to a VPN, the
+// GetAdaptersAddresses (iphlpapi.h, iptypes.h, ipifcons.h)
+const AF_UNSPEC = 0;
+const AF_INET = 2;
+const AF_INET6 = 23;
+const SKIP_ANYCAST_MULTICAST_DNS = 0x2 | 0x4 | 0x8;
+const ERROR_BUFFER_OVERFLOW = 111;
+const ERROR_NO_DATA = 232;
+const IF_TYPE_PPP = 23;
+const IF_TYPE_SOFTWARE_LOOPBACK = 24;
+const IF_TYPE_PROP_VIRTUAL = 53;
+const IF_OPER_STATUS_UP = 1;
+// Adapter names (connection name or description) that belong to a VPN, the
 // providers' own first, the generic tunnels last
 const VPN_ADAPTERS = [
   /proton/i,
@@ -79,9 +92,6 @@ const VPN_ADAPTERS = [
   /wintun/i,
   /\bvpn\b/i,
 ];
-// Windows' own miniports, installed everywhere and never a VPN by themselves
-const BUILT_IN = /^WAN Miniport|ms_(sstp|agilevpn|l2tp|pptp|pppoe|ndiswan)/i;
-
 /** @type {{connected: boolean|null, adapter: string|null, driver: string|null, since: number|null, simulated: boolean}} */
 let state = null;
 const listeners = new Set();
@@ -106,101 +116,169 @@ function platformFlag() {
   }
 }
 
-function readValues(key, names) {
-  const values = {};
-  for (const name of names) {
-    try {
-      if (
-        key.hasValue(name) &&
-        key.getValueType(name) === Ci.nsIWindowsRegKey.TYPE_STRING
-      ) {
-        values[name] = key.readStringValue(name);
-      }
-    } catch {}
+/** iphlpapi.dll's GetAdaptersAddresses and its types, loaded once. */
+let api = null;
+
+function adaptersApi() {
+  if (api) {
+    return api;
   }
-  return values;
+  // What ctypes.sys.mjs does; its address changes with Firefox versions
+  const scope = {};
+  Cc["@mozilla.org/jsctypes;1"].createInstance()(scope);
+  const { ctypes } = scope;
+  const { uint32_t, int32_t, uint8_t, char16_t, voidptr_t } = ctypes;
+  // The start of IP_ADAPTER_UNICAST_ADDRESS_LH and IP_ADAPTER_ADDRESSES_LH:
+  // the lists are walked by their Next pointers, the rest is not needed
+  const Unicast = new ctypes.StructType("ZFUnicastAddress");
+  Unicast.define([
+    { Length: uint32_t },
+    { Flags: uint32_t },
+    { Next: Unicast.ptr },
+    { Sockaddr: uint8_t.ptr },
+    { SockaddrLength: int32_t },
+  ]);
+  const Adapter = new ctypes.StructType("ZFAdapterAddresses");
+  Adapter.define([
+    { Length: uint32_t },
+    { IfIndex: uint32_t },
+    { Next: Adapter.ptr },
+    { AdapterName: voidptr_t },
+    { FirstUnicastAddress: Unicast.ptr },
+    { FirstAnycastAddress: voidptr_t },
+    { FirstMulticastAddress: voidptr_t },
+    { FirstDnsServerAddress: voidptr_t },
+    { DnsSuffix: voidptr_t },
+    { Description: char16_t.ptr },
+    { FriendlyName: char16_t.ptr },
+    { PhysicalAddress: uint8_t.array(8) },
+    { PhysicalAddressLength: uint32_t },
+    { AdapterFlags: uint32_t },
+    { Mtu: uint32_t },
+    { IfType: uint32_t },
+    { OperStatus: int32_t },
+  ]);
+  const getAdaptersAddresses = ctypes
+    .open("iphlpapi.dll")
+    .declare(
+      "GetAdaptersAddresses",
+      ctypes.winapi_abi,
+      uint32_t,
+      uint32_t,
+      uint32_t,
+      voidptr_t,
+      Adapter.ptr,
+      uint32_t.ptr,
+    );
+  api = { ctypes, Adapter, getAdaptersAddresses };
+  return api;
 }
 
-function openKey(path) {
-  const key = Cc["@mozilla.org/windows-registry-key;1"].createInstance(
-    Ci.nsIWindowsRegKey,
-  );
-  key.open(
-    Ci.nsIWindowsRegKey.ROOT_KEY_LOCAL_MACHINE,
-    path,
-    Ci.nsIWindowsRegKey.ACCESS_READ,
-  );
-  return key;
-}
-
-/** Windows' network adapters: [{ name, driver }], [] elsewhere. */
-function adapters() {
-  if (AppConstants.platform !== "win") {
-    return [];
+/** Whether a SOCKADDR holds an address someone gave, not a link-local one. */
+function isRealAddress(ctypes, sockaddr, length) {
+  if (sockaddr.isNull() || length < 16) {
+    return false;
   }
-  const drivers = new Map();
-  try {
-    const classes = openKey(ADAPTER_CLASS);
-    try {
-      for (let i = 0; i < classes.childCount; i++) {
-        try {
-          const child = classes.openChild(
-            classes.getChildName(i),
-            Ci.nsIWindowsRegKey.ACCESS_READ,
-          );
-          const v = readValues(child, ["NetCfgInstanceId", "DriverDesc"]);
-          child.close();
-          if (v.NetCfgInstanceId) {
-            drivers.set(v.NetCfgInstanceId.toUpperCase(), v.DriverDesc ?? "");
-          }
-        } catch {} // "Properties" is not readable
-      }
-    } finally {
-      classes.close();
+  const bytes = ctypes.cast(
+    sockaddr,
+    ctypes.uint8_t.array(length).ptr,
+  ).contents;
+  const family = bytes[0] | (bytes[1] << 8);
+  if (family === AF_INET) {
+    const [a, b] = [bytes[4], bytes[5]];
+    return a !== 0 && a !== 127 && !(a === 169 && b === 254);
+  }
+  if (family === AF_INET6 && length >= 24) {
+    const linkLocal = bytes[8] === 0xfe && (bytes[9] & 0xc0) === 0x80;
+    // :: and ::1
+    let empty = true;
+    for (let i = 8; i < 23; i++) {
+      empty &&= bytes[i] === 0;
     }
-  } catch {}
-  const list = [];
-  try {
-    const network = openKey(NETWORK_CLASS);
-    try {
-      for (let i = 0; i < network.childCount; i++) {
-        const guid = network.getChildName(i);
-        try {
-          const connection = network.openChild(
-            `${guid}\\Connection`,
-            Ci.nsIWindowsRegKey.ACCESS_READ,
-          );
-          const v = readValues(connection, ["Name", "PnPInstanceId"]);
-          connection.close();
-          list.push({
-            name: v.Name ?? "",
-            driver: drivers.get(guid.toUpperCase()) ?? "",
-            device: v.PnPInstanceId ?? "",
-          });
-        } catch {} // "Descriptions" has no Connection
-      }
-    } finally {
-      network.close();
-    }
-  } catch {}
-  return list;
+    return !linkLocal && !empty;
+  }
+  return false;
 }
 
 /**
- * The VPN's adapter, or null. The registry lists installed adapters, up or
- * not (an unused client often leaves its own behind): with several that
- * look like a VPN, none can be named for sure, so none is.
+ * Windows' network adapters that are up:
+ * [{ name, description, type, real (has a real address) }].
+ * Null when they cannot be read, or elsewhere than on Windows.
  */
-function vpnAdapter() {
-  const candidates = adapters().filter(
-    (a) =>
-      !BUILT_IN.test(a.driver) &&
-      !BUILT_IN.test(a.device) &&
-      VPN_ADAPTERS.some(
-        (pattern) => pattern.test(a.name) || pattern.test(a.driver),
-      ),
-  );
-  return candidates.length === 1 ? candidates[0] : null;
+function activeAdapters() {
+  if (AppConstants.platform !== "win") {
+    return null;
+  }
+  try {
+    const { ctypes, Adapter, getAdaptersAddresses } = adaptersApi();
+    const size = ctypes.uint32_t(16384);
+    let buffer;
+    let result = ERROR_BUFFER_OVERFLOW;
+    // The list can grow between two calls
+    for (let i = 0; i < 3 && result === ERROR_BUFFER_OVERFLOW; i++) {
+      buffer = ctypes.uint8_t.array(size.value)();
+      result = getAdaptersAddresses(
+        AF_UNSPEC,
+        SKIP_ANYCAST_MULTICAST_DNS,
+        null,
+        ctypes.cast(buffer.address(), Adapter.ptr),
+        size.address(),
+      );
+    }
+    if (result === ERROR_NO_DATA) {
+      return [];
+    }
+    if (result !== 0) {
+      return null;
+    }
+    const list = [];
+    for (
+      let p = ctypes.cast(buffer.address(), Adapter.ptr);
+      !p.isNull();
+      p = p.contents.Next
+    ) {
+      const adapter = p.contents;
+      if (adapter.OperStatus !== IF_OPER_STATUS_UP) {
+        continue;
+      }
+      let real = false;
+      for (
+        let u = adapter.FirstUnicastAddress;
+        !real && !u.isNull();
+        u = u.contents.Next
+      ) {
+        real = isRealAddress(
+          ctypes,
+          u.contents.Sockaddr,
+          u.contents.SockaddrLength,
+        );
+      }
+      const text = (s) => (s.isNull() ? "" : s.readString());
+      list.push({
+        name: text(adapter.FriendlyName),
+        description: text(adapter.Description),
+        type: adapter.IfType,
+        real,
+      });
+    }
+    return list;
+  } catch (error) {
+    console.error("[Zen Fluent Enhanced] vpn: adapters not read", error);
+    return null;
+  }
+}
+
+/** The adapters a VPN is connected through: Firefox's own test, plus a real address. */
+function vpnAdapters(list) {
+  return list.filter(({ name, description, type, real }) => {
+    const has = (word) => name.includes(word) || description.includes(word);
+    return (
+      real &&
+      type !== IF_TYPE_SOFTWARE_LOOPBACK &&
+      !has("VMnet") &&
+      (type === IF_TYPE_PPP || type === IF_TYPE_PROP_VIRTUAL || has("VPN"))
+    );
+  });
 }
 
 function simulated() {
@@ -223,13 +301,21 @@ function detect() {
   if (fake) {
     return { ...fake, simulated: true };
   }
-  const connected = platformFlag();
+  let connected = platformFlag();
   let adapter = null;
   let driver = null;
-  if (connected) {
-    const found = vpnAdapter();
-    adapter = found?.name || found?.driver || null;
-    driver = found?.driver && found.driver !== adapter ? found.driver : null;
+  const list = connected ? activeAdapters() : null;
+  if (list) {
+    const active = vpnAdapters(list);
+    connected = active.length > 0;
+    // With several, none can be named for sure
+    if (active.length === 1) {
+      const [{ name, description }] = active;
+      if (VPN_ADAPTERS.some((p) => p.test(name) || p.test(description))) {
+        adapter = name || description;
+        driver = description && description !== adapter ? description : null;
+      }
+    }
   }
   return { connected, adapter, driver, simulated: false };
 }
