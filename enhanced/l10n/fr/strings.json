@@ -913,7 +913,7 @@
     "VPN not connected": "VPN non connecté",
     "VPN status unknown": "État du VPN inconnu",
     "Adapter not identified": "Carte réseau non identifiée",
-    "No VPN adapter is up": "Aucune carte réseau VPN active",
+    "No VPN adapter is connected": "Aucune carte réseau VPN connectée",
     "This system does not say": "Ce système ne l'indique pas",
     "Since {0}": "Depuis {0}",
     "Extensions row": "Rangée d'extensions",

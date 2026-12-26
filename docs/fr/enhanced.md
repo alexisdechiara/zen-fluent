@@ -502,8 +502,12 @@ sous `zen-fluent.enhanced.*`). Ce que fait chacune :
   seulement quand il est connecté, ou jamais. Zen le sait par la
   surveillance du réseau de Firefox, qui signale un VPN quand une carte
   réseau de tunnel est active (sous Windows une carte PPP ou virtuelle, ou
-  dont le nom contient VPN) ; le nom de la carte vient du registre, et n'est pas
-  affiché quand plusieurs cartes installées ressemblent à un VPN. Aucun
+  dont le nom contient VPN), et par la liste des cartes réseau actives de
+  Windows : un client VPN qui garde sa carte active sans être connecté
+  (Tailscale) ne compte pas. La carte réseau n'est nommée que si c'est la
+  seule carte VPN connectée et un VPN que Zen Fluent connaît ; sinon la
+  carte affiche **Carte réseau non identifiée**. Tailscale compte comme
+  connecté même sans exit node, alors que les pages web n'y passent pas. Aucun
   service web n'est interrogé : la carte n'affiche donc jamais votre
   adresse publique, votre pays ni le serveur. Sous Linux et macOS, Firefox
   ne surveille pas les VPN : la carte y reste masquée. Elle est désactivée par défaut parce qu'elle ajoute une

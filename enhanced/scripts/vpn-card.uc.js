@@ -1,8 +1,7 @@
 // Zen Fluent Enhanced: a VPN card in the sidebar, above the bottom row.
 //
 // It says whether the computer goes through a VPN (lib/zf-vpn.sys.mjs:
-// Firefox's network link service, and on Windows the adapter's name from
-// the registry) and what is known about it: the adapter, and since when
+// Firefox's network link service, and on Windows the adapters in use) and what is known about it: the adapter, and since when
 // when this browser saw it come up. Nothing is asked of a web service, so
 // no public address, country or server.
 //
@@ -117,7 +116,7 @@
           adapter ??
           {
             connected: "Adapter not identified",
-            disconnected: "No VPN adapter is up",
+            disconnected: "No VPN adapter is connected",
             unknown: "This system does not say",
           }[kind];
         since.hidden = !(kind === "connected" && s.since);

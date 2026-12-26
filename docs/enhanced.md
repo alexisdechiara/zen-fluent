@@ -486,9 +486,12 @@ strict minimum: anything CSS can do lives in Zen Fluent.
   (default: you see at a glance whether the VPN is on), only while
   connected, or never. Zen learns it from Firefox's own network watch,
   which flags a VPN when a tunnel adapter is up (on Windows a PPP or
-  virtual adapter, or one whose name says VPN); the adapter's name comes
-  from the registry, and is left out when several installed adapters look
-  like a VPN. No web service is asked, so the card never shows
+  virtual adapter, or one whose name says VPN), and from Windows' list of
+  adapters in use: a VPN client that keeps its adapter up without being
+  connected (Tailscale) does not count. The adapter is named only when it is
+  the one VPN adapter connected and a VPN Zen Fluent knows; otherwise the
+  card says **Adapter not identified**. Tailscale counts as connected even
+  without an exit node, when web pages do not go through it. No web service is asked, so the card never shows
   your public address, country or server. On Linux and macOS Firefox
   does not watch for a VPN, so the card stays hidden there. It is off by default because it adds a card to every sidebar
   and most people use no VPN.
